@@ -14,6 +14,11 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
     [SerializeField] private TMP_Text text3D; 
     [SerializeField] private SpriteRenderer spriteRenderer;
 
+    [Header("Hover Animation")]
+    [SerializeField] private float hoverScaleMultiplier = 1.1f;
+    [SerializeField] private float hoverRotationZ = 5f;
+    [SerializeField] private float hoverAnimDuration = 0.2f;
+
     [Header("Feedbacks")]
     [SerializeField] private MMF_Player peelFeedback;
     
@@ -51,6 +56,11 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
         if (col != null) col.enabled = false;
     }
 
+    private void OnDisable()
+    {
+        CursorController.instance?.SetCursorState(CursorState.DefaultRounded);
+    }
+
     public void Initialize(string noteText, Artefact3DItem boss)
     {
         SetupOriginalValues();
@@ -79,8 +89,11 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
         spriteRenderer.color = hoverColor;
 
         transform.DOKill();
-        transform.DOScale(originalScale * 1.1f, 0.2f).SetEase(Ease.OutBack);
-        transform.DOLocalRotate(originalRotation + new Vector3(0, 0, 5f), 0.2f).SetEase(Ease.OutBack);
+        transform.DOScale(originalScale * hoverScaleMultiplier, hoverAnimDuration).SetEase(Ease.OutBack);
+        transform.DOLocalRotate(originalRotation + new Vector3(0, 0, hoverRotationZ), hoverAnimDuration).SetEase(Ease.OutBack);
+
+        // Change to Grab Open cursor since it's a sticky note
+        CursorController.instance?.SetCursorState(CursorState.GrabOpen); 
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -88,8 +101,10 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
         spriteRenderer.color = originalColor;
 
         transform.DOKill();
-        transform.DOScale(originalScale, 0.2f).SetEase(Ease.OutQuad);
-        transform.DOLocalRotate(originalRotation, 0.2f).SetEase(Ease.OutQuad);
+        transform.DOScale(originalScale, hoverAnimDuration).SetEase(Ease.OutQuad);
+        transform.DOLocalRotate(originalRotation, hoverAnimDuration).SetEase(Ease.OutQuad);
+
+        CursorController.instance?.SetCursorState(CursorState.DefaultRounded); // Reset
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -100,6 +115,9 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
 
         transform.DOKill();
         
+        // Change cursor to grabbed on click!
+        CursorController.instance?.SetCursorState(CursorState.GrabClose);
+
         if (peelFeedback != null)
         {
             ToggleCollider(false); 
@@ -119,5 +137,8 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
         peelFeedback.Events.OnComplete.RemoveListener(OnPeelAnimationFinished);
         gameObject.SetActive(false);
         OnNotePeeled?.Invoke(this);
+        
+        // Reset after animation
+        CursorController.instance?.SetCursorState(CursorState.DefaultRounded);
     }
 }

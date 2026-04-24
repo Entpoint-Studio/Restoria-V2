@@ -13,40 +13,65 @@ public class LevelSelectionController : BaseMenuController
 
     [Header("3D Scene References")]
     [SerializeField] private Artefact3DItem[] artefact3DItems;
+    [SerializeField] private PedestalAnimator[] emptyPedestals;
 
     [Header("Target Scene")]
     [SerializeField] private string targetScene;
 
+    [Header("Animation Timings")]
+    [SerializeField] private float hideAnimDuration = 0.4f;
+    [SerializeField] private float initialSequenceDelay = 0.5f;
+    [SerializeField] private float completionRevealDelay = 2.0f;
+    [SerializeField] private float unlockSequenceDelay = 0.3f;
+    [SerializeField] private float unlockDropDelay = 1.5f;
+    [SerializeField] private float restoreAnimDuration = 0.5f;
+    
+    // Inject
     private ActiveArtefactData activeArtefactData;
     private PlayerProgressionData playerProgressionData;
     private SceneLoader sceneLoader;
     private InputSystemService input;
-
+    private GameConfigData config;
 
     private Artefact3DItem clickedItem;
+    private bool isCameraMoving = false;
+    private bool isPlayingSequence = false;
+
+    private WaitForSeconds waitInitialSequence;
+    private WaitForSeconds waitCompletionReveal;
+    private WaitForSeconds waitUnlockSequence;
+    private WaitForSeconds waitUnlockDrop;
 
     [Inject]
     public void Construct(
         ActiveArtefactData activeArtefactData, 
         PlayerProgressionData playerProgressionData,
         SceneLoader sceneLoader,
-        InputSystemService input        
+        InputSystemService input,
+        GameConfigData config        
         )
     {
         this.activeArtefactData = activeArtefactData;
         this.playerProgressionData = playerProgressionData;
         this.sceneLoader = sceneLoader;
         this.input = input;
+        this.config = config;
         artefactDetailController.SetInputSystemService(this.input);
     }
 
     protected override void Awake()
     {
+        waitInitialSequence = new WaitForSeconds(initialSequenceDelay);
+        waitCompletionReveal = new WaitForSeconds(completionRevealDelay);
+        waitUnlockSequence = new WaitForSeconds(unlockSequenceDelay);
+        waitUnlockDrop = new WaitForSeconds(unlockDropDelay);
+
         base.Awake();
 
         MainMenuEvents.OnArtefactPlay += OnRequestArtefactPlay;
         MainMenuEvents.OnOpenArtefactDetail += OnRequestArtefactDetail;
         MainMenuEvents.OnCloseArtefactDetail += OnCloseArtefactDetail;
+        MainMenuEvents.OnCameraMoveFinished += OnCameraMoveFinished;
         backButtonItemUI.OnClick += OnBackButtonClick;
     }
 
@@ -64,6 +89,7 @@ public class LevelSelectionController : BaseMenuController
         MainMenuEvents.OnArtefactPlay -= OnRequestArtefactPlay;
         MainMenuEvents.OnOpenArtefactDetail -= OnRequestArtefactDetail;
         MainMenuEvents.OnCloseArtefactDetail -= OnCloseArtefactDetail;
+        MainMenuEvents.OnCameraMoveFinished -= OnCameraMoveFinished;
         backButtonItemUI.OnClick -= OnBackButtonClick;
     }
 
@@ -98,8 +124,11 @@ public class LevelSelectionController : BaseMenuController
     {
         RefreshUI();
         SetActive(true);
-        SetArtefactsInteractable(true);
+        SetArtefactsInteractable(false);
         MainMenuEvents.TriggerCameraToLevelSelection();
+
+        isPlayingSequence = true;
+        if (backButtonItemUI != null) backButtonItemUI.gameObject.SetActive(false);
         
         StartCoroutine(PlayPendingAnimationsSequence());
     }
@@ -129,74 +158,10 @@ public class LevelSelectionController : BaseMenuController
         }
     }
 
-    private IEnumerator PlayPendingAnimationsSequence()
-    {
-        yield return new WaitForSeconds(0.5f);
-
-        if (artefact3DItems == null || artefact3DItems.Length == 0) yield break;
-
-        List<ArtefactProgressData> pendingCompletions = activeArtefactData.GetPendingCompletionAnimations();
-        for (int i = 0; i < pendingCompletions.Count; i++)
-        {
-            ArtefactProgressData data = pendingCompletions[i];
-            Artefact3DItem targetItem = Array.Find(artefact3DItems, x => x != null && x.ArtefactId == data.artefactId);
-            
-            if (targetItem != null)
-            {
-                MainMenuEvents.TriggerCameraFocusToArtefact(targetItem.transform);
-                yield return new WaitForSeconds(1.0f);
-
-                AppLogger.Log($"[Animation] Playing REVEAL animation for {data.artefactId}");
-                
-                targetItem.PlayCompletionAnimation();
-                
-                yield return new WaitForSeconds(2.0f); 
-            }
-            
-            activeArtefactData.MarkCompletionAnimSeen(data.artefactId);
-        }
-
-        if (pendingCompletions.Count > 0)
-        {
-            MainMenuEvents.TriggerCameraToLevelSelection();
-            yield return new WaitForSeconds(1.0f);
-        }
-
-        List<ArtefactProgressData> pendingUnlocks = activeArtefactData.GetPendingUnlockAnimations();
-        for (int i = 0; i < pendingUnlocks.Count; i++)
-        {
-            ArtefactProgressData data = pendingUnlocks[i];
-            Artefact3DItem targetItem = Array.Find(artefact3DItems, x => x != null && x.ArtefactId == data.artefactId);
-            
-            if (targetItem != null)
-            {
-                MainMenuEvents.TriggerCameraFocusToArtefact(targetItem.transform);
-                yield return new WaitForSeconds(1.0f); 
-
-                AppLogger.Log($"[Animation] Playing UNLOCK animation for {data.artefactId}");
-                
-                targetItem.PlayUnlockAnimation();
-                
-                yield return new WaitForSeconds(1.5f); 
-            }
-            
-            activeArtefactData.MarkUnlockAnimSeen(data.artefactId);
-        }
-        
-        if (pendingUnlocks.Count > 0)
-        {
-            MainMenuEvents.TriggerCameraToLevelSelection();
-        }
-
-        RefreshUI();
-
-        AppLogger.Log("[Animation] All animation sequences complete!");
-    }
-
     private void OnRequestArtefactPlay(ArtefactData data)
     {
         playerProgressionData.SetCurrentActiveArtefact(data.BaseData.Id);
-        _ = sceneLoader.LoadSceneAsync(targetScene, 2f, "Unboxing Artefact...");
+        _ = sceneLoader.LoadSceneAsync(targetScene, config.minLoadingScreenDuration, "Unboxing Artefact...");
     }
 
     private void OnRequestArtefactDetail(ArtefactData data)
@@ -204,41 +169,191 @@ public class LevelSelectionController : BaseMenuController
         backButtonItemUI.gameObject.SetActive(false);
         clickedItem = Array.Find(artefact3DItems, x => x != null && x.ArtefactId == data.BaseData.Id);
 
-        if (clickedItem == null)
+        for (int i = 0; i < artefact3DItems.Length; i++)
         {
-            AppLogger.LogWarning($"[LevelSelection] Artefact3DItem with ID {data.BaseData.Id} was not found in the Scene!");
+            if (artefact3DItems[i] != null && artefact3DItems[i] != clickedItem)
+                artefact3DItems[i].AnimateItem(false, hideAnimDuration);
         }
+
+        if (emptyPedestals != null)
+        {
+            for (int i = 0; i < emptyPedestals.Length; i++)
+            {
+                PedestalAnimator empty = emptyPedestals[i];
+                if (empty != null) empty.AnimatePedestal(false, hideAnimDuration);
+            }
+        }
+
+        artefactDetailController.OpenDetail(data, activeArtefactData, clickedItem, false);
+    }
+
+    private void OpenArtefactDetailAutomatically(ArtefactData data)
+    {
+        backButtonItemUI.gameObject.SetActive(false);
+        clickedItem = Array.Find(artefact3DItems, x => x != null && x.ArtefactId == data.BaseData.Id);
 
         for (int i = 0; i < artefact3DItems.Length; i++)
         {
             if (artefact3DItems[i] != null && artefact3DItems[i] != clickedItem)
+                artefact3DItems[i].AnimateItem(false, hideAnimDuration);
+        }
+
+        if (emptyPedestals != null)
+        {
+            for (int i = 0; i < emptyPedestals.Length; i++)
             {
-                artefact3DItems[i].SetVisibility(false);
-                artefact3DItems[i].ShowPedestal(false);
+                PedestalAnimator empty = emptyPedestals[i];
+                if (empty != null) empty.AnimatePedestal(false, hideAnimDuration);
             }
         }
 
-        artefactDetailController.OpenDetail(data, activeArtefactData, clickedItem);
+        artefactDetailController.OpenDetail(data, activeArtefactData, clickedItem, true);
     }
 
     private void OnCloseArtefactDetail()
     {
-        backButtonItemUI.gameObject.SetActive(true);
         artefactDetailController.CloseDetail(); 
-        MainMenuEvents.TriggerCameraToLevelSelection();
 
+        // Animate all pedestals up (including the new one so the box has a place to land!)
         for (int i = 0; i < artefact3DItems.Length; i++)
         {
             if (artefact3DItems[i] != null && artefact3DItems[i] != clickedItem)
+                artefact3DItems[i].AnimateItem(true, restoreAnimDuration);
+        }
+
+        if (emptyPedestals != null)
+        {
+            for (int i = 0; i < emptyPedestals.Length; i++)
             {
-                artefact3DItems[i].SetVisibility(false);
-                artefact3DItems[i].ShowPedestal(true);
+                PedestalAnimator empty = emptyPedestals[i];
+                if (empty != null) empty.AnimatePedestal(true, restoreAnimDuration);
             }
         }
+
+        if (activeArtefactData.GetPendingUnlockAnimations().Count > 0)
+        {
+            isPlayingSequence = true;
+            if (backButtonItemUI != null) backButtonItemUI.gameObject.SetActive(false);
+
+            StartCoroutine(PlayPendingUnlocksSequence());
+        }
+        else
+        {
+            if (backButtonItemUI != null) backButtonItemUI.gameObject.SetActive(true);
+
+            isCameraMoving = true;
+            MainMenuEvents.TriggerCameraToLevelSelection();
+            SetArtefactsInteractable(true);
+        }
+    }
+
+    private void OnCameraMoveFinished()
+    {
+        isCameraMoving = false;
+    }
+
+    private IEnumerator PlayPendingAnimationsSequence()
+    {
+        yield return waitInitialSequence;
+
+        if (artefact3DItems == null || artefact3DItems.Length == 0) 
+        {
+            SetArtefactsInteractable(true); 
+            isPlayingSequence = false;
+            if (backButtonItemUI != null) backButtonItemUI.gameObject.SetActive(true);
+            yield break;
+        }
+
+        List<ArtefactProgressData> pendingCompletions = activeArtefactData.GetPendingCompletionAnimations();
+        
+        if (pendingCompletions.Count > 0)
+        {
+            ArtefactProgressData data = pendingCompletions[0];
+            Artefact3DItem targetItem = Array.Find(artefact3DItems, x => x != null && x.ArtefactId == data.artefactId);
+            
+            if (targetItem != null)
+            {
+                isCameraMoving = true;
+                MainMenuEvents.TriggerCameraFocusToArtefact(targetItem.transform);
+                
+                yield return new WaitUntil(() => !isCameraMoving);
+                
+                // Let the camera settle for a split-second before playing the animation
+                yield return new WaitForSeconds(0.25f);
+
+                MainMenuEvents.TriggerShowBackground(true);
+
+                AppLogger.Log($"[Animation] Playing REVEAL animation for {data.artefactId}");
+                targetItem.PlayCompletionAnimation();
+                
+                yield return waitCompletionReveal;
+                
+                activeArtefactData.MarkCompletionAnimSeen(data.artefactId);
+
+                isPlayingSequence = false;
+
+                ArtefactData aData = activeArtefactData.GetArtefactDatabase().GetItem(data.artefactId);
+                if (aData != null) OpenArtefactDetailAutomatically(aData);
+            }
+            
+            yield break;
+        }
+
+        yield return StartCoroutine(PlayPendingUnlocksSequence());
+    }
+
+    private IEnumerator PlayPendingUnlocksSequence()
+    {
+        List<ArtefactProgressData> pendingUnlocks = activeArtefactData.GetPendingUnlockAnimations();
+        
+        if (pendingUnlocks.Count > 0)
+        {
+            isCameraMoving = true;
+            MainMenuEvents.TriggerCameraToLevelSelection();
+            yield return new WaitUntil(() => !isCameraMoving);
+
+            yield return waitUnlockSequence; 
+            
+            for (int i = 0; i < pendingUnlocks.Count; i++)
+            {
+                ArtefactProgressData data = pendingUnlocks[i];
+                Artefact3DItem targetItem = Array.Find(artefact3DItems, x => x != null && x.ArtefactId == data.artefactId);
+                
+                if (targetItem != null)
+                {
+                    isCameraMoving = true;
+                    MainMenuEvents.TriggerCameraFocusToArtefact(targetItem.transform);
+                    
+                    yield return new WaitUntil(() => !isCameraMoving);
+                    
+                    // Let the camera settle for a split-second before dropping the box
+                    yield return new WaitForSeconds(0.25f);
+
+                    AppLogger.Log($"[Animation] Playing UNLOCK animation for {data.artefactId}");
+                    targetItem.PlayUnlockAnimation();
+                    
+                    yield return waitUnlockDrop;
+                }
+                
+                activeArtefactData.MarkUnlockAnimSeen(data.artefactId);
+            }
+            
+            isCameraMoving = true;
+            MainMenuEvents.TriggerCameraToLevelSelection();
+            yield return new WaitUntil(() => !isCameraMoving);
+        }
+        
+        RefreshUI();
+        SetArtefactsInteractable(true);
+
+        isPlayingSequence = false;
+        if (backButtonItemUI != null) backButtonItemUI.gameObject.SetActive(true);
     }
 
     private void OnBackButtonClick()
     {
+        if (isPlayingSequence) return;
+        
         CloseLevelSelection();
         MainMenuEvents.TriggerCloseLevelSelection();
         MainMenuEvents.TriggerCameraToMainMenu();
@@ -246,6 +361,8 @@ public class LevelSelectionController : BaseMenuController
 
     private void OnUIKeycodeEscapePerformed()
     {
+        if (isPlayingSequence) return;
+
         if (artefactDetailController != null && artefactDetailController.IsOpen) 
         {
             return; 

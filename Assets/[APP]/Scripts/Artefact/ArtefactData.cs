@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Modules.SoundSystems;
 
 [CreateAssetMenu(fileName = nameof(ArtefactData), menuName = "App/Data/Artefact Data")]
 public class ArtefactData : ScriptableObject
@@ -11,6 +12,10 @@ public class ArtefactData : ScriptableObject
     [TextArea(2, 4)]
     [SerializeField] private string[] stickyNoteTexts;
     public string[] StickyNoteTexts => stickyNoteTexts;
+
+    [Header("Audio Settings")]
+    [SerializeField] private AudioKey customGameplayBGM;
+    public AudioKey CustomGameplayBGM => customGameplayBGM;
 
     [Header("Journal Content (Prefabs)")]
     [SerializeField] private JournalPageAnimator preRestorationPagePrefab;
@@ -29,6 +34,9 @@ public class ArtefactData : ScriptableObject
 
     [SerializeField] private List<ArtefactFragmentData> artefactFragmentDatas;
     public List<ArtefactFragmentData> ArtefactFragmentDatas => artefactFragmentDatas;
+
+    [SerializeField] private Vector3 finalRotation;
+    public Vector3 FinalRotation => finalRotation;
 
     private string artefactGroupId;
     public string ArtefactGroupId => artefactGroupId;

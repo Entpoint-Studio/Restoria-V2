@@ -50,15 +50,24 @@ public class MainMenuManager : MonoBehaviour
 
     private void Awake()
     {
+        Time.timeScale = 1f;
+        
         MainMenuEvents.OnNewGame += OnRequestNewGameGame;
         MainMenuEvents.OnContinueGame += OnRequestContinueGame;
         MainMenuEvents.OnCloseLevelSelection += OnRequestCloseLevelSelection;
-        MainMenuEvents.OnCameraFocusToArtefact += OnRequestCameraFocusArtefact;
+        MainMenuEvents.OnOpenArtefactDetail += OnRequestOpenArtefactDetail;
         MainMenuEvents.OnCloseArtefactDetail += OnRequestCloseArtefactDetail;
         MainMenuEvents.OnOpenSettings += OnRequestOpenSettings;
         MainMenuEvents.OnRequestQuit += OnRequestQuit;
+        MainMenuEvents.OnShowBackground += OnRequestShowBackground;
+
         popUpConfirmationController.OnConfirm += OnConfirmNewGame;
         popUpConfirmationController.OnCancel += OnCancelNewGame;
+        
+        settingsController.OnSettingsClosed += OnSettingsClosed; 
+        quitController.OnQuitCancelled += OnQuitCancelled;
+
+        LoadingEvents.OnLoadingFinished += HandleLoadingFinished;
     }
 
     private void Start()
@@ -93,12 +102,19 @@ public class MainMenuManager : MonoBehaviour
         MainMenuEvents.OnNewGame -= OnRequestNewGameGame;
         MainMenuEvents.OnContinueGame -= OnRequestContinueGame;   
         MainMenuEvents.OnCloseLevelSelection -= OnRequestCloseLevelSelection;   
-        MainMenuEvents.OnCameraFocusToArtefact -= OnRequestCameraFocusArtefact;  
+        MainMenuEvents.OnOpenArtefactDetail -= OnRequestOpenArtefactDetail;
         MainMenuEvents.OnCloseArtefactDetail -= OnRequestCloseArtefactDetail;
         MainMenuEvents.OnOpenSettings -= OnRequestOpenSettings;
         MainMenuEvents.OnRequestQuit -= OnRequestQuit;
+        MainMenuEvents.OnShowBackground -= OnRequestShowBackground;
+
         popUpConfirmationController.OnConfirm -= OnConfirmNewGame;
         popUpConfirmationController.OnCancel -= OnCancelNewGame;
+        
+        settingsController.OnSettingsClosed -= OnSettingsClosed; 
+        quitController.OnQuitCancelled -= OnQuitCancelled;
+
+        LoadingEvents.OnLoadingFinished -= HandleLoadingFinished;
     }
 
     private void OnRequestNewGameGame()
@@ -107,6 +123,7 @@ public class MainMenuManager : MonoBehaviour
 
         if (isReturningPlayer)
         {
+            menuController.SetActive(false);
             popUpConfirmationController.SetActive(true);
         }
         else
@@ -117,8 +134,8 @@ public class MainMenuManager : MonoBehaviour
             projectSavingSystem.SaveAll();
 
             menuController.SetActive(false);
-            levelSelectionController.OpenLevelSelection();
-            MainMenuEvents.TriggerCameraToLevelSelection();
+
+            levelSelectionController.OpenLevelSelectionAndPlayAnimations();
         }
     }
 
@@ -147,7 +164,7 @@ public class MainMenuManager : MonoBehaviour
         menuController.RefreshButtonVisibility();
     }
 
-    private void OnRequestCameraFocusArtefact(Transform transform)
+    private void OnRequestOpenArtefactDetail(ArtefactData data)
     {
         backgroundController.SetActive(true);
     }
@@ -159,12 +176,19 @@ public class MainMenuManager : MonoBehaviour
 
     private void OnRequestOpenSettings()
     {
+        menuController.SetActive(false);
         settingsController.SetActive(true);
     }
 
     private void OnRequestQuit()
     {
+        menuController.SetActive(false);
         quitController.SetActive(true);
+    }
+
+    private void OnRequestShowBackground(bool show)
+    {
+        backgroundController.SetActive(show);
     }
 
     private void OnConfirmNewGame()
@@ -176,11 +200,29 @@ public class MainMenuManager : MonoBehaviour
         
         projectSavingSystem.SaveAll();
 
+        isFirstSessionLoad = true;
+
         _ = sceneLoader.LoadSceneAsync(splashSceneName);
     }
 
     private void OnCancelNewGame()
     {
         popUpConfirmationController.SetActive(false);
+        menuController.SetActive(true);
+    }
+
+    private void OnSettingsClosed()
+    {
+        menuController.SetActive(true);
+    }
+
+    private void OnQuitCancelled()
+    {
+        menuController.SetActive(true);
+    }
+
+    private void HandleLoadingFinished()
+    {
+        AudioEvents.TriggerPlayBGMMainMenu();
     }
 }

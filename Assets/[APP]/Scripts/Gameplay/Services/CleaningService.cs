@@ -7,8 +7,9 @@ using Modules;
 
 public class CleaningService : IInitializable, IDisposable
 {
-    private readonly HashSet<CleaningHardObject> cleaningChunks = new();
-    private readonly HashSet<CleaningSurfaceObject> cleaningSurfaces = new();
+    private readonly HashSet<ICleanSurface> cleanSurfaces = new();
+    private readonly HashSet<ICleanChunk> cleanChunks = new();
+
     public bool isCleaning;
 
     private int totalHardObjects;
@@ -19,76 +20,84 @@ public class CleaningService : IInitializable, IDisposable
 
     public void Initialize()
     {
-        CleaningHardObject.OnCreated += RegisterChunk;
-        CleaningHardObject.OnDestroy += CalculateChunks;
-        CleaningSurfaceObject.OnCreated += RegisterSurface;
+        CleaningChunk.OnCreated += RegisterChunk;
+        CleaningChunk.OnDestroyed += CalculateChunks;
+        CleaningSurface.OnCreated += RegisterSurface;
     }
 
     public void Dispose()
     {
-        CleaningHardObject.OnCreated -= RegisterChunk;
-        CleaningHardObject.OnDestroy -= CalculateChunks;
-        CleaningSurfaceObject.OnCreated -= RegisterSurface;
+        CleaningChunk.OnCreated -= RegisterChunk;
+        CleaningChunk.OnDestroyed -= CalculateChunks;
+        CleaningSurface.OnCreated -= RegisterSurface;
     }
 
-    public void RegisterSurface(CleaningSurfaceObject cleanObj)
+    private void RegisterChunk(CleaningChunk chunk)
     {
-        cleaningSurfaces.Add(cleanObj);
+        cleanChunks.Add(chunk);
+        totalHardObjects++;
     }
 
-    public void RegisterChunk(CleaningHardObject cleanObj)
+    private void CalculateChunks(CleaningChunk chunk)
     {
-        if (cleaningChunks.Add(cleanObj))
-        {
-            totalHardObjects++;
-        }
-    }
-
-    public void CalculateChunks(CleaningHardObject cleanObj)
-    {
-        if (cleaningChunks.Remove(cleanObj))
+        if (cleanChunks.Remove(chunk))
         {
             destroyedHardObjects++;
         }
     }
 
-    public void TryCleaning(ICleanSurfaceObject clean, Vector2 textureSurface, Texture2D brush)
+    private void RegisterSurface(ICleanSurface surface)
     {
-        if (clean == null || brush == null)
-            return;
+        Debug.Log("Registering clean surface: " + surface);
+        cleanSurfaces.Add(surface);
+    }
 
-        isCleaning = true;
-
-        clean.TryClean(textureSurface, brush);
+    public void CleanSurface(ICleanSurface surface, Texture2D brush, Vector3 hitPoint, Vector3 hitNormal, Vector3 direction, float scale, float strength, Color color)
+    {
+        if (!cleanSurfaces.Contains(surface)) return;
+        surface?.CleanSurface(hitPoint, brush, hitNormal, direction, scale, strength);
         OnSurfaceCleaningUpdate?.Invoke(CalculateSurfaceProgress());
     }
 
-    public void TryCleaningHardSurface(ICleanHardObject clean)
+    public void CleanChunk(ICleanChunk chunk)
     {
-        isCleaning = true;
-
-        clean.Hit();
+        if (!cleanChunks.Contains(chunk)) return;
+        chunk?.Hit();
         OnHardCleaningUpdate?.Invoke(GetHardProgress());
     }
 
-    public void EndClean()
+    public void ForceCleanAll()
     {
-        isCleaning = false;
+        foreach (ICleanSurface surface in cleanSurfaces)
+        {
+            if (surface != null) surface.ForceClean();
+        }
+
+        List<ICleanChunk> chunksToDestroy = new List<ICleanChunk>(cleanChunks);
+
+        for (int i = 0; i < chunksToDestroy.Count; i++)
+        {
+            ICleanChunk chunk = chunksToDestroy[i];
+            if (chunk != null) chunk.ForceClean();
+        }
+
+        OnSurfaceCleaningUpdate?.Invoke(1f);
+        OnHardCleaningUpdate?.Invoke(1f);
     }
 
     private float CalculateSurfaceProgress()
     {
-        if (cleaningSurfaces.Count == 0)
+        if (cleanSurfaces.Count == 0)
             return 1f;
 
         float total = 0;
 
-        foreach (var surface in cleaningSurfaces)
+        foreach (var surface in cleanSurfaces)
         {
-            total += surface.GetCleanProgress();
+            total += surface.GetCleaningProgress();
         }
-
-        return total / cleaningSurfaces.Count;
+        float averagePercentage = total / cleanSurfaces.Count;
+        return averagePercentage / 100;
     }
 
     public float GetHardProgress()
@@ -98,5 +107,4 @@ public class CleaningService : IInitializable, IDisposable
 
         return (float)destroyedHardObjects / totalHardObjects;
     }
-
 }

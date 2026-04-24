@@ -31,6 +31,7 @@ MonoBehaviour:
     You got this! :)'
   - P.S So your mom was an archeologist? Her love for history definitely shows in
     you! How is she doing?
+  customGameplayBGM: 3
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: ee1c9555de2d2e742be6e1eb8ce62c5f, type: 3}
   postRestorationPagePrefab: {fileID: 8866635996392126511, guid: 2fcecb73a18c29e4687f0a801efa0119, type: 3}
   unlockedByDefault: 0
@@ -38,15 +39,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: be5bcc866d7c24e92a67ef37e57beff7, type: 2}
   allowedToolTypes: -1
   artefactFragmentDatas:
-  - prefab: {fileID: 2095985919464682037, guid: 4ab9dbe6c2bbb42c3bccb17f9cb736f5, type: 3}
+  - prefab: {fileID: 7039195393670596243, guid: 6781f9a25090242b68110397376fdf36, type: 3}
     spawnTransform:
-      rotation: {x: 25.314, y: 54.974, z: 41.244}
-      position: {x: -0.74, y: -1.088, z: 2.4}
-  - prefab: {fileID: 5238021633170566346, guid: 4dcfb79549dd64c74ba5d0291258c6c4, type: 3}
+      rotation: {x: 28.243, y: 1.889, z: 39.599}
+      position: {x: -2.06, y: 0.941, z: 2.51}
+  - prefab: {fileID: 6601395531800254230, guid: ed45e9c4544d24c8ab43da0bd66af490, type: 3}
     spawnTransform:
-      rotation: {x: 0, y: 34.757, z: 0}
-      position: {x: -2.54, y: -0.7, z: 1.63}
-  - prefab: {fileID: 3799182504022232384, guid: 9ee5403fae64047df85dda737e04376f, type: 3}
+      rotation: {x: 0, y: 16.254, z: 0}
+      position: {x: 0.4599998, y: 1.12, z: 2.48}
+  - prefab: {fileID: 5819122582146555224, guid: 47714516a7b58474f81f14b613e15381, type: 3}
     spawnTransform:
-      rotation: {x: 30.334, y: 67.198, z: 65.41}
-      position: {x: 1.56, y: -0.992, z: 1.83}
+      rotation: {x: 36.293, y: 120.495, z: 65.398}
+      position: {x: 3, y: 0.874, z: 2.686}
+  finalRotation: {x: 50, y: 0, z: 0}
