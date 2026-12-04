@@ -32,8 +32,6 @@ public class GameplayUIManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float delayUntilAutoWrappedUp = 1.5f;
     [SerializeField] private float wrapUpThreshold = 95f;
-    private float lastEscapeTime;
-
     private bool isHintShown = false;
 
     private CleaningService cleaningService;
@@ -118,6 +116,7 @@ public class GameplayUIManager : MonoBehaviour
 
         if (gameplayManager.isTutorialAvailable)
         {
+            //TUTORIAL [DRAG]
             tutorialService.StartTutorial(0, 0);
         }
         else
@@ -252,18 +251,19 @@ public class GameplayUIManager : MonoBehaviour
 
         if (shouldShowHintToggle)
         {
-            if (gameplayManager.isTutorialAvailable)
+            //TUTORIAL [HINT]
+            // if (gameplayManager.isTutorialAvailable)
+            // {
+            //     if (tutorialService.CurrentStage == 1 && tutorialService.CurrentModule == 0)
+            //         tutorialService.StartTutorial(1, 0);
+            // }
+            // else
+            // {
+            if (tutorialService.CurrentStage != 2)
             {
-                if (tutorialService.CurrentStage == 1 && tutorialService.CurrentModule == 0)
-                    tutorialService.StartTutorial(1, 0);
+                tutorialService.LockTutorialState();
             }
-            else
-            {
-                if (tutorialService.CurrentStage != 2)
-                {
-                    tutorialService.LockTutorialState();
-                }
-            }
+            // }
         }
 
         mainUIController.ShowHintToggle(shouldShowHintToggle);
@@ -329,6 +329,7 @@ public class GameplayUIManager : MonoBehaviour
         // Change to "progress >= 1f" if you want them to destroy ALL chunks before the brush tutorial!
         if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 3 && progress > 0f)
         {
+            //TUTORIAL [PROGRESS BAR]
             tutorialService.CompleteAndAdvance(true);
 #if UNITY_EDITOR || UNITY_IOS || UNITY_ANDROID
             tutorialService.TriggerHighlight(false, ToolType.Chisel);
@@ -340,9 +341,8 @@ public class GameplayUIManager : MonoBehaviour
     private void HandleSurfaceCleaningUpdate(float progress)
     {
         UpdateProgress(ProgressType.Dust, progress);
-
         // Wait until they have scrubbed away at least 5% of the dust
-        if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 4 && progress >= 0.01f)
+        if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 4 && progress >= 0.15f)
         {
 #if UNITY_EDITOR || UNITY_IOS || UNITY_ANDROID
             tutorialService.TriggerHighlight(false, ToolType.Brush);

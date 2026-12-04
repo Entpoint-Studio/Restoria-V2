@@ -5,8 +5,9 @@ using VContainer.Unity;
 
 public class CameraService : IInitializable, ITickable, IDisposable
 {
-    private readonly InputSystemService inputSystemService;
     private readonly Camera camera;
+    private readonly FragmentService fragmentService;
+    private readonly ToolService toolService;
 
     private readonly float rotationSpeed = 50f;
     private readonly float boardPitch = 63f;
@@ -19,10 +20,11 @@ public class CameraService : IInitializable, ITickable, IDisposable
     private Vector2 currentMousePosition;
 
     [Inject]
-    public CameraService(InputSystemService inputSystemService, Camera camera)
+    public CameraService(Camera camera, FragmentService fragmentService, ToolService toolService)
     {
-        this.inputSystemService = inputSystemService;
         this.camera = camera;
+        this.fragmentService = fragmentService;
+        this.toolService = toolService;
     }
 
     public void Initialize()
@@ -49,6 +51,17 @@ public class CameraService : IInitializable, ITickable, IDisposable
 
     public void Tick()
     {
+        if (fragmentService.IsAllPiecesAssembled())
+        {
+            if (Mathf.Approximately(currentPitch, initialPitch)) return;
+
+            currentPitch = Mathf.MoveTowards(currentPitch, initialPitch, rotationSpeed * Time.deltaTime);
+            camera.transform.localRotation = Quaternion.Euler(currentPitch, defaultYRotation, defaultZRotation);
+            return;
+        }
+
+        if (toolService.isCleaning) return;
+
         if (currentMousePosition.y >= Screen.height - (Screen.height / 10))
         {
             currentPitch = Mathf.MoveTowards(currentPitch, boardPitch, rotationSpeed * Time.deltaTime);

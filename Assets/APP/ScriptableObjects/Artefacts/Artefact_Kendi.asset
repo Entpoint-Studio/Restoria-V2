@@ -73,7 +73,7 @@ MonoBehaviour:
     spawnTransform:
       rotation: {x: 0, y: 0, z: 0}
       position: {x: 0.19, y: 1.61, z: 2.56}
-  finalRotation: {x: 50, y: 0, z: 0}
+  finalRotation: {x: 80, y: 0, z: 0}
   finalScaleMultiplier: 0
   clueTreshold: 80
   zoomValue: 1.5

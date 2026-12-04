@@ -211,7 +211,6 @@ public class GameplayManager : IInitializable, IDisposable
                 if (!isTutorialAvailable)
                 {
                     // gameplayToolManager.SetToolVisibility(ToolType, true);
-                    Debug.Log("SetToolVisibility tool ya");
                     gameplayToolUIManager.SetToolVisibility(ToolType, true);
                 }
             }

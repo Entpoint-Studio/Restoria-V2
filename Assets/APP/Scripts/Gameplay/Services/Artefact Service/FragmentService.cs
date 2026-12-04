@@ -73,4 +73,19 @@ public class FragmentService : IInitializable, IDisposable
         }
         return null;
     }
+
+    public bool IsAllPiecesAssembled()
+    {
+        foreach (var piece in registry)
+        {
+            if (piece is IArtefactPart part)
+            {
+                if (part.CurrentState != ArtefactPieceState.Assembled)
+                {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 }

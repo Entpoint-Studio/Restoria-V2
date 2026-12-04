@@ -133,6 +133,7 @@ public class Inspection : MonoBehaviour
         //rotate tutorial
         if (!tutorialService.IsProcessing && tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 2)
         {
+            //TUTORIAL [BRUSH]
             tutorialService.CompleteAndAdvance(true);
             tutorialService.TriggerHighlight(true, ToolType.Chisel);
         }
@@ -164,6 +165,7 @@ public class Inspection : MonoBehaviour
         //zoom tutorial
         if (!tutorialService.IsProcessing && tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 1)
         {
+            //TUTORIAL [ROTATE]
             tutorialService.CompleteAndAdvance(true);
         }
     }

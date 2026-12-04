@@ -30,7 +30,7 @@ public class TutorialDragAnimator : TutorialAnimatorBase
 
     private RectTransform canvasRect;
     private Canvas parentCanvas;
-    
+
     private bool isAdvancing = false;
 
     [Inject]
@@ -56,11 +56,11 @@ public class TutorialDragAnimator : TutorialAnimatorBase
         detectionService.OnInteractDetected += HandleObjectHover;
         ArtefactPieceStateMachine.OnCreated += HandlePieceSpawned;
         AssembleEvents.OnAssemblePerformed += HandleAssemblyPerformed;
-        
+
         HideUIElements();
         isAdvancing = false;
         FindExistingArtefact();
-        
+
         if (artefactStartTarget != null && !isTaskCompleted && !isAdvancing)
         {
             StartTutorialSequence(true);
@@ -98,8 +98,9 @@ public class TutorialDragAnimator : TutorialAnimatorBase
         }
 
         // Now that it's ready, trigger the advancement!
-        if (tutorialService != null) 
+        if (tutorialService != null)
         {
+            //TUTORIAL [ZOOM]
             tutorialService.CompleteAndAdvance(true);
         }
         CompleteTutorial();
@@ -109,12 +110,12 @@ public class TutorialDragAnimator : TutorialAnimatorBase
     private void FindExistingArtefact()
     {
         var targetPiece = fragmentService.GetFirstAvailablePiece();
-        if (targetPiece != null) 
+        if (targetPiece != null)
         {
             artefactStartTarget = targetPiece.transform;
-            
+
             float distance = Vector3.Distance(artefactStartTarget.position, assemblyService.GetInspectPoint().position);
-            if (distance <= 0.1f) 
+            if (distance <= 0.1f)
             {
                 TriggerSafeAdvancement();
             }
@@ -128,7 +129,7 @@ public class TutorialDragAnimator : TutorialAnimatorBase
             artefactStartTarget = piece.transform;
 
             float distance = Vector3.Distance(artefactStartTarget.position, assemblyService.GetInspectPoint().position);
-            if (distance <= 0.1f) 
+            if (distance <= 0.1f)
             {
                 TriggerSafeAdvancement();
                 return;
@@ -163,9 +164,9 @@ public class TutorialDragAnimator : TutorialAnimatorBase
         cursorImage.sprite = defaultCursorSprite;
         if (physicalMouseImage != null) physicalMouseImage.sprite = mouseDefaultSprite;
         if (dottedGameObject != null) dottedGameObject.SetActive(false);
-        
+
         if (overlayController != null) overlayController.ShowOverlay(artefactStartTarget);
-        
+
         PlayDragAnimation();
     }
 
@@ -186,7 +187,7 @@ public class TutorialDragAnimator : TutorialAnimatorBase
         dragSequence = DOTween.Sequence();
 
         Camera uiCam = parentCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : mainCam;
-        
+
         Vector2 startScreen = mainCam.WorldToScreenPoint(artefactStartTarget.position);
         Vector2 endScreen = mainCam.WorldToScreenPoint(assemblyService.GetInspectPoint().position);
 
@@ -202,37 +203,41 @@ public class TutorialDragAnimator : TutorialAnimatorBase
         {
             dottedRect.anchoredPosition = startLocal;
             dottedRect.sizeDelta = new Vector2(dottedRect.sizeDelta.x, 0);
-            
+
             Vector2 direction = endLocal - startLocal;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             dottedRect.localRotation = Quaternion.Euler(0, 0, angle - 90f);
         }
 
-        dragSequence.AppendCallback(() => {
+        dragSequence.AppendCallback(() =>
+        {
             cursorImage.sprite = hoverCursorSprite;
             if (physicalMouseImage != null) physicalMouseImage.sprite = mouseDefaultSprite;
         });
         dragSequence.AppendInterval(0.3f);
 
-        dragSequence.AppendCallback(() => {
+        dragSequence.AppendCallback(() =>
+        {
             cursorImage.sprite = grabCursorSprite;
             if (physicalMouseImage != null) physicalMouseImage.sprite = mouseLeftClickSprite;
             if (clickIndicatorObject != null) clickIndicatorObject.SetActive(true);
         });
         dragSequence.AppendInterval(0.2f);
 
-        dragSequence.AppendCallback(() => {
+        dragSequence.AppendCallback(() =>
+        {
             if (physicalMouseImage != null) physicalMouseImage.sprite = mouseLeftClickSprite;
             if (dottedGameObject != null) dottedGameObject.SetActive(true);
             if (clickIndicatorObject != null) clickIndicatorObject.SetActive(false);
         });
 
-        dragSequence.Append(DOVirtual.Float(0f, 1f, 1.5f, (val) => {
+        dragSequence.Append(DOVirtual.Float(0f, 1f, 1.5f, (val) =>
+        {
             if (artefactStartTarget == null) return;
-            
+
             Vector2 currentStartScreen = mainCam.WorldToScreenPoint(artefactStartTarget.position);
             Vector2 currentEndScreen = mainCam.WorldToScreenPoint(assemblyService.GetInspectPoint().position);
-            
+
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, currentStartScreen, uiCam, out Vector2 dynamicStartLocal);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, currentEndScreen, uiCam, out Vector2 dynamicEndLocal);
 
@@ -241,28 +246,30 @@ public class TutorialDragAnimator : TutorialAnimatorBase
             if (dottedRect != null)
             {
                 dottedRect.anchoredPosition = dynamicStartLocal;
-                
+
                 Vector2 direction = dynamicEndLocal - dynamicStartLocal;
                 float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                 dottedRect.localRotation = Quaternion.Euler(0, 0, angle - 90f);
-                
+
                 float currentDistance = direction.magnitude * val;
                 dottedRect.sizeDelta = new Vector2(dottedRect.sizeDelta.x, currentDistance);
             }
         }).SetEase(Ease.InOutSine));
 
-        dragSequence.AppendCallback(() => {
+        dragSequence.AppendCallback(() =>
+        {
             cursorImage.sprite = hoverCursorSprite;
             if (physicalMouseImage != null) physicalMouseImage.sprite = mouseDefaultSprite;
             if (dottedGameObject != null) dottedGameObject.SetActive(false);
             if (clickIndicatorObject != null) clickIndicatorObject.SetActive(true);
         });
-        
+
         dragSequence.AppendInterval(0.2f);
-        dragSequence.AppendCallback(() => {
+        dragSequence.AppendCallback(() =>
+        {
             if (clickIndicatorObject != null) clickIndicatorObject.SetActive(false);
         });
-        
+
         dragSequence.AppendInterval(0.3f);
         dragSequence.OnComplete(OnSequenceLoopComplete);
     }
