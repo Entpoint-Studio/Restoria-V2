@@ -45,7 +45,7 @@ MonoBehaviour:
       value: {fileID: 8300000, guid: 24f8029b14dd54306a5b97ab5f288a0c, type: 3}
       type: 1
     - key: SFX_Cloth
-      value: {fileID: 8300000, guid: c411b4f891fff4cf5882641ff66b7fa7, type: 3}
+      value: {fileID: 8300000, guid: cb7712e75930a44c8aa5e80ebf56c261, type: 3}
       type: 1
     - key: SFX_Finish
       value: {fileID: 8300000, guid: 0c353ebf1e00d4cafbda08945bf21dcc, type: 3}
