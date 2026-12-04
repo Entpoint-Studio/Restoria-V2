@@ -127,6 +127,7 @@ Material:
     - _ClueStrength: 0
     - _Cull: 2
     - _Cutoff: 0.5
+    - _CycleTime: 2
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DirtStrength: 0.9
@@ -135,6 +136,10 @@ Material:
     - _Emission: 0.01
     - _EmissionTreshold: 0.76
     - _EnvironmentReflections: 1
+    - _FlashDuratioin: 0.3
+    - _FlashDuration: 0.3
+    - _FlashIntensity: 0.8
+    - _FlashTime: 1.5
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -144,12 +149,19 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
+    - _Rotation: 0.5
+    - _ShineActive: 1
+    - _ShineOffset: 1.5
+    - _ShineProgress: -1.5
+    - _ShineStartTime: 0
+    - _ShineWidth: 0.25
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
+    - _WaveSpeed: 2
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
@@ -159,6 +171,9 @@ Material:
     - _ClueColor: {r: 8.530966, g: 7.790356, b: 0.52312547, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShineDirection: {r: 1, g: 1, b: 0, a: 0}
+    - _ShineOrigin: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

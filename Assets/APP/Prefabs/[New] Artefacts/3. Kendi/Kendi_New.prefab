@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &9219254292184456450
 Transform:
   m_ObjectHideFlags: 0
@@ -214,6 +214,7 @@ MonoBehaviour:
   paintedPixel: 0
   progress: 0
   isDirtRemoved: 0
+  forceClearTreshold: 99
   maskTexturePropertyName: _SubMask
   maskTexture: {fileID: 2800000, guid: 35de5df5aea2a40fea449ce8e1950ed2, type: 3}
 --- !u!1001 &557107357643273506
@@ -227,6 +228,18 @@ PrefabInstance:
     - target: {fileID: 2680360473540235588, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
       propertyPath: m_Name
       value: Dirt_3B
+      objectReference: {fileID: 0}
+    - target: {fileID: 2680360473540235588, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4895742001259466602, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6597634749758593544, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7071709368896758036, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
       propertyPath: m_LocalScale.x
@@ -350,9 +363,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3780214613820907452, guid: 5cbcf23a89300408280acd8c7ccbb5c5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4289372190983522469, guid: 5cbcf23a89300408280acd8c7ccbb5c5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5281746632473817113, guid: 5cbcf23a89300408280acd8c7ccbb5c5, type: 3}
       propertyPath: m_Name
       value: Dirt_1F (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5281746632473817113, guid: 5cbcf23a89300408280acd8c7ccbb5c5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -424,9 +449,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 22.159
       objectReference: {fileID: 0}
+    - target: {fileID: 4978047457070712328, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5787980626305514640, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
       propertyPath: m_Name
       value: Dirt_2F
+      objectReference: {fileID: 0}
+    - target: {fileID: 5787980626305514640, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7302304184469877673, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -449,6 +486,14 @@ PrefabInstance:
     - target: {fileID: 269080830381748079, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
       propertyPath: m_Name
       value: Dirt_6B
+      objectReference: {fileID: 0}
+    - target: {fileID: 269080830381748079, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3522414879504220530, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7681637568429591632, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
       propertyPath: m_LocalScale.x
@@ -502,6 +547,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 20.776993
       objectReference: {fileID: 0}
+    - target: {fileID: 8205647212317100481, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8739896969803702921, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -524,6 +573,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9219254292184456450}
     m_Modifications:
+    - target: {fileID: 668901402569165289, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2402131733741211943, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -531,6 +584,10 @@ PrefabInstance:
     - target: {fileID: 3162366322042703408, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
       propertyPath: m_Name
       value: Dirt_2B (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3162366322042703408, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5428186550144368543, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
       propertyPath: m_LocalScale.x
@@ -583,6 +640,10 @@ PrefabInstance:
     - target: {fileID: 5428186550144368543, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149459453666266945, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -654,14 +715,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -96.85
       objectReference: {fileID: 0}
+    - target: {fileID: 4978047457070712328, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5787980626305514640, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
       propertyPath: m_Name
       value: Dirt_2F (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5787980626305514640, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6906534420355799326, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f5a515482dc5e4111b25b4b8fe28b79d, type: 2}
+    - target: {fileID: 7302304184469877673, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -732,9 +805,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 15.103
       objectReference: {fileID: 0}
+    - target: {fileID: 3780214613820907452, guid: 5cbcf23a89300408280acd8c7ccbb5c5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4289372190983522469, guid: 5cbcf23a89300408280acd8c7ccbb5c5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5281746632473817113, guid: 5cbcf23a89300408280acd8c7ccbb5c5, type: 3}
       propertyPath: m_Name
       value: Dirt_1F
+      objectReference: {fileID: 0}
+    - target: {fileID: 5281746632473817113, guid: 5cbcf23a89300408280acd8c7ccbb5c5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -806,9 +891,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -76.502
       objectReference: {fileID: 0}
+    - target: {fileID: 4978047457070712328, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5787980626305514640, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
       propertyPath: m_Name
       value: Dirt_2F (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5787980626305514640, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7302304184469877673, guid: ce0b946f04aeb441a934d900cdce552a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -828,9 +925,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9219254292184456450}
     m_Modifications:
+    - target: {fileID: 4502020865900859461, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6133640787909872424, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
       propertyPath: m_Name
       value: Dirt_4F
+      objectReference: {fileID: 0}
+    - target: {fileID: 6133640787909872424, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6439571726671338359, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8209120528381166459, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
       propertyPath: m_LocalScale.x
@@ -906,6 +1015,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f5a515482dc5e4111b25b4b8fe28b79d, type: 2}
+    - target: {fileID: 1148958334970132878, guid: a51f7df91ccd74a5d97bb134c3a14ec9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1440005320883917456, guid: a51f7df91ccd74a5d97bb134c3a14ec9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1442408930083509316, guid: a51f7df91ccd74a5d97bb134c3a14ec9, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.4
@@ -962,6 +1079,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dirt_4B
       objectReference: {fileID: 0}
+    - target: {fileID: 5660754642021767957, guid: a51f7df91ccd74a5d97bb134c3a14ec9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -980,9 +1101,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9219254292184456450}
     m_Modifications:
+    - target: {fileID: 668901402569165289, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3162366322042703408, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
       propertyPath: m_Name
       value: Dirt_2B
+      objectReference: {fileID: 0}
+    - target: {fileID: 3162366322042703408, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5428186550144368543, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
       propertyPath: m_LocalScale.x
@@ -1036,6 +1165,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -85.355
       objectReference: {fileID: 0}
+    - target: {fileID: 7149459453666266945, guid: 9c36c60bcdd2c47538166df1ec2c15cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1054,9 +1187,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9219254292184456450}
     m_Modifications:
+    - target: {fileID: 4502020865900859461, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6133640787909872424, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
       propertyPath: m_Name
       value: Dirt_4F (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6133640787909872424, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6439571726671338359, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7079231843205243389, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1136,6 +1281,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dirt_6B (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 269080830381748079, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3522414879504220530, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7681637568429591632, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.29999998
@@ -1187,6 +1340,10 @@ PrefabInstance:
     - target: {fileID: 7681637568429591632, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -76.252
+      objectReference: {fileID: 0}
+    - target: {fileID: 8205647212317100481, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8739896969803702921, guid: 16e06952f0c6846feb0bd07f31b4556c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1266,6 +1423,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dirt_1B (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3168721936651061599, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050957474797760199, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797710508419753290, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1340,6 +1509,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dirt_1B (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 3168721936651061599, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050957474797760199, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797710508419753290, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9120957634281338723, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1362,9 +1543,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9219254292184456450}
     m_Modifications:
+    - target: {fileID: 220335135742675891, guid: 427626388211548cf998e74027647693, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2160324647313138889, guid: 427626388211548cf998e74027647693, type: 3}
       propertyPath: m_Name
       value: Dirt_3F
+      objectReference: {fileID: 0}
+    - target: {fileID: 2160324647313138889, guid: 427626388211548cf998e74027647693, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2216884468664551005, guid: 427626388211548cf998e74027647693, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8926130352971811439, guid: 427626388211548cf998e74027647693, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1480,6 +1673,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dirt_1B (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 3168721936651061599, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050957474797760199, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797710508419753290, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9120957634281338723, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1502,9 +1707,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9219254292184456450}
     m_Modifications:
+    - target: {fileID: 4502020865900859461, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6133640787909872424, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
       propertyPath: m_Name
       value: Dirt_4F (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6133640787909872424, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6439571726671338359, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8209120528381166459, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
       propertyPath: m_LocalScale.x
@@ -1576,9 +1793,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9219254292184456450}
     m_Modifications:
+    - target: {fileID: 4502020865900859461, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6133640787909872424, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
       propertyPath: m_Name
       value: Dirt_4F (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6133640787909872424, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6439571726671338359, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8209120528381166459, guid: a85bbca97e4734cbd803bc6be5e5d742, type: 3}
       propertyPath: m_LocalScale.x
@@ -1706,6 +1935,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dirt_1B
       objectReference: {fileID: 0}
+    - target: {fileID: 3168721936651061599, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050957474797760199, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797710508419753290, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1784,6 +2025,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dirt_5B
       objectReference: {fileID: 0}
+    - target: {fileID: 6768210781492487688, guid: 22012730be1b04fe0b03f0cace03fda9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7333086099065169453, guid: 22012730be1b04fe0b03f0cace03fda9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8916336822339575492, guid: 22012730be1b04fe0b03f0cace03fda9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1805,6 +2058,18 @@ PrefabInstance:
     - target: {fileID: 2680360473540235588, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
       propertyPath: m_Name
       value: Dirt_3B (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2680360473540235588, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4895742001259466602, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6597634749758593544, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7071709368896758036, guid: 53cd5be7d6bb5497ba27674503c3edbe, type: 3}
       propertyPath: m_LocalScale.x
@@ -1932,9 +2197,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 20.453
       objectReference: {fileID: 0}
+    - target: {fileID: 1231276523067356672, guid: f72dbcb8121b84f56b1eb8d1f5a54cdb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3570830321361618328, guid: f72dbcb8121b84f56b1eb8d1f5a54cdb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8056421034369182514, guid: f72dbcb8121b84f56b1eb8d1f5a54cdb, type: 3}
       propertyPath: m_Name
       value: Dirt_5F
+      objectReference: {fileID: 0}
+    - target: {fileID: 8056421034369182514, guid: f72dbcb8121b84f56b1eb8d1f5a54cdb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1954,6 +2231,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9219254292184456450}
     m_Modifications:
+    - target: {fileID: 530872762586210229, guid: d8c6857a53cde49828d2550aa644d186, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1897289552611606609, guid: d8c6857a53cde49828d2550aa644d186, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.6000001
@@ -2006,9 +2287,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3002733835776984934, guid: d8c6857a53cde49828d2550aa644d186, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7401754428681147138, guid: d8c6857a53cde49828d2550aa644d186, type: 3}
       propertyPath: m_Name
       value: Dirt_6F
+      objectReference: {fileID: 0}
+    - target: {fileID: 7401754428681147138, guid: d8c6857a53cde49828d2550aa644d186, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2083,6 +2372,18 @@ PrefabInstance:
     - target: {fileID: 3168721936651061599, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
       propertyPath: m_Name
       value: Dirt_1B (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3168721936651061599, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050957474797760199, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797710508419753290, guid: a896ffc45681d49099f3f71ccb10ac7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
