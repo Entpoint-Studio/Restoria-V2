@@ -19,7 +19,7 @@ MonoBehaviour:
   holdDuration: 0.5
   holdMoveTolerance: 5
   socketSnapDistance: 2
-  emptySlotDistance: 7
+  emptySlotDistance: 1
   recenterAnimDuration: 0.5
   inspectionMinDistance: 2
   inspectionZoomSpeed: 15

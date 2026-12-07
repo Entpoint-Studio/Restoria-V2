@@ -58,7 +58,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DirtTexture:
-        m_Texture: {fileID: 2800000, guid: e995db45a953947b18f7c11157570f47, type: 3}
+        m_Texture: {fileID: 2800000, guid: d456dcf32e3c2465eb34e782350e2f66, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -70,7 +70,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTexture:
-        m_Texture: {fileID: 2800000, guid: cad172a401d8c4eb2a82119682c9ad4c, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7e4fa5fb08e034e8e84a331444a7325c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Mask:
@@ -78,7 +78,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetalicTexture:
-        m_Texture: {fileID: 2800000, guid: b1880077457fc47e4b5c3e7862243e4e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4d50dcd4e7cda4f979ca6a195ea4a110, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -86,7 +86,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalTexture:
-        m_Texture: {fileID: 2800000, guid: 6d715641a3f4f467c87402345c78e464, type: 3}
+        m_Texture: {fileID: 2800000, guid: 127ddade04cda4dbc82c76c436c3ee0a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -138,6 +138,9 @@ Material:
     - _Emission: 0
     - _EmissionTreshold: 0
     - _EnvironmentReflections: 1
+    - _FlashDuration: 0.3
+    - _FlashIntensity: 0.8
+    - _FlashTime: 1.5
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -149,6 +152,10 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
+    - _ShineActive: 1
+    - _ShineOffset: 1.5
+    - _ShineStartTime: 2
+    - _ShineWidth: 0.25
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
@@ -156,6 +163,7 @@ Material:
     - _SrcBlendAlpha: 1
     - _Step: 0.01
     - _Surface: 0
+    - _WaveSpeed: 3
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
@@ -165,6 +173,9 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DirtColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShineDirection: {r: 1, g: 1, b: 0, a: 0}
+    - _ShineOrigin: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -15,9 +15,7 @@ MonoBehaviour:
   baseData:
     id: Artefact_Keris
     itemName: Kris
-    itemDescription: The kris, with its sinuous, snakelike blade, is the most characteristic
-      weapon of Indonesia. Considered from early times to be imbued with great spiritual
-      power, it is still an integral part of Indonesian culture.
+    itemDescription: The kris, with its sinuous, snakelike blade, is the most characteristic weapon of Indonesia. Considered from early times to be imbued with great spiritual power, it is still an integral part of Indonesian culture.
     itemIcon: {fileID: 21300000, guid: b85b78e13cb888d469a9c0e0a9a5df4a, type: 3}
     exclude: 0
   localizedItemName:
@@ -61,10 +59,8 @@ MonoBehaviour:
 
     Take great care of this one
 
-    -Ms.
-    Maya'
-  - P.S So your mom was an archeologist? Her love for history definitely shows in
-    you! How is she doing?
+    -Ms. Maya'
+  - P.S So your mom was an archeologist? Her love for history definitely shows in you! How is she doing?
   customGameplayBGM: 4
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: 59d4cec8c38bc594ea457d5bb96c16c0, type: 3}
   postRestorationPagePrefabs:
@@ -86,7 +82,7 @@ MonoBehaviour:
     spawnTransform:
       rotation: {x: 0, y: 72.334, z: 0}
       position: {x: -0.91, y: 0.8399999, z: 2.74}
-  finalRotation: {x: 345, y: 56, z: 150}
+  finalRotation: {x: 345, y: 70, z: 175}
   finalScaleMultiplier: 0
   clueTreshold: 80
   zoomValue: 1.28

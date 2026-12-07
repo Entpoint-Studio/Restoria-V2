@@ -23,6 +23,7 @@ public class GameplayUIManager : MonoBehaviour
     [SerializeField] private PauseController pauseController;
     [SerializeField] private SettingsController settingsController;
     [SerializeField] private PopUpConfirmationController quitConfirmationController;
+    [SerializeField] private ToolUIController toolUIController;
 
     [Header("Tutorial Canvas Configuration")]
     [SerializeField] private GameObject tutorialDesktopRoot;
@@ -31,6 +32,7 @@ public class GameplayUIManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float delayUntilAutoWrappedUp = 1.5f;
     [SerializeField] private float wrapUpThreshold = 95f;
+    private bool isHintShown = false;
 
     private CleaningService cleaningService;
     private FragmentService fragmentService;
@@ -77,7 +79,10 @@ public class GameplayUIManager : MonoBehaviour
     private void Awake()
     {
         if (toDoListCanvasGroup != null) toDoListCanvasGroup.alpha = 0f;
-        if (toDoListObject != null) toDoListObject.SetActive(false);
+        if (toDoListObject != null)
+        {
+            toDoListObject.SetActive(false);
+        }
 
         mainUIController.OnWrapUp += OnWrapUp;
         mainUIController.OnPauseRequest += PauseGame;
@@ -111,6 +116,7 @@ public class GameplayUIManager : MonoBehaviour
 
         if (gameplayManager.isTutorialAvailable)
         {
+            //TUTORIAL [DRAG]
             tutorialService.StartTutorial(0, 0);
         }
         else
@@ -118,13 +124,16 @@ public class GameplayUIManager : MonoBehaviour
             if (toDoListObject != null)
             {
                 toDoListObject.SetActive(true);
-                if (toDoListCanvasGroup != null) 
+
+                if (toDoListCanvasGroup != null)
                 {
                     toDoListCanvasGroup.alpha = 0f;
                     toDoListCanvasGroup.DOFade(1f, 1f).SetEase(Ease.OutQuad);
                 }
             }
         }
+
+        toolUIController.SetActive(true);
 
         HandleAssembleAvailability();
     }
@@ -233,22 +242,28 @@ public class GameplayUIManager : MonoBehaviour
 
         bool shouldShowHintToggle = surfaceProgress >= gameplayManager.clueTreshold;
 
+        if (!isHintShown && shouldShowHintToggle)
+        {
+            AudioEvents.TriggerPlayCustomSFX(Modules.SoundSystems.AudioKey.SFX_Hint);
+            mainUIController.ShowHintInfoTemporarily();
+            isHintShown = true;
+        }
+
         if (shouldShowHintToggle)
         {
-            if (gameplayManager.isTutorialAvailable)
+            //TUTORIAL [HINT]
+            // if (gameplayManager.isTutorialAvailable)
+            // {
+            //     if (tutorialService.CurrentStage == 1 && tutorialService.CurrentModule == 0)
+            //         tutorialService.StartTutorial(1, 0);
+            // }
+            // else
+            // {
+            if (tutorialService.CurrentStage != 2)
             {
-                if (tutorialService.CurrentStage == 1 && tutorialService.CurrentModule == 0)
-                    tutorialService.StartTutorial(1, 0);
+                tutorialService.LockTutorialState();
             }
-            else
-            {
-                AppLogger.Log("Masuk ke treshold Non Tutorial");
-
-                if (tutorialService.CurrentStage != 2)
-                {
-                    tutorialService.LockTutorialState();
-                }
-            }
+            // }
         }
 
         mainUIController.ShowHintToggle(shouldShowHintToggle);
@@ -288,6 +303,8 @@ public class GameplayUIManager : MonoBehaviour
         {
             isGamePaused = true;
             Time.timeScale = 0f;
+
+            toolUIController.SetActive(false);
             pauseController.SetActive(true);
 
             if (input != null)
@@ -296,6 +313,7 @@ public class GameplayUIManager : MonoBehaviour
             }
         }
     }
+
 
     private void HandleProgressUpdate(float progress)
     {
@@ -311,7 +329,8 @@ public class GameplayUIManager : MonoBehaviour
         // Change to "progress >= 1f" if you want them to destroy ALL chunks before the brush tutorial!
         if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 3 && progress > 0f)
         {
-            tutorialService.CompleteAndAdvance(true); 
+            //TUTORIAL [PROGRESS BAR]
+            tutorialService.CompleteAndAdvance(true);
 #if UNITY_EDITOR || UNITY_IOS || UNITY_ANDROID
             tutorialService.TriggerHighlight(false, ToolType.Chisel);
 #endif
@@ -322,9 +341,8 @@ public class GameplayUIManager : MonoBehaviour
     private void HandleSurfaceCleaningUpdate(float progress)
     {
         UpdateProgress(ProgressType.Dust, progress);
-        
         // Wait until they have scrubbed away at least 5% of the dust
-        if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 4 && progress >= 0.01f)
+        if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 4 && progress >= 0.15f)
         {
 #if UNITY_EDITOR || UNITY_IOS || UNITY_ANDROID
             tutorialService.TriggerHighlight(false, ToolType.Brush);
@@ -351,7 +369,6 @@ public class GameplayUIManager : MonoBehaviour
         if (endgameController.IsActive) return;
         endCamera.enabled = true;
 
-        AppLogger.Log("Wrap up!");
         if (tutorialService.CurrentStage == 1 && tutorialService.CurrentModule == 1)
         {
             tutorialService.CompleteStage();
@@ -370,6 +387,7 @@ public class GameplayUIManager : MonoBehaviour
             input.ChangeInputState(InputStateType.UI);
         }
 
+        toolUIController.SetActive(false);
         OnGameWrapped?.Invoke();
         AudioEvents.TriggerPlayCustomSFX(Modules.SoundSystems.AudioKey.SFX_Finish);
     }
@@ -385,6 +403,9 @@ public class GameplayUIManager : MonoBehaviour
         isGamePaused = false;
         Time.timeScale = 1f;
         pauseController.SetActive(false);
+
+        // SHOW TOOL UI DI SINI SAJA
+        toolUIController.SetActive(true);
 
         if (endgameController.IsActive)
         {
@@ -477,7 +498,7 @@ public class GameplayUIManager : MonoBehaviour
 
         // 1. VISIBILITY: Hidden before Module 5. Visible during and after Module 5.
         bool shouldBeVisible = stage > 0 || (stage == 0 && module >= 5);
-        
+
         if (toDoListObject != null)
         {
             if (shouldBeVisible && !toDoListObject.activeSelf)

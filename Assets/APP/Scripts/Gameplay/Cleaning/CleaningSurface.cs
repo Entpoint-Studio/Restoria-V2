@@ -40,6 +40,11 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
 
     private IDragObject parentDragObject;
 
+    private static readonly int ShineActiveId = Shader.PropertyToID("_ShineActive");
+    private static readonly int ShineStartTimeId = Shader.PropertyToID("_ShineStartTime");
+    private static readonly int ShineOriginId = Shader.PropertyToID("_ShineOrigin");
+    private bool isShining = false;
+
     private void Awake()
     {
         if (transform.parent != null)
@@ -92,6 +97,9 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
             paintableMaterial.SetTexture("_Mask", maskMap);
             paintingMaterial.SetTexture("_MaskTexture", maskMap);
         }
+
+        paintableMaterial.SetFloat(ShineStartTimeId, 0);
+        paintableMaterial.SetFloat(ShineActiveId, 0);
     }
 
     private RenderTexture CreateRenderTexture(int size)
@@ -146,10 +154,16 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
 
         paintedPixel = CalculateTexture(paintingMap);
         isDirtRemoved = paintedPixel > tempPercentage;
-        if (GetCleaningProgress() > forceClearTreshold)
+
+        float currentProgress = GetCleaningProgress();
+        if (currentProgress > forceClearTreshold)
         {
             ForceClean();
             OnForceClean?.Invoke(this);
+        }
+        else if (currentProgress >= 100f)
+        {
+            SetShine(true);
         }
     }
 
@@ -189,9 +203,31 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
 
             paintedPixel = maskPixel;
             progress = 100f;
+
+            SetShine(true);
         }
     }
 
+    public void SetShine(bool isActive, Vector3? origin = null)
+    {
+        if (paintableMaterial == null) return;
+
+        if (isActive)
+        {
+            if (isShining) return;
+            isShining = true;
+
+            Vector3 shineOrigin = origin ?? rend.bounds.center;
+            paintableMaterial.SetVector(ShineOriginId, shineOrigin);
+            paintableMaterial.SetFloat(ShineStartTimeId, Time.time);
+            paintableMaterial.SetFloat(ShineActiveId, 1f);
+        }
+        else
+        {
+            isShining = false;
+            paintableMaterial.SetFloat(ShineActiveId, 0f);
+        }
+    }
     public void OnInteractDetected() { }
     public void OnInteractEnded() { }
     public void SetColliderEnable(bool isActive) { }
@@ -205,12 +241,10 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
         if (isShowing)
         {
             paintableMaterial.SetFloat("_ClueStrength", 1);
-            // paintableMaterial.SetFloat("_BlackoutStrength", 0.2f);
         }
         else
         {
             paintableMaterial.SetFloat("_ClueStrength", 0);
-            // paintableMaterial.SetFloat("_BlackoutStrength", 1f);
         }
     }
 

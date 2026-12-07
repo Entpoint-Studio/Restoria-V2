@@ -15,12 +15,7 @@ MonoBehaviour:
   baseData:
     id: Artefact_Coin
     itemName: Coin inscribed Chong Ning Tong Bao
-    itemDescription: "The characters on this coin exhibit Emperor Huizong\u2019s
-      distinctive calligraphic style, known as \u201Cslender gold\u201D because it
-      resembled finely spun filaments of the precious metal. Huizong made an effort
-      to present himself as a man of cultivated tastes through various means. His
-      writings were often carved in stone or metal, as here, and circulated widely
-      among the public."
+    itemDescription: "The characters on this coin exhibit Emperor Huizong\u2019s distinctive calligraphic style, known as \u201Cslender gold\u201D because it resembled finely spun filaments of the precious metal. Huizong made an effort to present himself as a man of cultivated tastes through various means. His writings were often carved in stone or metal, as here, and circulated widely among the public."
     itemIcon: {fileID: 21300000, guid: 832d6354fe4ce904aa36ba6cf9e86327, type: 3}
     exclude: 0
   localizedItemName:
@@ -59,10 +54,8 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   stickyNoteTexts:
-  - "Here\u2019s your first artifact, Nova.\nI hope this is a beautiful start to
-    your journey here!\n\n-Mrs. Maya :)"
-  - P.S Amazing to see this project in the hands of someone so competent! I know
-    I can trust you.
+  - "Here\u2019s your first artifact, Nova.\nI hope this is a beautiful start to your journey here!\n\n-Mrs. Maya :)"
+  - P.S Amazing to see this project in the hands of someone so competent! I know I can trust you.
   customGameplayBGM: 3
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: 0ced2ee71da87fd4ba9f027556a9e73f, type: 3}
   postRestorationPagePrefabs:
@@ -77,7 +70,7 @@ MonoBehaviour:
     spawnTransform:
       rotation: {x: 92.151, y: 0, z: 0}
       position: {x: 0.1, y: 0.86, z: 3.19}
-  finalRotation: {x: 230, y: 0, z: 180}
+  finalRotation: {x: 260, y: 0, z: 180}
   finalScaleMultiplier: 1.5
   clueTreshold: 60
   zoomValue: 1

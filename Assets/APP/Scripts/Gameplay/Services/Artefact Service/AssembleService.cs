@@ -10,7 +10,6 @@ public class AssemblyService : IInitializable, IDisposable
 {
     private readonly Inspection inspectPoint;
     private readonly FragmentService fragmentService;
-    private readonly TutorialService tutorialService;
     private readonly GameConfigData config;
     private readonly GameplayManager gameplayManager;
 
@@ -23,7 +22,6 @@ public class AssemblyService : IInitializable, IDisposable
     {
         this.inspectPoint = inspectPoint;
         this.fragmentService = fragmentService;
-        this.tutorialService = tutorialService;
         this.gameplayManager = gameplayManager;
         this.config = config;
     }

@@ -124,6 +124,7 @@ public class ArtefactManager : IInitializable, IDisposable
                 {
                     if (assemblyService.TotalCurrentParts() == 1)
                     {
+                        Debug.Log("masuk gk");
                         tutorialService.StartInstantTutorial(3, 0);
                         isTutorialShown = true;
                     }
@@ -137,7 +138,6 @@ public class ArtefactManager : IInitializable, IDisposable
                     }
                 }
             }
-
             return;
         }
 

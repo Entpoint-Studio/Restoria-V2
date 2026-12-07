@@ -15,12 +15,7 @@ MonoBehaviour:
   baseData:
     id: Artefact_Jar
     itemName: Jar With Dragon
-    itemDescription: White porcelain painted with cobalt blue, a style that first
-      flourished in China in the fourteenth century, is arguably the most important
-      development in the history of ceramics. Commissioned by the court, this spectacular
-      storage jar, made in the kilns in Jingdezhen, is dated to the rule of the Xuande
-      emperor by an inscription on its shoulder. Its painted decoration features
-      an animated dragon undulating across a sparsely clouded sky.
+    itemDescription: White porcelain painted with cobalt blue, a style that first flourished in China in the fourteenth century, is arguably the most important development in the history of ceramics. Commissioned by the court, this spectacular storage jar, made in the kilns in Jingdezhen, is dated to the rule of the Xuande emperor by an inscription on its shoulder. Its painted decoration features an animated dragon undulating across a sparsely clouded sky.
     itemIcon: {fileID: 21300000, guid: 9c2d16b02c88bd845b9bd5f6ea312d43, type: 3}
     exclude: 0
   localizedItemName:
@@ -62,14 +57,11 @@ MonoBehaviour:
   - 'Great job on the last one!
 
 
-    Think you can handle this bigger artifact?
-    You got this! :)
+    Think you can handle this bigger artifact? You got this! :)
 
 
     -Ms. Maya :)'
-  - p.s So it is true! So were you born and raised in the Netherlands? I heard they
-    have amazing museums there, including the museum we got these returned Indonesian
-    artifacts from!
+  - p.s So it is true! So were you born and raised in the Netherlands? I heard they have amazing museums there, including the museum we got these returned Indonesian artifacts from!
   customGameplayBGM: 3
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: dae117185661d894b99eb5e4524ba49b, type: 3}
   postRestorationPagePrefabs:
@@ -81,7 +73,7 @@ MonoBehaviour:
   unlockedByDefault: 0
   unlockRequirements:
   - {fileID: 11400000, guid: e1fd02f44ca454e028dbb6f9a0ed00fe, type: 2}
-  allowedToolTypes: 3
+  allowedToolTypes: 11
   artefactFragmentDatas:
   - prefab: {fileID: 7039195393670596243, guid: 6781f9a25090242b68110397376fdf36, type: 3}
     spawnTransform:
@@ -95,7 +87,7 @@ MonoBehaviour:
     spawnTransform:
       rotation: {x: 36.293, y: 120.495, z: 65.398}
       position: {x: -2.45, y: 1.12, z: 3.19}
-  finalRotation: {x: 50, y: 0, z: 0}
+  finalRotation: {x: 80, y: 0, z: 0}
   finalScaleMultiplier: 0.85
   clueTreshold: 75
   zoomValue: 2
