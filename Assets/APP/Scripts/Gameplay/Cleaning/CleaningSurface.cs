@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -45,8 +46,17 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
     private static readonly int ShineOriginId = Shader.PropertyToID("_ShineOrigin");
     private bool isShining = false;
 
+    [Header("Shine Bounce Setting")]
+    [SerializeField] private float bounceDuration = 0.45f;
+    [SerializeField] private float bounceStrength = 0.15f; // Seberapa kuat membesarnya
+    [SerializeField] private int bounceFrequency = 2;      // Jumlah pantulan
+
+    private Vector3 originalScale;
+    private Coroutine bounceCoroutine;
+
     private void Awake()
     {
+        originalScale = transform.localScale;
         if (transform.parent != null)
         {
             parentDragObject = transform.parent.GetComponentInParent<IDragObject>();
@@ -221,13 +231,41 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
             paintableMaterial.SetVector(ShineOriginId, shineOrigin);
             paintableMaterial.SetFloat(ShineStartTimeId, Time.time);
             paintableMaterial.SetFloat(ShineActiveId, 1f);
+
+            // Trigger efek bounce
+            if (bounceCoroutine != null) StopCoroutine(bounceCoroutine);
+            bounceCoroutine = StartCoroutine(BounceRoutine());
         }
         else
         {
             isShining = false;
             paintableMaterial.SetFloat(ShineActiveId, 0f);
         }
+
+        AudioEvents.TriggerPlayCustomSFX(Modules.SoundSystems.AudioKey.SFX_Shining);
     }
+
+    private IEnumerator BounceRoutine()
+    {
+        float elapsed = 0f;
+
+        while (elapsed < bounceDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / bounceDuration;
+
+            // Efek pantulan yang makin lama makin mereda (damped sine wave)
+            float damper = 1f - t;
+            float bounce = Mathf.Sin(t * Mathf.PI * bounceFrequency * 2f) * bounceStrength * damper;
+
+            transform.localScale = originalScale * (1f + bounce);
+            yield return null;
+        }
+
+        transform.localScale = originalScale;
+        bounceCoroutine = null;
+    }
+
     public void OnInteractDetected() { }
     public void OnInteractEnded() { }
     public void SetColliderEnable(bool isActive) { }
