@@ -28,14 +28,13 @@ public class ToolBrush : Tool, IBrushTool
     protected override void Awake()
     {
         base.Awake();
-        SetVfxEmission(0f, 0f);
+        SetVfxState(false, true);
         lastPosition = transform.position;
     }
 
     private void Update()
     {
         Vector3 delta = transform.position - lastPosition;
-
         Vector2 movement = new Vector2(delta.x, delta.y);
 
         if (movement.magnitude < 0.0001f)
@@ -67,31 +66,39 @@ public class ToolBrush : Tool, IBrushTool
     protected override void PressEnded() { }
     protected override void PressStarted() { }
 
-    private void SetVfxEmission(float smokeRate, float dustRate)
+    private void SetVfxState(bool isPlaying, bool clearImmediate = false)
     {
-        if (smokeVFX != null)
-        {
-            var smokeEmission = smokeVFX.emission;
-            smokeEmission.rateOverTime = smokeRate;
-        }
+        ToggleParticle(smokeVFX, isPlaying, clearImmediate);
+        ToggleParticle(dustVFX, isPlaying, clearImmediate);
+    }
 
-        if (dustVFX != null)
+    private void ToggleParticle(ParticleSystem vfx, bool isPlaying, bool clearImmediate)
+    {
+        if (vfx == null) return;
+
+        if (isPlaying)
         {
-            var dustEmission = dustVFX.emission;
-            dustEmission.rateOverTime = dustRate;
+            if (!vfx.isEmitting)
+            {
+                vfx.Play();
+            }
+        }
+        else
+        {
+            if (vfx.isEmitting || clearImmediate)
+            {
+                var stopBehavior = clearImmediate
+                    ? ParticleSystemStopBehavior.StopEmittingAndClear
+                    : ParticleSystemStopBehavior.StopEmitting;
+
+                vfx.Stop(true, stopBehavior);
+            }
         }
     }
 
     protected override void ToolVFX(bool isPlaying)
     {
-        if (isPlaying)
-        {
-            SetVfxEmission(7f, 10f);
-        }
-        else
-        {
-            SetVfxEmission(0f, 0f);
-        }
+        SetVfxState(isPlaying);
     }
 
     public Texture2D GetBrush => brushTexture;

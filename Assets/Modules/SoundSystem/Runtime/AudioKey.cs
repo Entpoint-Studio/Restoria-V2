@@ -15,10 +15,13 @@ namespace Modules.SoundSystems
         SFX_Chisel,
         SFX_Cloth,
         SFX_Finish,
+        SFX_Shining,
         SFX_Hint,
         UI_Click,
         UI_Hover,
         UI_Cancel,
         UI_Hover_Paper,
+        UI_ToolClicked,
+        UI_ToolHovered
     }
 }

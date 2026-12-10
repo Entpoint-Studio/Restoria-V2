@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using DG.Tweening;
+using Modules.SoundSystems;
 
 public class ToolUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
@@ -23,6 +24,12 @@ public class ToolUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, 
     [SerializeField] private float hoverScale = 1.05f;
     [SerializeField] private float activeScale = 1.1f;
     [SerializeField] private float tweenDuration = 0.15f;
+
+    [Header("Audio Settings")]
+    [SerializeField] private bool playHoverSFX = true;
+    [SerializeField] private AudioKey hoverSFX;
+    [SerializeField] private bool playClickSFX = true;
+    [SerializeField] private AudioKey clickSFX;
 
     public event Action<ToolUI, bool> OnToolClicked;
 
@@ -51,6 +58,11 @@ public class ToolUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, 
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (playClickSFX)
+        {
+            AudioEvents.TriggerPlayCustomSFX(clickSFX);
+        }
+
         bool newState = !IsActive;
         OnToolClicked?.Invoke(this, newState);
     }
@@ -86,6 +98,12 @@ public class ToolUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, 
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (IsActive) return;
+
+        if (playHoverSFX)
+        {
+            AudioEvents.TriggerPlayCustomSFX(hoverSFX);
+        }
+
         InitializeIfNeeded();
         rectTransform.DOKill();
         rectTransform.DOScale(originalScale * hoverScale, tweenDuration).SetEase(Ease.OutQuad);

@@ -53,6 +53,9 @@ MonoBehaviour:
     - key: SFX_Hint
       value: {fileID: 8300000, guid: 5d361f21c543b48f6983dfc905f96d18, type: 3}
       type: 1
+    - key: SFX_Shining
+      value: {fileID: 8300000, guid: b206561c9a15f4dbbaf02138b9848689, type: 3}
+      type: 1
   - id: ui
     items:
     - key: UI_Click
@@ -66,6 +69,12 @@ MonoBehaviour:
       type: 2
     - key: UI_Hover_Paper
       value: {fileID: 8300000, guid: 53c0e558172e2b340af5835d9c12a7ad, type: 3}
+      type: 2
+    - key: UI_ToolClicked
+      value: {fileID: 8300000, guid: bc80596dc2ad44aee9d9e6dcefdb5884, type: 3}
+      type: 2
+    - key: UI_ToolHovered
+      value: {fileID: 8300000, guid: caf1976796a2c4e6ba0f822928a6775a, type: 3}
       type: 2
   randomizePitchForDuplicates: 1
   minPitch: 0.75
