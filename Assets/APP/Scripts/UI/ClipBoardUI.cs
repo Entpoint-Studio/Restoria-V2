@@ -36,7 +36,7 @@ public class ClipBoardUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             animatedRect = GetComponent<RectTransform>();
 
         startPosition = animatedRect.anchoredPosition;
-        ProgressBarUI.OnProgressBarCompleted += ProgressCompleted;
+        // ProgressBarUI.OnProgressBarCompleted += ProgressCompleted;
 
         bool isMobile = Application.isMobilePlatform;
 #if UNITY_EDITOR && (UNITY_IOS || UNITY_ANDROID)
@@ -87,23 +87,23 @@ public class ClipBoardUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     private void OnDestroy()
     {
         moveTween?.Kill();
-        ProgressBarUI.OnProgressBarCompleted -= ProgressCompleted;
+        // ProgressBarUI.OnProgressBarCompleted -= ProgressCompleted;
         CursorController.instance?.SetCursorState(CursorState.DefaultRounded);
     }
 
-    private void ProgressCompleted()
-    {
-        if (isHovering || isClickedOpen) return; 
+    // private void ProgressCompleted()
+    // {
+    //     if (isHovering || isClickedOpen) return; 
 
-        moveTween?.Kill();
+    //     moveTween?.Kill();
 
-        Sequence seq = DOTween.Sequence();
-        seq.Append(animatedRect.DOAnchorPos(hoverPosition, duration).SetEase(ease));
-        seq.AppendInterval(stayDuration);
-        seq.Append(animatedRect.DOAnchorPos(startPosition, duration).SetEase(ease));
+    //     Sequence seq = DOTween.Sequence();
+    //     seq.Append(animatedRect.DOAnchorPos(hoverPosition, duration).SetEase(ease));
+    //     seq.AppendInterval(stayDuration);
+    //     seq.Append(animatedRect.DOAnchorPos(startPosition, duration).SetEase(ease));
 
-        moveTween = seq;
-    }
+    //     moveTween = seq;
+    // }
 
     private void MoveTo(Vector2 target)
     {

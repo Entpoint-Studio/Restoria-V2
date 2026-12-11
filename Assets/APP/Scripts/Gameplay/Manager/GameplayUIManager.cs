@@ -105,6 +105,8 @@ public class GameplayUIManager : MonoBehaviour
         mainUIController.ShowButtonWrap(false);
         endCamera.enabled = false;
 
+        SetupClueThresholdIcons();
+
         bool isMobile = Application.isMobilePlatform;
 #if UNITY_EDITOR && (UNITY_IOS || UNITY_ANDROID)
         isMobile = true;
@@ -185,6 +187,24 @@ public class GameplayUIManager : MonoBehaviour
                     mainUIController.EnableWrapUp(true);
                     mainUIController.ShowButtonWrap(true);
                 }
+            }
+        }
+    }
+
+    private void SetupClueThresholdIcons()
+    {
+        if (gameplayManager == null) return;
+
+        for (int i = 0; i < progressBars.Count; i++)
+        {
+            ProgressBarUI bar = progressBars[i];
+            if (bar.ProgressType == ProgressType.Dust)
+            {
+                bar.SetClueThresholdPosition(gameplayManager.clueTreshold);
+            }
+            else
+            {
+                bar.HideClueThresholdIcon();
             }
         }
     }

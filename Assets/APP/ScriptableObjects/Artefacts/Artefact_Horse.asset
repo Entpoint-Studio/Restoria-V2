@@ -18,9 +18,13 @@ MonoBehaviour:
     itemDescription: "Cast in silver, this elegant standing horse may have served as a paperweight on a scholar\u2019s desk. The figure reflects both the refined metalwork and cultivated aesthetics valued by intellectuals of the period."
     itemIcon: {fileID: 21300000, guid: 0abd31fb384d64b42912f3299d32114f, type: 3}
     exclude: 1
+  stickyNoteTexts:
+  - "Here\u2019s another Chinese artifact! A beauty... Something I would personally have in my house, to be honest :)\n\n- Ms. Maya"
+  - "p.s So your mom is Tara Arkana? I\u2019ve heard of her from an excavation project back in the early 2000s... Her dedication to represent Indonesia internationally was so inspiring for me as a young historian back then!\n\n- Ms. Maya"
+  infoSections: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
       m_KeyId: 661833643331584
       m_Key: 
@@ -29,33 +33,30 @@ MonoBehaviour:
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 661993203044352
+      m_KeyId: 78583419083558912
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedStickyNoteTexts:
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 662160123760640
+      m_KeyId: 78583419083558913
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 662186422046720
+      m_KeyId: 78583419083558914
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  stickyNoteTexts:
-  - "Here\u2019s another Chinese artifact! A beauty... Something I would personally have in my house, to be honest :)\n\n-Ms. Maya"
-  - "p.s So your mom is Tara Arkana? I\u2019ve heard of her from an excavation project back in the early 2000s... Her dedication to represent Indonesia internationally was so inspiring for me as a young historian back then!"
   customGameplayBGM: 3
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: 112e690144e32fc4cb7924018d830ae7, type: 3}
   postRestorationPagePrefabs: []

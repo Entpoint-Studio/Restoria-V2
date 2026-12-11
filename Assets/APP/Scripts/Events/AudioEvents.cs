@@ -10,6 +10,8 @@ public static class AudioEvents
     public static event Action OnPlayUIComponentSelectedSFX;
     public static event Action OnPlayBGMMainMenu;
     public static event Action<AudioKey> OnPlayBGMGameplay;
+    public static event Action OnPlayBGMCredits;
+    public static event Action OnPlayBGMPostRestoreBook;
     public static event Action<AudioKey> OnPlayCustomSFX;
     public static event Action OnPlayAssembleSFX;
     public static event Action OnStopBGM;
@@ -20,6 +22,8 @@ public static class AudioEvents
     public static void TriggerPlayUIComponentSelectedSFX() => OnPlayUIComponentSelectedSFX?.Invoke();
     public static void TriggerPlayBGMMainMenu() => OnPlayBGMMainMenu?.Invoke();
     public static void TriggerPlayBGMGameplay(AudioKey audioKey) => OnPlayBGMGameplay?.Invoke(audioKey);
+    public static void TriggerPlayBGMCredits() => OnPlayBGMCredits?.Invoke();
+    public static void TriggerPlayBGMPostRestoreBook() => OnPlayBGMPostRestoreBook?.Invoke();
     public static void TriggerPlayCustomSFX(AudioKey audioKey) => OnPlayCustomSFX?.Invoke(audioKey);
     public static void TriggerPlayAssembleSFX() => OnPlayAssembleSFX?.Invoke();
     public static void TriggerStopBGM() => OnStopBGM?.Invoke();
@@ -33,6 +37,8 @@ public static class AudioEvents
         OnPlayUIComponentSelectedSFX = null;
         OnPlayBGMMainMenu = null;
         OnPlayBGMGameplay = null;
+        OnPlayBGMCredits = null;
+        OnPlayBGMPostRestoreBook = null;
         OnPlayCustomSFX = null;
         OnPlayAssembleSFX = null;
         OnStopBGM = null;

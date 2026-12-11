@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ecdad67285e4111b58296d98da9caa, type: 3}
+  m_Name: Artefact_Phiale
+  m_EditorClassIdentifier: Assembly-CSharp::ArtefactData
+  baseData:
+    id: Artefact_Phiale
+    itemName: Terracotta phiale (libation bowl)
+    itemDescription: Shallow bowl for pouring liquid offerings, shaped to rest in the hand; decorated with motifs added in color over the glaze before firing (Six's technique).
+    itemIcon: {fileID: 0}
+    exclude: 1
+  stickyNoteTexts: []
+  infoSections:
+  - artefactInfos:
+    - title: 'Period:'
+      useSharedTitleKey: 1
+      description: Archaic
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696079851520
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244554600452
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Culture:'
+      useSharedTitleKey: 1
+      description: Greek, Attic
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457859
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244554600453
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      description: Terracotta; Six's technique
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457861
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244554600454
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      description: diameter 7 11/16in. (19.5cm)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457863
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244554600455
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Classification:'
+      useSharedTitleKey: 1
+      description: Vases
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457865
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244554600456
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 'Source:'
+      useSharedTitleKey: 1
+      description: The Metropolitan Museum of Art.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457867
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244554600457
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  localizedItemName:
+    m_TableReference:
+      m_TableCollectionName: Restoria_String_Localization
+    m_TableEntryReference:
+      m_KeyId: 78576244554600450
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedItemDescription:
+    m_TableReference:
+      m_TableCollectionName: Restoria_String_Localization
+    m_TableEntryReference:
+      m_KeyId: 78576244554600451
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedStickyNoteTexts: []
+  customGameplayBGM: 0
+  preRestorationPagePrefab: {fileID: 0}
+  postRestorationPagePrefabs: []
+  unlockedByDefault: 0
+  unlockRequirements: []
+  allowedToolTypes: 0
+  artefactFragmentDatas: []
+  finalRotation: {x: 0, y: 0, z: 0}
+  finalScaleMultiplier: 0
+  clueTreshold: 0
+  zoomValue: 0
+  references:
+    version: 2
+    RefIds: []

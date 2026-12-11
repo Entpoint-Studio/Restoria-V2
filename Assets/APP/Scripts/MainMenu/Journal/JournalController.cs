@@ -172,6 +172,8 @@ public class JournalController : MonoBehaviour
 
     public void SetBookHiddenInstant()
     {
+        TryRevertPostRestorationBGM();
+
         CurrentState = JournalState.Hidden;
         IsAnimating = false;
         isContentRevealed = false;
@@ -296,6 +298,14 @@ public class JournalController : MonoBehaviour
         else onComplete?.Invoke();
     }
 
+    private void TryRevertPostRestorationBGM()
+    {
+        if (isPostRestoration && CurrentState == JournalState.Opened)
+        {
+            AudioEvents.TriggerPlayBGMMainMenu();
+        }
+    }
+
     public void OpenBookFull()
     {
         JournalState prevState = CurrentState;
@@ -303,6 +313,11 @@ public class JournalController : MonoBehaviour
         buttonAction.gameObject.SetActive(false);
         IsAnimating = true;
         ShowOverlay();
+
+        if (isPostRestoration)
+        {
+            AudioEvents.TriggerPlayBGMPostRestoreBook();
+        }
 
         OnBookOpened?.Invoke();
         ShowContentInstant(false);
@@ -506,6 +521,8 @@ public class JournalController : MonoBehaviour
 
     public void HideBookToPeek()
     {
+        TryRevertPostRestorationBGM();
+
         CurrentState = JournalState.Peeking;
         IsAnimating = false;
         HideOverlay();
@@ -517,6 +534,8 @@ public class JournalController : MonoBehaviour
 
     public void HideBookCompletely()
     {
+        TryRevertPostRestorationBGM();
+
         CurrentState = JournalState.Hidden;
         IsAnimating = false;
         HideOverlay();
@@ -556,6 +575,7 @@ public class JournalController : MonoBehaviour
 
     private void OnButtonActionClicked()
     {
+        TryRevertPostRestorationBGM();
         currentActionCallback?.Invoke();
     }
 

@@ -30,6 +30,8 @@ public class ProjectAudioService : IInitializable, IStartable, IDisposable
         AudioEvents.OnPlaySliderSFX += HandleOnOnPlaySliderSFX;
         AudioEvents.OnPlayBGMGameplay += HandleOnPlayBGMGameplay;
         AudioEvents.OnPlayBGMMainMenu += HandleOnPlayBGMMainMenu;
+        AudioEvents.OnPlayBGMCredits += HandleOnPlayBGMCredits;
+        AudioEvents.OnPlayBGMPostRestoreBook += HandleOnPlayBGMPostRestoreBook;
         AudioEvents.OnPlayAssembleSFX += HandleOnPlayAssembleSFX;
         AudioEvents.OnPlayCustomSFX += HandleOnPlayCustomSFX;
         AudioEvents.OnStopBGM += HandleOnStopBGM;
@@ -43,6 +45,8 @@ public class ProjectAudioService : IInitializable, IStartable, IDisposable
         AudioEvents.OnPlaySliderSFX -= HandleOnOnPlaySliderSFX;
         AudioEvents.OnPlayBGMGameplay -= HandleOnPlayBGMGameplay;
         AudioEvents.OnPlayBGMMainMenu -= HandleOnPlayBGMMainMenu;
+        AudioEvents.OnPlayBGMCredits -= HandleOnPlayBGMCredits;
+        AudioEvents.OnPlayBGMPostRestoreBook -= HandleOnPlayBGMPostRestoreBook;
         AudioEvents.OnPlayCustomSFX -= HandleOnPlayCustomSFX;
         AudioEvents.OnPlayAssembleSFX -= HandleOnPlayAssembleSFX;
         AudioEvents.OnStopBGM -= HandleOnStopBGM;
@@ -78,42 +82,42 @@ public class ProjectAudioService : IInitializable, IStartable, IDisposable
         }
     }
 
+    private void PlayBGM(AudioKey bgmKey)
+    {
+        if (bgmKey == AudioKey.None || currentBGM == bgmKey) return;
+
+        try
+        {
+            if (soundSystem != null && currentBGM != AudioKey.None) soundSystem.StopAudio(currentBGM);
+
+            currentBGM = bgmKey;
+
+            if (soundSystem != null)
+            {
+                soundSystem.PlayAudio(
+                    bgmKey,
+                    volume: 1f,
+                    loop: true,
+                    fadeInSeconds: config.bgmFadeDuration,
+                    fadeOutSeconds: config.bgmFadeDuration);
+            }
+        }
+        catch (Exception e)
+        {
+            AppLogger.LogWarning($"[ProjectAudioService] Failed to play BGM {bgmKey}: {e.Message}");
+        }
+    }
+
     private void HandleOnUIComponentSelected() => PlaySFX(AudioKey.UI_Hover);
     private void HandleOnOnPlayButtonSFX(bool isConfirm) => PlaySFX(isConfirm ? AudioKey.UI_Click : AudioKey.UI_Cancel);
     private void HandleOnOnPlayToggleSFX() => PlaySFX(AudioKey.UI_Click);
     private void HandleOnOnPlaySliderSFX() => PlaySFX(AudioKey.UI_Click);
     private void HandleOnPlayAssembleSFX() => PlaySFX(AudioKey.SFX_Assemble);
     private void HandleOnPlayCustomSFX(AudioKey audioKey) => PlaySFX(audioKey);
-    private void HandleOnPlayBGMGameplay(AudioKey bgmKey)
-    {
-        try
-        {
-            AudioKey keyToPlay = bgmKey != AudioKey.None ? bgmKey : AudioKey.BGM_Game;
-            currentBGM = keyToPlay;
-
-            if (soundSystem != null)
-                soundSystem.PlayAudio(keyToPlay, volume: 1f, loop: true, fadeInSeconds: config.bgmFadeDuration, fadeOutSeconds: config.bgmFadeDuration);
-        }
-        catch (Exception e)
-        {
-            AppLogger.LogWarning($"[ProjectAudioService] Failed to play BGM Game: {e.Message}");
-        }
-    }
-
-    private void HandleOnPlayBGMMainMenu()
-    {
-        try
-        {
-            currentBGM = AudioKey.BGM_Home;
-
-            if (soundSystem != null)
-                soundSystem.PlayAudio(AudioKey.BGM_Home, volume: 1f, loop: true, fadeInSeconds: config.bgmFadeDuration, fadeOutSeconds: config.bgmFadeDuration);
-        }
-        catch (Exception e)
-        {
-            AppLogger.LogWarning($"[ProjectAudioService] Failed to play BGM Main Menu: {e.Message}");
-        }
-    }
+    private void HandleOnPlayBGMGameplay(AudioKey bgmKey) => PlayBGM(bgmKey != AudioKey.None ? bgmKey : AudioKey.BGM_Game);
+    private void HandleOnPlayBGMMainMenu() => PlayBGM(AudioKey.BGM_Home);
+    private void HandleOnPlayBGMCredits() => PlayBGM(AudioKey.BGM_Creditscene);
+    private void HandleOnPlayBGMPostRestoreBook() => PlayBGM(AudioKey.BGM_Postrestorebook);
 
     private void HandleOnStopBGM()
     {

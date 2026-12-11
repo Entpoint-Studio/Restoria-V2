@@ -16,7 +16,7 @@ MonoBehaviour:
   - id: bgm
     items:
     - key: BGM_Home
-      value: {fileID: 8300000, guid: 617a77cadff171741b74463cd87d9386, type: 3}
+      value: {fileID: 8300000, guid: 366e9c18e410994408678e8e1cbe06cb, type: 3}
       type: 0
     - key: BGM_Game
       value: {fileID: 8300000, guid: 0446a975454d54fd1ae754cc3670c912, type: 3}
@@ -29,6 +29,15 @@ MonoBehaviour:
       type: 0
     - key: BGM_Game_Egypt
       value: {fileID: 8300000, guid: e2756cf8e828a6d4487f8311f6b65534, type: 3}
+      type: 0
+    - key: BGM_Creditscene
+      value: {fileID: 8300000, guid: b8fe7522ec39b1740b98dc015758ef34, type: 3}
+      type: 0
+    - key: BGM_Creditscene
+      value: {fileID: 8300000, guid: b8fe7522ec39b1740b98dc015758ef34, type: 3}
+      type: 0
+    - key: BGM_Postrestorebook
+      value: {fileID: 8300000, guid: c882f0a1069259943aed8200363647f6, type: 3}
       type: 0
   - id: sfx
     items:
@@ -70,10 +79,10 @@ MonoBehaviour:
     - key: UI_Hover_Paper
       value: {fileID: 8300000, guid: 53c0e558172e2b340af5835d9c12a7ad, type: 3}
       type: 2
-    - key: UI_ToolClicked
+    - key: UI_Toolclicked
       value: {fileID: 8300000, guid: bc80596dc2ad44aee9d9e6dcefdb5884, type: 3}
       type: 2
-    - key: UI_ToolHovered
+    - key: UI_Toolhovered
       value: {fileID: 8300000, guid: caf1976796a2c4e6ba0f822928a6775a, type: 3}
       type: 2
   randomizePitchForDuplicates: 1

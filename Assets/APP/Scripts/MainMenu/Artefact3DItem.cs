@@ -101,13 +101,7 @@ public class Artefact3DItem : MonoBehaviour
                 {
                     if (hasUnpeeledNotes)
                     {
-                        LocalizedString locText = null;
-                        if (artefactData.LocalizedStickyNoteTexts != null && i < artefactData.LocalizedStickyNoteTexts.Length)
-                        {
-                            locText = artefactData.LocalizedStickyNoteTexts[i];
-                        }
-
-                        note.Initialize(locText, this);
+                        note.Initialize(this);
                         note.ToggleCollider(false);
                     }
                     else

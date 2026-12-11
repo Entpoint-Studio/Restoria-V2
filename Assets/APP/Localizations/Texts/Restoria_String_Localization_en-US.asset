@@ -103,67 +103,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 661625995923456
-    m_Localized: Coin inscribed Chong Ning Tong Bao
-    m_Metadata:
-      m_Items: []
-  - m_Id: 661675153166336
-    m_Localized: "The characters on this coin exhibit Emperor Huizong\u2019s distinctive calligraphic style, known as \u201Cslender gold\u201D because it resembled finely spun filaments of the precious metal. Huizong made an effort to present himself as a man of cultivated tastes through various means. His writings were often carved in stone or metal, as here, and circulated widely among the public."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 661711144488960
-    m_Localized: "Hello, Nova. Welcome to the museum! We\u2019re delighted to have you here. I hope you\u2019ll have a wonderful time here!\n\n-Ms. Maya :)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 661745072214016
-    m_Localized: "P.S Amazing to see this project in the hands of someone so competent!\nHeard from your Mama that you\u2019re happy to be here. Please send my hello to Mrs. Tara. It\u2019s been a while since I\u2019ve worked with her."
+    m_Localized: "Coin inscribed \u201CChong Ning Tong Bao\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 661833643331584
     m_Localized: Paperweight in the shape of a horse
     m_Metadata:
       m_Items: []
-  - m_Id: 661993203044352
-    m_Localized: "Cast in silver, this elegant standing horse may have served as a paperweight on a scholar\u2019s desk. The figure reflects both the refined metalwork and cultivated aesthetics valued by intellectuals of the period."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662160123760640
-    m_Localized: "Here\u2019s another Chinese artifact! A beauty... Something I would personally have in my house, to be honest :)\n\n- Ms. Maya"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662186422046720
-    m_Localized: "p.s So your mom is Tara Arkana? I\u2019ve heard of her from an excavation project back in the early 2000s... Her dedication to represent Indonesia internationally was so inspiring for me as a young historian back then!\n\n- Ms. Maya"
-    m_Metadata:
-      m_Items: []
   - m_Id: 662376306577408
     m_Localized: Jar with Dragon
     m_Metadata:
       m_Items: []
-  - m_Id: 662389711572992
-    m_Localized: White porcelain painted with cobalt blue, a style that first flourished in China in the fourteenth century, is arguably the most important development in the history of ceramics. Commissioned by the court, this spectacular storage jar, made in the kilns in Jingdezhen, is dated to the rule of the Xuande emperor by an inscription on its shoulder. Its painted decoration features an animated dragon undulating across a sparsely clouded sky.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662411404513280
-    m_Localized: "A big artifact today! If I remember correctly, Tara should be out of hospital now, isn\u2019t she? I hope she\u2019ll have good recovery time at home."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662432128569344
-    m_Localized: "And here\u2019s your artifact for today! a beautiful jar, I believe, it just needs good care. I know you can restore this one too, like everything you\u2019ve successfully restored before.\n\n-Ms. Maya"
-    m_Metadata:
-      m_Items: []
   - m_Id: 662504727777280
     m_Localized: Kendi
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662559601856512
-    m_Localized: Kendi is a traditional water container often used for storing and drinking water. They may also serve ritual and ceremonial purposes. The term is derived from the Sanskrit word "kundika," which refers to a water vessel. This kendi is made from gold, dated from 8-9th century Central Javanese period in Indonesia.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662600655704064
-    m_Localized: "Here\u2019s your next artifact, Nova. Another Indonesian one! Also, thanks for reconnecting me with Tara. I called her yesterday. Glad to hear she\u2019s doing better!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662615998468096
-    m_Localized: "Do you know when she\u2019ll get out from hospital? We got carried away talking yesterday and I forgot to ask her that.\n\n-Ms. Maya"
     m_Metadata:
       m_Items: []
   - m_Id: 662704598945792
@@ -184,18 +136,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 662827815014400
     m_Localized: Winged Scarab Amulet
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662876884176896
-    m_Localized: 'This winged scarab consists of three pieces: an actual scarab beetle and two separately made wings. The wings are not those of a beetle, but those of a bird, as is apparent by their shape and the indication of individual feathers. Each piece features several small holes that were used to fasten the winged scarab to the wrappings of a mummy. Winged scarabs, meant to guarantee the rebirth of the deceased, were very popular funerary amulets.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662906575654912
-    m_Localized: Nice chat we had yesterday, Nova! Happy to know your Auntie is there to help Tara.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662950208999424
-    m_Localized: "Here\u2019s a scarab amulet, one I personally think is exceptionally stunning. Were you an ancient Egypt nerd like I was in my teenage years?\n\n-Ms. Maya"
     m_Metadata:
       m_Items: []
   - m_Id: 670290119364608
@@ -564,6 +504,470 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 51116466513514496
     m_Localized: 'Tip: Hover over the clipboard if you forget the controls.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696079851520
+    m_Localized: 'Period:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457856
+    m_Localized: Ming dynasty, Xuande mark and period (Dinastia Ming, periodo e marchio Xuande)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457858
+    m_Localized: 'Not listed (Geography: China, Jiangxi province)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457859
+    m_Localized: 'Culture:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457860
+    m_Localized: Porcelain with underglaze blue (Porcellana con sottostrato di smalto blu)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457861
+    m_Localized: 'Medium:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457862
+    m_Localized: H. 48.3 cm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457863
+    m_Localized: 'Dimensions:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457864
+    m_Localized: Not listed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457865
+    m_Localized: 'Classification:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457867
+    m_Localized: 'Source:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457868
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992526823424
+    m_Localized: Coin whose characters are written in Emperor Huizong's "slender gold" calligraphy; Huizong used his handwriting to project refined taste, and his inscriptions circulated widely in stone and metal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992627486720
+    m_Localized: "Hello, Nova. Welcome to the museum! We\u2019re delighted to have you here. I hope you\u2019ll have a wonderful time here!\n\n-Ms. Maya :)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992627486721
+    m_Localized: "P.S Amazing to see this project in the hands of someone so competent!\nHeard from your Mama that you\u2019re happy to be here. Please send my hello to Mrs. Tara. It\u2019s been a while since I\u2019ve worked with her."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681024
+    m_Localized: Archaic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681025
+    m_Localized: China
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681026
+    m_Localized: Copper alloy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681027
+    m_Localized: Diam. 1 3/8 in. (3.5 cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681028
+    m_Localized: Coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681029
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681030
+    m_Localized: Ming dynasty imperial porcelain jar from Jingdezhen, dated to the Xuande reign by an inscription on its shoulder; a dragon flies through clouds, and the monster masks on the neck may come from the kirtimukha motif.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681031
+    m_Localized: "A big artifact today! If I remember correctly, Tara should be out of hospital now, isn\u2019t she? I hope she\u2019ll have good recovery time at home."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681032
+    m_Localized: "And here\u2019s your artifact for today! a beautiful jar, I believe, it just needs good care. I know you can restore this one too, like everything you\u2019ve successfully restored before.\n\n-Ms. Maya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681033
+    m_Localized: Draft neeed winda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875328
+    m_Localized: "Here\u2019s your next artifact, Nova. Another Indonesian one! Also, thanks for reconnecting me with Tara. I called her yesterday. Glad to hear she\u2019s doing better!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875329
+    m_Localized: "Do you know when she\u2019ll get out from hospital? We got carried away talking yesterday and I forgot to ask her that.\n\n-Ms. Maya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875330
+    m_Localized: Central Javanese period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875331
+    m_Localized: Indonesia (Java)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875332
+    m_Localized: Gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875333
+    m_Localized: H. 6 3/4 in. (17.1 cm); Diam. 4 1/4 in. (10.8 cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875334
+    m_Localized: Metalwork
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875335
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875336
+    m_Localized: Kris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875337
+    m_Localized: Balinese dagger whose carved wooden hilt, once read as Krishna, most likely shows Arjuna, hero of the Mahabharata, recognizable by his headdress, ear ornaments and calm pose.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875338
+    m_Localized: "Good morning, Nova. I heard about your Mama. I\u2019m sorry I can\u2019t talk to you face to face today, but I hope she will be better soon!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875339
+    m_Localized: "Here\u2019s the Kris for today\u2019s artifact. Reminds me of a big discovery she did several years ago... Would you want to take a picture and maybe send it to her? Might cheer her up!\n\n-Ms. Maya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875340
+    m_Localized: Balinese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875341
+    m_Localized: Steel, silver, wood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875342
+    m_Localized: L. 17 5/8 in. (44.7 cm); W. 3 1/2 in. (8.9 cm); Wt. 6.7 oz. (189.9 g)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875343
+    m_Localized: Krisses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875344
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875345
+    m_Localized: "Egyptian funerary amulet (Late Period, 664\u2013332 BCE) in three parts: a scarab and two separately made bird wings, pierced so they could be attached to mummy wrappings to help ensure rebirth."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875346
+    m_Localized: Nice chat we had yesterday, Nova! Happy to know your Auntie is there to help Tara.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875347
+    m_Localized: "Here\u2019s a scarab amulet, one I personally think is exceptionally stunning. Were you an ancient Egypt nerd like I was in my teenage years?\n\n-Ms. Maya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875348
+    m_Localized: Late Period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875349
+    m_Localized: 'Not listed (Geography: From Egypt)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875350
+    m_Localized: Faience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875351
+    m_Localized: "Scarab (A): L. 3 \xD7 W. 2.4 \xD7 H. 1.3 cm (1 3/16 \xD7 15/16 \xD7 1/2 in.); Left Wing (B): L. 7.2 \xD7 W. 2 \xD7 Th. 0.6 cm (2 13/16 \xD7 13/16 \xD7 1/4 in.); Right Wing (C): L. 6.9 \xD7 W. 2 \xD7 Th. 0.5 cm (2 11/16 \xD7 13/16 \xD7 3/16 in.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875352
+    m_Localized: Not listed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875353
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244487491584
+    m_Localized: Cup in the form of a shoe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211840
+    m_Localized: Leather drinking cup (a "blackjack") shaped like a pointed Schnabelschuh, linked to the shoemakers' guild and possibly used for guild toasts; the long toe mocks a 15th-century noble fashion.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211841
+    m_Localized: German
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211842
+    m_Localized: Leather, with silver mounts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211843
+    m_Localized: "Overall: 5 3/8 \xD7 8 1/8 in. (13.7 \xD7 20.6 cm)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211844
+    m_Localized: Metalwork-Silver In Combination
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211845
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211846
+    m_Localized: Bowl of a Helmet (Suji Kabuto)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406144
+    m_Localized: "One of the earliest known melon-shaped (akodanari) helmet bowls, a style common in the 15th\u201316th centuries, still with its original lacquer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406145
+    m_Localized: Japanese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406146
+    m_Localized: Iron, lacquer, copper, gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406147
+    m_Localized: H. 9 1/4 in. (23.5 cm); L. 11 in. (27.9 cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406148
+    m_Localized: Helmets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406149
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406150
+    m_Localized: Komokwa Mask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406151
+    m_Localized: 'No curatorial description on the page. Provenance: collected in Rivers Inlet in the 1920s, later owned by Ralph T. Coe until 2010.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406152
+    m_Localized: "Kwakwaka\u2019wakw (Kwakiutl)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406153
+    m_Localized: Wood, pigment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406154
+    m_Localized: H. 15 x W. 12 in. (38.1 x 30.5 cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406155
+    m_Localized: Not listed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406156
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406157
+    m_Localized: Marble portrait of the emperor Augustus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406158
+    m_Localized: This over life-size fragment may have been part of a seated statue of the emperor made during the reign of his step-son and successor, Tiberius. Over two hundred and fifty portraits of Augustus, including numerous full-length statues, are known today. In antiquity, there were probably as many bronze statues of the emperor as there were marble ones, but relatively few of the former have survived. Augustus himself claimed to have removed eighty silver statues that had been set up in his honor in the city of Rome alone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406159
+    m_Localized: Early Imperial, Julio-Claudian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406160
+    m_Localized: Roman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406161
+    m_Localized: Marble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406162
+    m_Localized: 12in. (30.5cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406163
+    m_Localized: Stone Sculpture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406164
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406165
+    m_Localized: Martryoshka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406166
+    m_Localized: Draft neeed winda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406167
+    m_Localized: Women's Pendant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406168
+    m_Localized: Nepalese gold pendant set with gemstones; as gems became easier to obtain in the 1800s, such designs grew more intricate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406169
+    m_Localized: Nepal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406170
+    m_Localized: Gold, rubies, sapphires, emeralds and turquoise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406171
+    m_Localized: 3 1/2 x 4 1/2 in. (8.9 x 11.4 cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600448
+    m_Localized: Jewelry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600449
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600450
+    m_Localized: Terracotta phiale (libation bowl)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600451
+    m_Localized: Shallow bowl for pouring liquid offerings, shaped to rest in the hand; decorated with motifs added in color over the glaze before firing (Six's technique).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600452
+    m_Localized: Archaic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600453
+    m_Localized: Greek, Attic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600454
+    m_Localized: Terracotta; Six's technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600455
+    m_Localized: diameter 7 11/16in. (19.5cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600456
+    m_Localized: Vases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600457
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600458
+    m_Localized: Sogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600459
+    m_Localized: Small double-headed hand drum struck with a beater, decorated with a taegeuk (yin-yang) symbol; played in folk performances where musicians march and dance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600460
+    m_Localized: Korean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600461
+    m_Localized: Wood, hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600462
+    m_Localized: 'L.: 33.1 cm (12-1/4 in.); Max. Diam.: 20.2 cm (8 in.); W. of frame: 5.2 cm (2-1/8 in.)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600463
+    m_Localized: Membranophone-double-headed / frame drum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600464
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600465
+    m_Localized: Teapot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600466
+    m_Localized: Draft neeed winda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600467
+    m_Localized: British, Staffordshire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600468
+    m_Localized: Salt-glazed stoneware with enamel decoration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600469
+    m_Localized: "Overall: 6 3/8 \xD7 7 3/4 in. (16.2 \xD7 19.7 cm)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600470
+    m_Localized: Ceramics-Pottery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600471
+    m_Localized: The Metropolitan Museum of Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78583419083558912
+    m_Localized: "Cast in silver, this elegant standing horse may have served as a paperweight on a scholar\u2019s desk. The figure reflects both the refined metalwork and cultivated aesthetics valued by intellectuals of the period."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78583419083558913
+    m_Localized: "Here\u2019s another Chinese artifact! A beauty... Something I would personally have in my house, to be honest :)\n\n- Ms. Maya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78583419083558914
+    m_Localized: "p.s So your mom is Tara Arkana? I\u2019ve heard of her from an excavation project back in the early 2000s... Her dedication to represent Indonesia internationally was so inspiring for me as a young historian back then!\n\n- Ms. Maya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78655312415297536
+    m_Localized: UV Mode Activated!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78655395059863552
+    m_Localized: "UV light is ready to help you find hidden dust. hold <sprite=0> \u201CTab\u201D to use. "
     m_Metadata:
       m_Items: []
   references:

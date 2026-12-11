@@ -9,6 +9,15 @@ public class ArtefactData : ScriptableObject
     [SerializeField] private BaseData baseData;
     public BaseData BaseData => baseData;
 
+    [Header("Story / Journal Data")]
+    [TextArea(2, 4)]
+    [SerializeField] private string[] stickyNoteTexts;
+    public string[] StickyNoteTexts => stickyNoteTexts;
+
+    [Header("Post-Restoration Wall Sections")]
+    [SerializeField] private List<ArtefactSectionData> infoSections = new List<ArtefactSectionData>();
+    public List<ArtefactSectionData> InfoSections => infoSections;
+
     [Header("Localization Data")]
     [SerializeField] private LocalizedString localizedItemName;
     public LocalizedString LocalizedItemName => localizedItemName;
@@ -19,10 +28,21 @@ public class ArtefactData : ScriptableObject
     [SerializeField] private LocalizedString[] localizedStickyNoteTexts;
     public LocalizedString[] LocalizedStickyNoteTexts => localizedStickyNoteTexts;
 
-    [Header("Story / Journal Data")]
-    [TextArea(2, 4)]
-    [SerializeField] private string[] stickyNoteTexts;
-    public string[] StickyNoteTexts => stickyNoteTexts;
+    public string GetNameText() => LocalizationFallbackHelper.GetText(localizedItemName, baseData != null ? baseData.ItemName : string.Empty);
+    public string GetDescriptionText() => LocalizationFallbackHelper.GetText(localizedItemDescription, baseData != null ? baseData.ItemDescription : string.Empty);
+
+    public string GetStickyNoteText(int index)
+    {
+        string fallback = (stickyNoteTexts != null && index >= 0 && index < stickyNoteTexts.Length)
+            ? stickyNoteTexts[index]
+            : string.Empty;
+
+        LocalizedString loc = (localizedStickyNoteTexts != null && index >= 0 && index < localizedStickyNoteTexts.Length)
+            ? localizedStickyNoteTexts[index]
+            : null;
+
+        return LocalizationFallbackHelper.GetText(loc, fallback);
+    }
 
     [Header("Audio Settings")]
     [SerializeField] private AudioKey customGameplayBGM;
@@ -64,7 +84,28 @@ public class ArtefactData : ScriptableObject
 #if UNITY_EDITOR
     private void OnValidate()
     {
-        baseData.SetId(this.name);
+        if (baseData != null)
+            baseData.SetId(this.name);
+    }
+
+    public void EditorSetLocalizedRefs(
+        LocalizedString nameLoc,
+        LocalizedString descLoc,
+        LocalizedString[] notesLoc)
+    {
+        localizedItemName = nameLoc;
+        localizedItemDescription = descLoc;
+        localizedStickyNoteTexts = notesLoc;
+    }
+
+    public void EditorSetFallbackTexts(string newName, string newDesc, string[] newNotes)
+    {
+        if (baseData == null)
+            baseData = new BaseData();
+
+        baseData.SetName(newName);
+        baseData.SetDescription(newDesc);
+        stickyNoteTexts = newNotes;
     }
 #endif
 }
@@ -87,4 +128,47 @@ public struct CustomTransform
 
     [SerializeField] private Vector3 position;
     public Vector3 Position => position;
+}
+
+[System.Serializable]
+public class ArtefactSectionData
+{
+    [SerializeField] private List<ArtefactInfo> artefactInfos = new List<ArtefactInfo>();
+    public List<ArtefactInfo> ArtefactInfos => artefactInfos;
+}
+
+[System.Serializable]
+public class ArtefactInfo
+{
+    [SerializeField] private string title;
+    public string Title => title;
+
+    [Tooltip("If true, generates a shared localization key based on the title text (e.g. 'InfoLabel_Period') so identical labels share one translation.")]
+    [SerializeField] private bool useSharedTitleKey = true;
+    public bool UseSharedTitleKey => useSharedTitleKey;
+
+    [TextArea(1, 4)]
+    [SerializeField] private string description;
+    public string Description => description;
+
+    [Header("Optional Localization")]
+    [SerializeField] private LocalizedString localizedTitle;
+    public LocalizedString LocalizedTitle => localizedTitle;
+
+    [SerializeField] private LocalizedString localizedDescription;
+    public LocalizedString LocalizedDescription => localizedDescription;
+
+#if UNITY_EDITOR
+    public void EditorSetLocalizedRefs(LocalizedString titleLoc, LocalizedString descLoc)
+    {
+        localizedTitle = titleLoc;
+        localizedDescription = descLoc;
+    }
+
+    public void EditorSetFallbackTexts(string newTitle, string newDesc)
+    {
+        title = newTitle;
+        description = newDesc;
+    }
+#endif
 }

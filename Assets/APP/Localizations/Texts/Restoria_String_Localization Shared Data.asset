@@ -103,66 +103,16 @@ MonoBehaviour:
     m_Key: Artefact_Coin_Name
     m_Metadata:
       m_Items: []
-  - m_Id: 661675153166336
-    m_Key: Artefact_Coin_Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 661711144488960
-    m_Key: Artefact_Coin_StickyNote1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 661745072214016
-    m_Key: Artefact_Coin_StickyNote2
-    m_Metadata:
-      m_Items: []
   - m_Id: 661833643331584
     m_Key: Artefact_Horse_Name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 661993203044352
-    m_Key: Artefact_Horse_Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662160123760640
-    m_Key: Artefact_Horse_StickyNote1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662186422046720
-    m_Key: 'Artefact_Horse_StickyNote2
-
-'
     m_Metadata:
       m_Items: []
   - m_Id: 662376306577408
     m_Key: Artefact_Jar_Name
     m_Metadata:
       m_Items: []
-  - m_Id: 662389711572992
-    m_Key: Artefact_Jar_Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662411404513280
-    m_Key: Artefact_Jar_StickyNote1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662432128569344
-    m_Key: Artefact_Jar_StickyNote2
-    m_Metadata:
-      m_Items: []
   - m_Id: 662504727777280
     m_Key: Artefact_Kendi_Name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662559601856512
-    m_Key: Artefact_Kendi_Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662600655704064
-    m_Key: Artefact_Kendi_StickyNote1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662615998468096
-    m_Key: Artefact_Kendi_StickyNote2
     m_Metadata:
       m_Items: []
   - m_Id: 662704598945792
@@ -183,18 +133,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 662827815014400
     m_Key: Artefact_Scarab_Name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662876884176896
-    m_Key: Artefact_Scarab_Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662906575654912
-    m_Key: Artefact_Scarab_StickyNote1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662950208999424
-    m_Key: Artefact_Scarab_StickyNote2
     m_Metadata:
       m_Items: []
   - m_Id: 670290119364608
@@ -563,6 +501,470 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 51116466513514496
     m_Key: UI_Tutoria_9.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696079851520
+    m_Key: Artefact_Label_Period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457856
+    m_Key: Artefact_Jar_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457858
+    m_Key: Artefact_Jar_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457859
+    m_Key: Artefact_Label_Culture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457860
+    m_Key: Artefact_Jar_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457861
+    m_Key: Artefact_Label_Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457862
+    m_Key: Artefact_Jar_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457863
+    m_Key: Artefact_Label_Dimensions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457864
+    m_Key: Artefact_Jar_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457865
+    m_Key: Artefact_Label_Classification
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457867
+    m_Key: Artefact_Label_Source
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78519696222457868
+    m_Key: Artefact_Jar_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992526823424
+    m_Key: Artefact_Coin_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992627486720
+    m_Key: Artefact_Coin_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992627486721
+    m_Key: Artefact_Coin_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681024
+    m_Key: Artefact_Coin_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681025
+    m_Key: Artefact_Coin_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681026
+    m_Key: Artefact_Coin_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681027
+    m_Key: Artefact_Coin_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681028
+    m_Key: Artefact_Coin_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681029
+    m_Key: Artefact_Coin_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681030
+    m_Key: Artefact_Jar_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681031
+    m_Key: Artefact_Jar_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681032
+    m_Key: Artefact_Jar_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681033
+    m_Key: Artefact_Kendi_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875328
+    m_Key: Artefact_Kendi_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875329
+    m_Key: Artefact_Kendi_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875330
+    m_Key: Artefact_Kendi_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875331
+    m_Key: Artefact_Kendi_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875332
+    m_Key: Artefact_Kendi_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875333
+    m_Key: Artefact_Kendi_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875334
+    m_Key: Artefact_Kendi_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875335
+    m_Key: Artefact_Kendi_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875336
+    m_Key: Artefact_Keris_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875337
+    m_Key: Artefact_Keris_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875338
+    m_Key: Artefact_Keris_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875339
+    m_Key: Artefact_Keris_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875340
+    m_Key: Artefact_Keris_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875341
+    m_Key: Artefact_Keris_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875342
+    m_Key: Artefact_Keris_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875343
+    m_Key: Artefact_Keris_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875344
+    m_Key: Artefact_Keris_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875345
+    m_Key: Artefact_Scarab_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875346
+    m_Key: Artefact_Scarab_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875347
+    m_Key: Artefact_Scarab_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875348
+    m_Key: Artefact_Scarab_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875349
+    m_Key: Artefact_Scarab_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875350
+    m_Key: Artefact_Scarab_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875351
+    m_Key: Artefact_Scarab_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875352
+    m_Key: Artefact_Scarab_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875353
+    m_Key: Artefact_Scarab_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244487491584
+    m_Key: Artefact_CupShoe_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211840
+    m_Key: Artefact_CupShoe_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211841
+    m_Key: Artefact_CupShoe_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211842
+    m_Key: Artefact_CupShoe_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211843
+    m_Key: Artefact_CupShoe_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211844
+    m_Key: Artefact_CupShoe_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211845
+    m_Key: Artefact_CupShoe_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244546211846
+    m_Key: Artefact_Kabuto_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406144
+    m_Key: Artefact_Kabuto_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406145
+    m_Key: Artefact_Kabuto_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406146
+    m_Key: Artefact_Kabuto_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406147
+    m_Key: Artefact_Kabuto_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406148
+    m_Key: Artefact_Kabuto_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406149
+    m_Key: Artefact_Kabuto_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406150
+    m_Key: Artefact_Komokwa_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406151
+    m_Key: Artefact_Komokwa_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406152
+    m_Key: Artefact_Komokwa_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406153
+    m_Key: Artefact_Komokwa_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406154
+    m_Key: Artefact_Komokwa_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406155
+    m_Key: Artefact_Komokwa_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406156
+    m_Key: Artefact_Komokwa_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406157
+    m_Key: Artefact_Marble_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406158
+    m_Key: Artefact_Marble_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406159
+    m_Key: Artefact_Marble_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406160
+    m_Key: Artefact_Marble_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406161
+    m_Key: Artefact_Marble_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406162
+    m_Key: Artefact_Marble_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406163
+    m_Key: Artefact_Marble_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406164
+    m_Key: Artefact_Marble_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406165
+    m_Key: Artefact_Martryoshka_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406166
+    m_Key: Artefact_Martryoshka_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406167
+    m_Key: Artefact_Pendant_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406168
+    m_Key: Artefact_Pendant_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406169
+    m_Key: Artefact_Pendant_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406170
+    m_Key: Artefact_Pendant_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244550406171
+    m_Key: Artefact_Pendant_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600448
+    m_Key: Artefact_Pendant_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600449
+    m_Key: Artefact_Pendant_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600450
+    m_Key: Artefact_Phiale_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600451
+    m_Key: Artefact_Phiale_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600452
+    m_Key: Artefact_Phiale_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600453
+    m_Key: Artefact_Phiale_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600454
+    m_Key: Artefact_Phiale_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600455
+    m_Key: Artefact_Phiale_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600456
+    m_Key: Artefact_Phiale_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600457
+    m_Key: Artefact_Phiale_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600458
+    m_Key: Artefact_Sogo_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600459
+    m_Key: Artefact_Sogo_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600460
+    m_Key: Artefact_Sogo_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600461
+    m_Key: Artefact_Sogo_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600462
+    m_Key: Artefact_Sogo_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600463
+    m_Key: Artefact_Sogo_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600464
+    m_Key: Artefact_Sogo_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600465
+    m_Key: Artefact_Teapot_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600466
+    m_Key: Artefact_Teapot_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600467
+    m_Key: Artefact_Teapot_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600468
+    m_Key: Artefact_Teapot_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600469
+    m_Key: Artefact_Teapot_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600470
+    m_Key: Artefact_Teapot_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78576244554600471
+    m_Key: Artefact_Teapot_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78583419083558912
+    m_Key: Artefact_Horse_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78583419083558913
+    m_Key: Artefact_Horse_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78583419083558914
+    m_Key: Artefact_Horse_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78655312415297536
+    m_Key: UI_Hint_PopUp_Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78655395059863552
+    m_Key: UI_Hint_PopUp_Desc
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -13,14 +13,17 @@ public class ArtefactDetailController : MonoBehaviour
     [SerializeField] private GameObject root;
     [SerializeField] private CanvasGroup canvasGroupRoot;
     [SerializeField] private ButtonInputInstructionUI buttonBack;
-    
+
     [Header("Sub-Controllers")]
     [SerializeField] private JournalController journalController;
-    
+
     [Header("Text Wall (Post-Restoration)")]
     [SerializeField] private CanvasGroup wallTextGroup;
     [SerializeField] private TMP_Text wallTitleText;
     [SerializeField] private TMP_Text wallDescText;
+    [SerializeField] private RectTransform sectionContainer;
+    [SerializeField] private ScrollRect wallScrollRect;
+    [SerializeField] private ArtefactInfoSectionItem infoSectionPrefab;
     [SerializeField] private Button buttonReplay;
     [SerializeField] private Button buttonContinueStory;
 
@@ -28,6 +31,10 @@ public class ArtefactDetailController : MonoBehaviour
     [SerializeField] private TMP_Text instructionText;
     [SerializeField] private LocalizedString localizedInstructOpenBox;
     [SerializeField] private LocalizedString localizedInstructPeelNote;
+
+    [Header("Fallback Instructions (Used if Localization is Empty)")]
+    [SerializeField] private string fallbackInstructOpenBox = "Click the journal to open";
+    [SerializeField] private string fallbackInstructPeelNote = "Peel the sticky notes";
 
     [Header("Feedbacks")]
     [SerializeField] private MMF_Player wallTextRevealFeedback;
@@ -40,12 +47,19 @@ public class ArtefactDetailController : MonoBehaviour
     private ArtefactData currentArtefactData;
     private Artefact3DItem current3DItem;
     private ActiveArtefactData activeArtefactData;
+    private readonly System.Collections.Generic.List<ArtefactInfoSectionItem> spawnedSections = new();
 
     private bool isCompleted;
     private bool isClosing = false;
     private InputSystemService input;
     private PlayerProgressionData playerProgressionData;
     private ProjectSavingSystem projectSavingSystem;
+
+    // Localization handlers
+    private LocalizedString.ChangeHandler titleChangeHandler;
+    private LocalizedString.ChangeHandler descChangeHandler;
+    private LocalizedString.ChangeHandler openBoxChangeHandler;
+    private LocalizedString.ChangeHandler peelNoteChangeHandler;
 
     public bool IsOpen => root != null && root.activeSelf;
 
@@ -66,8 +80,23 @@ public class ArtefactDetailController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (localizedInstructOpenBox != null) localizedInstructOpenBox.StringChanged += UpdateInstructionText;
-        if (localizedInstructPeelNote != null) localizedInstructPeelNote.StringChanged += UpdateInstructionText;
+        openBoxChangeHandler = LocalizationFallbackHelper.SubscribeWithFallback(
+            localizedInstructOpenBox,
+            fallbackInstructOpenBox,
+            UpdateInstructionText);
+
+        peelNoteChangeHandler = LocalizationFallbackHelper.SubscribeWithFallback(
+            localizedInstructPeelNote,
+            fallbackInstructPeelNote,
+            UpdateInstructionText);
+    }
+
+    private void OnDisable()
+    {
+        LocalizationFallbackHelper.Unsubscribe(localizedInstructOpenBox, openBoxChangeHandler);
+        LocalizationFallbackHelper.Unsubscribe(localizedInstructPeelNote, peelNoteChangeHandler);
+        openBoxChangeHandler = null;
+        peelNoteChangeHandler = null;
     }
 
     private void OnDestroy()
@@ -89,8 +118,8 @@ public class ArtefactDetailController : MonoBehaviour
             this.input.OnUIKeycodeEnterPerformed -= OnUIKeycodeEnterPerformed;
         }
 
-        if (localizedInstructOpenBox != null) localizedInstructOpenBox.StringChanged -= UpdateInstructionText;
-        if (localizedInstructPeelNote != null) localizedInstructPeelNote.StringChanged -= UpdateInstructionText;
+        LocalizationFallbackHelper.Unsubscribe(localizedInstructOpenBox, openBoxChangeHandler);
+        LocalizationFallbackHelper.Unsubscribe(localizedInstructPeelNote, peelNoteChangeHandler);
         UnsubscribeArtefactData();
     }
 
@@ -118,14 +147,69 @@ public class ArtefactDetailController : MonoBehaviour
     {
         if (currentArtefactData != null)
         {
-            if (currentArtefactData.LocalizedItemName != null) currentArtefactData.LocalizedItemName.StringChanged -= UpdateWallTitleText;
-            if (currentArtefactData.LocalizedItemDescription != null) currentArtefactData.LocalizedItemDescription.StringChanged -= UpdateWallDescText;
+            LocalizationFallbackHelper.Unsubscribe(currentArtefactData.LocalizedItemName, titleChangeHandler);
+            LocalizationFallbackHelper.Unsubscribe(currentArtefactData.LocalizedItemDescription, descChangeHandler);
+            titleChangeHandler = null;
+            descChangeHandler = null;
         }
     }
 
     private void UpdateWallTitleText(string value) { if (wallTitleText != null) wallTitleText.text = value; }
     private void UpdateWallDescText(string value) { if (wallDescText != null) wallDescText.text = value; }
     private void UpdateInstructionText(string value) { if (instructionText != null) instructionText.text = value; }
+
+    private void RefreshWallTexts()
+    {
+        if (currentArtefactData == null) return;
+
+        LocalizationFallbackHelper.RefreshWithFallback(
+            currentArtefactData.LocalizedItemName,
+            currentArtefactData.BaseData.ItemName,
+            UpdateWallTitleText);
+
+        LocalizationFallbackHelper.RefreshWithFallback(
+            currentArtefactData.LocalizedItemDescription,
+            currentArtefactData.BaseData.ItemDescription,
+            UpdateWallDescText);
+
+        PopulateInfoSections();
+    }
+
+    private void PopulateInfoSections()
+    {
+        // 1. Clean up previous sections
+        for (int i = 0; i < spawnedSections.Count; i++)
+        {
+            if (spawnedSections[i] != null)
+                Destroy(spawnedSections[i].gameObject);
+        }
+        spawnedSections.Clear();
+
+        if (currentArtefactData == null || currentArtefactData.InfoSections == null ||
+            infoSectionPrefab == null || sectionContainer == null)
+        {
+            return;
+        }
+
+        // 2. Spawn each section and its inner ArtefactInfo items
+        foreach (var sectionData in currentArtefactData.InfoSections)
+        {
+            if (sectionData.ArtefactInfos == null || sectionData.ArtefactInfos.Count == 0)
+                continue;
+
+            ArtefactInfoSectionItem sectionInstance = Instantiate(infoSectionPrefab, sectionContainer);
+            sectionInstance.Setup(sectionData);
+            spawnedSections.Add(sectionInstance);
+        }
+
+        // 3. Force layout rebuild so nested Vertical/Horizontal LayoutGroups size accurately
+        LayoutRebuilder.ForceRebuildLayoutImmediate(sectionContainer);
+
+        if (wallScrollRect != null)
+        {
+            wallScrollRect.verticalNormalizedPosition = 1f;
+        }
+    }
 
     public void OpenDetail(ArtefactData artefactData, ActiveArtefactData activeData, Artefact3DItem item3D, bool forceShowBook = false)
     {
@@ -138,8 +222,14 @@ public class ArtefactDetailController : MonoBehaviour
         isCompleted = activeArtefactData.IsArtefactCompleted(currentArtefactData.BaseData.Id);
         bool isStoryRead = activeArtefactData.IsStoryRead(currentArtefactData.BaseData.Id);
 
-        if (currentArtefactData.LocalizedItemName != null) currentArtefactData.LocalizedItemName.StringChanged += UpdateWallTitleText;
-        if (currentArtefactData.LocalizedItemDescription != null) currentArtefactData.LocalizedItemDescription.StringChanged += UpdateWallDescText;
+        titleChangeHandler = LocalizationFallbackHelper.SubscribeWithFallback(
+            currentArtefactData.LocalizedItemName,
+            currentArtefactData.BaseData.ItemName,
+            UpdateWallTitleText);
+        descChangeHandler = LocalizationFallbackHelper.SubscribeWithFallback(
+            currentArtefactData.LocalizedItemDescription,
+            currentArtefactData.BaseData.ItemDescription,
+            UpdateWallDescText);
 
         bool hasNotesRemaining = !isCompleted && !isStoryRead;
         if (current3DItem != null) current3DItem.SetDetailMode(true, hasNotesRemaining);
@@ -159,9 +249,9 @@ public class ArtefactDetailController : MonoBehaviour
             {
                 if (buttonBack != null) buttonBack.Button.interactable = false;
                 DOVirtual.DelayedCall(backButtonUnlockDelay, () => { if (buttonBack != null) buttonBack.Button.interactable = true; });
-                
+
                 buttonBack.SetAlternateStyle(false);
-                
+
                 // Animate = false
                 journalController.SetupPostRestoration(currentArtefactData, OnJournalContinueClicked, false);
                 journalController.OpenBookFull();
@@ -169,17 +259,16 @@ public class ArtefactDetailController : MonoBehaviour
             else // Reopened from the Main Menu
             {
                 if (buttonBack != null) buttonBack.Button.interactable = true;
-                
+
                 buttonBack.SetAlternateStyle(true);
-                
+
                 // Animate = true (Skip typing!)
                 journalController.SetupPostRestoration(currentArtefactData, OnJournalContinueClicked, true);
                 journalController.HideBookToPeek();
-                
+
                 wallTextGroup.gameObject.SetActive(true);
-                if (currentArtefactData.LocalizedItemName != null) currentArtefactData.LocalizedItemName.RefreshString();
-                if (currentArtefactData.LocalizedItemDescription != null) currentArtefactData.LocalizedItemDescription.RefreshString();
-                
+                RefreshWallTexts();
+
                 if (wallTextRevealFeedback != null) wallTextRevealFeedback.PlayFeedbacks();
                 else wallTextGroup.DOFade(1, wallTextFadeDuration);
             }
@@ -189,10 +278,13 @@ public class ArtefactDetailController : MonoBehaviour
             if (isStoryRead) // Reopened from menu, pre-restoration
             {
                 instructionText.gameObject.SetActive(true);
-                if (localizedInstructOpenBox != null) localizedInstructOpenBox.RefreshString();
-                
+                LocalizationFallbackHelper.RefreshWithFallback(
+                    localizedInstructOpenBox,
+                    fallbackInstructOpenBox,
+                    UpdateInstructionText);
+
                 buttonBack.SetAlternateStyle(true);
-                
+
                 // Skip typing
                 journalController.SetupPreRestoration(currentArtefactData, OnJournalRestoreClicked, true);
                 journalController.HideBookToPeek();
@@ -200,10 +292,13 @@ public class ArtefactDetailController : MonoBehaviour
             else // First time
             {
                 instructionText.gameObject.SetActive(true);
-                if (localizedInstructPeelNote != null) localizedInstructPeelNote.RefreshString();
-                
+                LocalizationFallbackHelper.RefreshWithFallback(
+                    localizedInstructPeelNote,
+                    fallbackInstructPeelNote,
+                    UpdateInstructionText);
+
                 buttonBack.SetAlternateStyle(true);
-                
+
                 // Animate
                 journalController.SetupPreRestoration(currentArtefactData, OnJournalRestoreClicked, false);
             }
@@ -266,7 +361,7 @@ public class ArtefactDetailController : MonoBehaviour
             CloseDetail();
             MainMenuEvents.TriggerCloseArtefactDetail();
             journalController.HideBookCompletely();
-            
+
             // Roll the credits!
             MainMenuEvents.TriggerOpenCredits();
             return;
@@ -278,9 +373,8 @@ public class ArtefactDetailController : MonoBehaviour
         if (buttonBack != null) buttonBack.SetAlternateStyle(true);
 
         wallTextGroup.gameObject.SetActive(true);
-        if (currentArtefactData.LocalizedItemName != null) currentArtefactData.LocalizedItemName.RefreshString();
-        if (currentArtefactData.LocalizedItemDescription != null) currentArtefactData.LocalizedItemDescription.RefreshString();
-        
+        RefreshWallTexts();
+
         if (wallTextRevealFeedback != null) wallTextRevealFeedback.PlayFeedbacks();
         else wallTextGroup.DOFade(1, wallTextFadeDuration);
     }
@@ -297,14 +391,16 @@ public class ArtefactDetailController : MonoBehaviour
             if (isCompleted)
             {
                 wallTextGroup.gameObject.SetActive(true);
-                if (currentArtefactData.LocalizedItemName != null) currentArtefactData.LocalizedItemName.RefreshString();
-                if (currentArtefactData.LocalizedItemDescription != null) currentArtefactData.LocalizedItemDescription.RefreshString();
+                RefreshWallTexts();
                 wallTextGroup.DOFade(1, wallTextFadeDuration);
             }
             else
             {
                 instructionText.gameObject.SetActive(true);
-                if (localizedInstructOpenBox != null) localizedInstructOpenBox.RefreshString();
+                LocalizationFallbackHelper.RefreshWithFallback(
+                    localizedInstructOpenBox,
+                    fallbackInstructOpenBox,
+                    UpdateInstructionText);
             }
         }
         else

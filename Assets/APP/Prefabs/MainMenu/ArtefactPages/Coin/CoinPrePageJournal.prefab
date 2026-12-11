@@ -243,8 +243,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Hello, Nova. Welcome to the museum! We\u2019re delighted to have you here.
-    I hope you\u2019ll have a wonderful time here!\n\n-Ms. Maya :)"
+  m_text: "Hello, Nova. Welcome to the museum! We\u2019re delighted to have you here. I hope you\u2019ll have a wonderful time here!\n\n-Ms. Maya :)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 39b1bbea04b08e840b1f23c0dca88986, type: 2}
   m_sharedMaterial: {fileID: 1341749201458778120, guid: 39b1bbea04b08e840b1f23c0dca88986, type: 2}
@@ -294,7 +293,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -383,6 +382,11 @@ MonoBehaviour:
     imageComponent: {fileID: 0}
   delayBetweenElements: 1
   fadeDuration: 0.5
+  charactersPerSecond: 35
+  characterFadeDuration: 0.12
+  penStrokeOffset: {x: -3, y: 2}
+  punctuationPause: 0.15
+  waitForWritingToFinish: 0
   uiNoteTexts:
   - {fileID: 3219662322298170474}
   - {fileID: 7836100299114512907}
@@ -451,9 +455,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "P.S Amazing to see this project in the hands of someone so competent!\nHeard
-    from your Mama that you\u2019re happy to be here. Please send my hello to her.
-    It\u2019s been a while since I\u2019ve worked with her."
+  m_text: "P.S Amazing to see this project in the hands of someone so competent!\nHeard from your Mama that you\u2019re happy to be here. Please send my hello to her. It\u2019s been a while since I\u2019ve worked with her."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 39b1bbea04b08e840b1f23c0dca88986, type: 2}
   m_sharedMaterial: {fileID: 1341749201458778120, guid: 39b1bbea04b08e840b1f23c0dca88986, type: 2}
@@ -503,7 +505,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1

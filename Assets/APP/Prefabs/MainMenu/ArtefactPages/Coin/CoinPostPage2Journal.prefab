@@ -67,9 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Finally finished my first artifact in Indonesia! Kind of nervous at first,
-    but Ms. Maya was so so sweet and supportive.\n\nCan\u2019t wait to tell Mama
-    about this! I think she went to China for an excavation project once...?"
+  m_text: "Finally finished my first artifact in Indonesia! Kind of nervous at first, but Ms. Maya was so so sweet and supportive.\n\nCan\u2019t wait to tell Mama about this! I think she went to China for an excavation project once...?"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
   m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
@@ -119,7 +117,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -260,9 +258,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Finally finished my first artifact in Indonesia! Kind of nervous at first,
-    but Ms. Maya was so so sweet and supportive.\n\nCan\u2019t wait to tell Mama
-    about this! I think she went to China for an excavation project once...?"
+  m_text: "Finally finished my first artifact in Indonesia! Kind of nervous at first, but Ms. Maya was so so sweet and supportive.\n\nCan\u2019t wait to tell Mama about this! I think she went to China for an excavation project once...?"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
   m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
@@ -312,7 +308,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -445,11 +441,11 @@ MonoBehaviour:
     textComponent: {fileID: 0}
     imageComponent: {fileID: 4834390757937843095}
   - canvasGroup: {fileID: 6226911247228354035}
-    revealStyle: 1
+    revealStyle: 3
     textComponent: {fileID: 5977913802517507340}
     imageComponent: {fileID: 0}
   - canvasGroup: {fileID: 7982157412605545646}
-    revealStyle: 1
+    revealStyle: 3
     textComponent: {fileID: 367815930770659242}
     imageComponent: {fileID: 0}
   - canvasGroup: {fileID: 5300225139680445374}
@@ -458,6 +454,11 @@ MonoBehaviour:
     imageComponent: {fileID: 7240408673679370831}
   delayBetweenElements: 1
   fadeDuration: 0.5
+  charactersPerSecond: 35
+  characterFadeDuration: 0.12
+  penStrokeOffset: {x: -3, y: 2}
+  punctuationPause: 0.15
+  waitForWritingToFinish: 1
   uiNoteTexts: []
 --- !u!1 &6932399916976457643
 GameObject:

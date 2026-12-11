@@ -14,13 +14,145 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseData:
     id: Artefact_Coin
-    itemName: Coin inscribed Chong Ning Tong Bao
-    itemDescription: "The characters on this coin exhibit Emperor Huizong\u2019s distinctive calligraphic style, known as \u201Cslender gold\u201D because it resembled finely spun filaments of the precious metal. Huizong made an effort to present himself as a man of cultivated tastes through various means. His writings were often carved in stone or metal, as here, and circulated widely among the public."
+    itemName: "Coin inscribed \u201CChong Ning Tong Bao\u201D"
+    itemDescription: Coin whose characters are written in Emperor Huizong's "slender gold" calligraphy; Huizong used his handwriting to project refined taste, and his inscriptions circulated widely in stone and metal.
     itemIcon: {fileID: 21300000, guid: 832d6354fe4ce904aa36ba6cf9e86327, type: 3}
     exclude: 0
+  stickyNoteTexts:
+  - "Hello, Nova. Welcome to the museum! We\u2019re delighted to have you here. I hope you\u2019ll have a wonderful time here!\n\n-Ms. Maya :)"
+  - "P.S Amazing to see this project in the hands of someone so competent!\nHeard from your Mama that you\u2019re happy to be here. Please send my hello to Mrs. Tara. It\u2019s been a while since I\u2019ve worked with her."
+  infoSections:
+  - artefactInfos:
+    - title: 'Period:'
+      useSharedTitleKey: 1
+      description: Archaic
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696079851520
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992631681024
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Culture:'
+      useSharedTitleKey: 1
+      description: China
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457859
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992631681025
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      description: Copper alloy
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457861
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992631681026
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      description: Diam. 1 3/8 in. (3.5 cm)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457863
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992631681027
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Classification:'
+      useSharedTitleKey: 1
+      description: Coins
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457865
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992631681028
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 'Source:'
+      useSharedTitleKey: 1
+      description: The Metropolitan Museum of Art.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457867
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992631681029
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
       m_KeyId: 661625995923456
       m_Key: 
@@ -29,33 +161,30 @@ MonoBehaviour:
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 661675153166336
+      m_KeyId: 78570992526823424
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedStickyNoteTexts:
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 661711144488960
+      m_KeyId: 78570992627486720
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 661745072214016
+      m_KeyId: 78570992627486721
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  stickyNoteTexts:
-  - "Here\u2019s your first artifact, Nova.\nI hope this is a beautiful start to your journey here!\n\n-Mrs. Maya :)"
-  - P.S Amazing to see this project in the hands of someone so competent! I know I can trust you.
   customGameplayBGM: 3
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: 0ced2ee71da87fd4ba9f027556a9e73f, type: 3}
   postRestorationPagePrefabs:

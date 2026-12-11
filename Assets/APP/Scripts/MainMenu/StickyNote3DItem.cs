@@ -1,10 +1,8 @@
 using System;
 using UnityEngine;
-using TMPro;
 using UnityEngine.EventSystems;
 using MoreMountains.Feedbacks;
 using DG.Tweening;
-using UnityEngine.Localization;
 using Modules.SoundSystems;
 
 [RequireComponent(typeof(Collider))]
@@ -13,7 +11,6 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
     [Header("Visuals")]
     [Range(0f, 1f)]
     [SerializeField] private float hoverOpacity = 0.7f;
-    [SerializeField] private TMP_Text text3D; 
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Hover Animation")]
@@ -29,7 +26,6 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
     private Vector3 originalScale;
     private Vector3 originalRotation;
     private Artefact3DItem brain;
-    private LocalizedString localizedNoteText;
     
     private Collider col;
     
@@ -69,35 +65,19 @@ public class StickyNote3DItem : MonoBehaviour, IPointerEnterHandler, IPointerExi
     private void OnDisable()
     {
         CursorController.instance?.SetCursorState(CursorState.DefaultRounded);
-        if (localizedNoteText != null) localizedNoteText.StringChanged -= UpdateText; // Prevent Memory Leak
     }
 
-    public void Initialize(LocalizedString noteText, Artefact3DItem boss)
+    public void Initialize(Artefact3DItem boss)
     {
         SetupOriginalValues();
         
         brain = boss;
-
-        // Cleanup old subscription and bind the new string
-        if (localizedNoteText != null) localizedNoteText.StringChanged -= UpdateText;
-        localizedNoteText = noteText;
-
-        if (localizedNoteText != null)
-        {
-            localizedNoteText.StringChanged += UpdateText;
-            localizedNoteText.RefreshString(); 
-        }
         
         spriteRenderer.color = originalColor;
         transform.DOKill(); 
         transform.localScale = originalScale; 
         transform.localEulerAngles = originalRotation;
         gameObject.SetActive(true);
-    }
-
-    private void UpdateText(string val)
-    {
-        // if (text3D != null) text3D.text = val;
     }
 
     public void ToggleCollider(bool isOn)

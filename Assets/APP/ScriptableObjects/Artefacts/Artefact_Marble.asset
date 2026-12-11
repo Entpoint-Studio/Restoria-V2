@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ecdad67285e4111b58296d98da9caa, type: 3}
+  m_Name: Artefact_Marble
+  m_EditorClassIdentifier: Assembly-CSharp::ArtefactData
+  baseData:
+    id: Artefact_Marble
+    itemName: Marble portrait of the emperor Augustus
+    itemDescription: This over life-size fragment may have been part of a seated statue of the emperor made during the reign of his step-son and successor, Tiberius. Over two hundred and fifty portraits of Augustus, including numerous full-length statues, are known today. In antiquity, there were probably as many bronze statues of the emperor as there were marble ones, but relatively few of the former have survived. Augustus himself claimed to have removed eighty silver statues that had been set up in his honor in the city of Rome alone.
+    itemIcon: {fileID: 0}
+    exclude: 1
+  stickyNoteTexts: []
+  infoSections:
+  - artefactInfos:
+    - title: 'Period:'
+      useSharedTitleKey: 1
+      description: Early Imperial, Julio-Claudian
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696079851520
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406159
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Culture:'
+      useSharedTitleKey: 1
+      description: Roman
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457859
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406160
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      description: Marble
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457861
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406161
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      description: 12in. (30.5cm)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457863
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406162
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Classification:'
+      useSharedTitleKey: 1
+      description: Stone Sculpture
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457865
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406163
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 'Source:'
+      useSharedTitleKey: 1
+      description: The Metropolitan Museum of Art.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457867
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406164
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  localizedItemName:
+    m_TableReference:
+      m_TableCollectionName: Restoria_String_Localization
+    m_TableEntryReference:
+      m_KeyId: 78576244550406157
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedItemDescription:
+    m_TableReference:
+      m_TableCollectionName: Restoria_String_Localization
+    m_TableEntryReference:
+      m_KeyId: 78576244550406158
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedStickyNoteTexts: []
+  customGameplayBGM: 0
+  preRestorationPagePrefab: {fileID: 0}
+  postRestorationPagePrefabs: []
+  unlockedByDefault: 0
+  unlockRequirements: []
+  allowedToolTypes: 0
+  artefactFragmentDatas: []
+  finalRotation: {x: 0, y: 0, z: 0}
+  finalScaleMultiplier: 0
+  clueTreshold: 0
+  zoomValue: 0
+  references:
+    version: 2
+    RefIds: []

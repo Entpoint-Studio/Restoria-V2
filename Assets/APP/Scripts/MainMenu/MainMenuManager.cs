@@ -208,11 +208,12 @@ public class MainMenuManager : MonoBehaviour
 
     private void OnRequestOpenCredits()
     {
-        // Hide other menus and show credits
         menuController.SetActive(false);
-        levelSelectionController.CloseLevelSelection(); // Ensure 3D items hide if needed
+        levelSelectionController.CloseLevelSelection();
         backgroundController.SetActive(true);
         creditsController.SetActive(true);
+
+        AudioEvents.TriggerPlayBGMCredits();
     }
 
     private void OnRequestCloseCredits()
@@ -220,6 +221,8 @@ public class MainMenuManager : MonoBehaviour
         backgroundController.SetActive(false);
         menuController.SetActive(true);
         menuController.RefreshButtonVisibility();
+
+        AudioEvents.TriggerPlayBGMMainMenu();
     }
 
     private void OnConfirmNewGame()

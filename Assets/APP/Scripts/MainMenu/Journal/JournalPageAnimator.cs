@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
 using DG.Tweening;
 using TMPro;
 using UnityEngine.Localization;
@@ -9,8 +8,9 @@ using System;
 public enum RevealStyle 
 { 
     FadeAndPop, 
-    Typewriter, 
-    Scribble 
+    Typewriter,
+    Scribble,
+    HandwritingInk
 }
 
 [System.Serializable]
@@ -20,7 +20,7 @@ public class PageElement
     public RevealStyle revealStyle = RevealStyle.FadeAndPop;
     public TMP_Text textComponent;
     
-    [Tooltip("Set Image to Filed")]
+    [Tooltip("Set Image Type to Filled")]
     public Image imageComponent;
 }
 
@@ -31,49 +31,105 @@ public class JournalPageAnimator : MonoBehaviour
     [SerializeField] private PageElement[] sequenceElements;
     [SerializeField] private float delayBetweenElements = 0.5f;
     [SerializeField] private float fadeDuration = 0.4f;
-    
-    [Tooltip("Make sure to assign your TMP_Text components here in the Inspector!")]
+    [SerializeField] private bool ignoreTimeScale = true;
+
+    [Header("Handwriting Settings")]
+    [SerializeField] private float charactersPerSecond = 35f;
+    [SerializeField] private float characterFadeDuration = 0.12f;
+    [SerializeField] private Vector2 penStrokeOffset = new Vector2(-3f, 2f);
+
+    [Header("Localization")]
     [SerializeField] private TMP_Text[] uiNoteTexts;
 
     private LocalizedString[] currentLocalizedTexts;
     private LocalizedString.ChangeHandler[] textUpdateActions;
+    private Sequence activeSequence;
+    private bool isAnimating;
 
     private void OnDestroy()
     {
-        if (currentLocalizedTexts != null && textUpdateActions != null)
+        KillActiveSequence();
+        UnsubscribeLocalization();
+    }
+
+    private void KillActiveSequence()
+    {
+        isAnimating = false;
+        if (activeSequence != null)
         {
-            for (int i = 0; i < currentLocalizedTexts.Length; i++)
+            activeSequence.Kill();
+            activeSequence = null;
+        }
+        DOTween.Kill(this);
+    }
+
+    private void UnsubscribeLocalization()
+    {
+        if (currentLocalizedTexts == null || textUpdateActions == null) return;
+
+        for (int i = 0; i < currentLocalizedTexts.Length; i++)
+        {
+            if (i < textUpdateActions.Length && currentLocalizedTexts[i] != null && textUpdateActions[i] != null)
             {
-                if (i < textUpdateActions.Length && currentLocalizedTexts[i] != null && textUpdateActions[i] != null)
-                {
-                    currentLocalizedTexts[i].StringChanged -= textUpdateActions[i];
-                }
+                currentLocalizedTexts[i].StringChanged -= textUpdateActions[i];
             }
         }
     }
 
     public void PrepareForReveal()
     {
-        if (sequenceElements != null)
+        // Prevent accidental reset if JournalController calls PrepareForReveal AFTER PlayRevealAnimation!
+        if (isAnimating) return;
+
+        ResetElementsInternal();
+    }
+
+    private void ResetElementsInternal()
+    {
+        if (sequenceElements == null) return;
+
+        foreach (var element in sequenceElements)
         {
-            foreach (var element in sequenceElements)
+            if (element == null || element.canvasGroup == null) continue;
+
+            element.canvasGroup.alpha = 0f;
+
+            switch (element.revealStyle)
             {
-                if (element == null || element.canvasGroup == null) continue;
-                element.canvasGroup.alpha = 0f;
-                
-                if (element.revealStyle == RevealStyle.FadeAndPop)
+                case RevealStyle.FadeAndPop:
                     element.canvasGroup.transform.localScale = Vector3.one * 0.9f;
-                else if (element.revealStyle == RevealStyle.Typewriter && element.textComponent != null)
-                    element.textComponent.maxVisibleCharacters = 0;
-                else if (element.revealStyle == RevealStyle.Scribble && element.imageComponent != null)
-                    element.imageComponent.fillAmount = 0f;
+                    break;
+
+                case RevealStyle.Typewriter:
+                    element.canvasGroup.transform.localScale = Vector3.one;
+                    if (element.textComponent != null)
+                        element.textComponent.maxVisibleCharacters = 0;
+                    break;
+
+                case RevealStyle.HandwritingInk:
+                    element.canvasGroup.transform.localScale = Vector3.one;
+                    if (element.textComponent != null)
+                    {
+                        element.textComponent.maxVisibleCharacters = 99999;
+                        SetAllCharactersAlpha(element.textComponent, 0);
+                    }
+                    break;
+
+                case RevealStyle.Scribble:
+                    element.canvasGroup.transform.localScale = Vector3.one;
+                    if (element.imageComponent != null)
+                        element.imageComponent.fillAmount = 0f;
+                    break;
             }
         }
     }
+
     public void InjectTexts(LocalizedString[] textsFromSSoT)
     {
         if (uiNoteTexts == null || textsFromSSoT == null) return;
-        
+
+        UnsubscribeLocalization();
+
         currentLocalizedTexts = textsFromSSoT;
         textUpdateActions = new LocalizedString.ChangeHandler[uiNoteTexts.Length];
 
@@ -81,53 +137,41 @@ public class JournalPageAnimator : MonoBehaviour
         {
             if (i < textsFromSSoT.Length && uiNoteTexts[i] != null && textsFromSSoT[i] != null)
             {
-                int index = i; 
-                textUpdateActions[index] = (val) => 
-                { 
-                    if (uiNoteTexts[index] != null) 
+                int index = i;
+                textUpdateActions[index] = (val) =>
+                {
+                    if (uiNoteTexts[index] != null)
                     {
-                        uiNoteTexts[index].text = val; 
-                        
-                        if (uiNoteTexts[index].maxVisibleCharacters > 0)
-                        {
-                            uiNoteTexts[index].maxVisibleCharacters = 99999;
-                        }
+                        uiNoteTexts[index].text = val;
+                        uiNoteTexts[index].ForceMeshUpdate();
                     }
                 };
-                
+
                 textsFromSSoT[index].StringChanged += textUpdateActions[index];
                 textsFromSSoT[index].RefreshString();
             }
         }
     }
 
-    public void PlayRevealAnimation(System.Action onComplete = null)
+    [ContextMenu("Test Play Reveal")]
+    public void TestPlayRevealInEditor()
     {
-        StartCoroutine(RevealSequence(onComplete));
+        PlayRevealAnimation(() => Debug.Log("[JournalPageAnimator] Reveal Complete!"));
     }
 
-    private IEnumerator RevealSequence(System.Action onComplete)
+    public void PlayRevealAnimation(Action onComplete = null)
     {
-        if (sequenceElements != null)
+        KillActiveSequence();
+        ResetElementsInternal();
+
+        isAnimating = true;
+        activeSequence = DOTween.Sequence()
+            .SetUpdate(ignoreTimeScale)
+            .SetTarget(this);
+
+        if (initialDelay > 0f)
         {
-            foreach (var element in sequenceElements)
-            {
-                if (element == null || element.canvasGroup == null) continue;
-
-                element.canvasGroup.alpha = 0f;
-
-                if (element.revealStyle == RevealStyle.FadeAndPop)
-                    element.canvasGroup.transform.localScale = Vector3.one * 0.9f;
-                else if (element.revealStyle == RevealStyle.Typewriter && element.textComponent != null)
-                    element.textComponent.maxVisibleCharacters = 0;
-                else if (element.revealStyle == RevealStyle.Scribble && element.imageComponent != null)
-                    element.imageComponent.fillAmount = 0f;
-            }
-        }
-
-        if (initialDelay > 0)
-        {
-            yield return new WaitForSeconds(initialDelay); 
+            activeSequence.AppendInterval(initialDelay);
         }
 
         if (sequenceElements != null)
@@ -137,69 +181,194 @@ public class JournalPageAnimator : MonoBehaviour
                 PageElement element = sequenceElements[i];
                 if (element == null || element.canvasGroup == null) continue;
 
-                element.canvasGroup.DOFade(1f, fadeDuration);
+                float insertTime = initialDelay + (i * delayBetweenElements);
 
                 switch (element.revealStyle)
                 {
                     case RevealStyle.FadeAndPop:
-                        element.canvasGroup.transform.DOScale(1f, fadeDuration).SetEase(Ease.OutBack);
+                        activeSequence.Insert(insertTime,
+                            element.canvasGroup.DOFade(1f, fadeDuration));
+                        activeSequence.Insert(insertTime,
+                            element.canvasGroup.transform.DOScale(1f, fadeDuration).SetEase(Ease.OutBack));
                         break;
 
                     case RevealStyle.Typewriter:
+                        activeSequence.Insert(insertTime,
+                            element.canvasGroup.DOFade(1f, fadeDuration));
+
                         if (element.textComponent != null)
                         {
+                            TMP_Text txt = element.textComponent;
+                            float writeDuration = GetWritingDuration(txt);
                             float progress = 0f;
-                            DOTween.To(() => progress, 
-                                       x => {
-                                           progress = x;
-                                           if (element.textComponent != null)
-                                           {
-                                               element.textComponent.maxVisibleCharacters = Mathf.CeilToInt(element.textComponent.text.Length * progress);
-                                           }
-                                       }, 
-                                       1f, 
-                                       fadeDuration * 2f)
-                                   .SetEase(Ease.Linear);
+
+                            activeSequence.Insert(insertTime,
+                                DOTween.To(() => progress, x =>
+                                {
+                                    progress = x;
+                                    if (txt != null)
+                                    {
+                                        txt.ForceMeshUpdate();
+                                        int total = txt.textInfo.characterCount;
+                                        txt.maxVisibleCharacters = Mathf.CeilToInt(total * progress);
+                                    }
+                                }, 1f, writeDuration).SetEase(Ease.Linear));
+                        }
+                        break;
+
+                    case RevealStyle.HandwritingInk:
+                        // Note card fades in quickly while characters write smoothly in ink
+                        activeSequence.Insert(insertTime,
+                            element.canvasGroup.DOFade(1f, fadeDuration * 0.5f));
+
+                        if (element.textComponent != null)
+                        {
+                            activeSequence.Insert(insertTime,
+                                CreateHandwritingTween(element.textComponent));
                         }
                         break;
 
                     case RevealStyle.Scribble:
+                        activeSequence.Insert(insertTime,
+                            element.canvasGroup.DOFade(1f, fadeDuration));
+
                         if (element.imageComponent != null)
                         {
-                            element.imageComponent.DOFillAmount(1f, fadeDuration * 1.5f).SetEase(Ease.InOutQuad);
+                            activeSequence.Insert(insertTime,
+                                element.imageComponent.DOFillAmount(1f, fadeDuration * 1.5f).SetEase(Ease.InOutQuad));
                         }
                         break;
                 }
-
-                yield return new WaitForSeconds(delayBetweenElements);
             }
         }
-        
-        onComplete?.Invoke();
+
+        activeSequence.OnComplete(() =>
+        {
+            isAnimating = false;
+            activeSequence = null;
+            onComplete?.Invoke();
+        });
+    }
+
+    private float GetWritingDuration(TMP_Text textComp)
+    {
+        textComp.ForceMeshUpdate();
+        int count = Mathf.Max(textComp.textInfo.characterCount, textComp.text != null ? textComp.text.Length : 10);
+        return Mathf.Max(0.35f, count / Mathf.Max(1f, charactersPerSecond));
+    }
+
+    private Tween CreateHandwritingTween(TMP_Text textComp)
+    {
+        float progress = 0f;
+        TMP_MeshInfo[] cachedMeshInfo = null;
+        float totalDuration = GetWritingDuration(textComp) + characterFadeDuration;
+
+        return DOTween.To(() => progress, x =>
+        {
+            progress = x;
+            if (textComp == null) return;
+
+            TMP_TextInfo textInfo = textComp.textInfo;
+            int charCount = textInfo.characterCount;
+            if (charCount == 0) return;
+
+            if (cachedMeshInfo == null || cachedMeshInfo.Length != textInfo.meshInfo.Length)
+            {
+                textComp.ForceMeshUpdate();
+                cachedMeshInfo = textInfo.CopyMeshInfoVertexData();
+            }
+
+            float currentTime = progress * totalDuration;
+            float charInterval = Mathf.Max(0.005f, (totalDuration - characterFadeDuration) / Mathf.Max(1, charCount));
+
+            for (int c = 0; c < charCount; c++)
+            {
+                TMP_CharacterInfo charInfo = textInfo.characterInfo[c];
+                if (!charInfo.isVisible) continue;
+
+                int matIndex = charInfo.materialReferenceIndex;
+                int vertIndex = charInfo.vertexIndex;
+
+                Vector3[] sourceVerts = cachedMeshInfo[matIndex].vertices;
+                Vector3[] destVerts = textInfo.meshInfo[matIndex].vertices;
+                Color32[] destColors = textInfo.meshInfo[matIndex].colors32;
+
+                float charStart = c * charInterval;
+
+                // Stagger left vertices (0,1) slightly ahead of right vertices (2,3) for horizontal stroke wipe
+                for (int v = 0; v < 4; v++)
+                {
+                    float vertexDelay = (v >= 2) ? characterFadeDuration * 0.35f : 0f;
+                    float t = Mathf.Clamp01((currentTime - (charStart + vertexDelay)) / Mathf.Max(0.01f, characterFadeDuration));
+                    float eased = 1f - Mathf.Pow(1f - t, 3f);
+
+                    destVerts[vertIndex + v] = sourceVerts[vertIndex + v] + (Vector3)Vector2.Lerp(penStrokeOffset, Vector2.zero, eased);
+                    Color32 col = destColors[vertIndex + v];
+                    col.a = (byte)Mathf.RoundToInt(255f * eased);
+                    destColors[vertIndex + v] = col;
+                }
+            }
+
+            for (int m = 0; m < textInfo.meshInfo.Length; m++)
+            {
+                textInfo.meshInfo[m].mesh.vertices = textInfo.meshInfo[m].vertices;
+                textInfo.meshInfo[m].mesh.colors32 = textInfo.meshInfo[m].colors32;
+                textComp.UpdateGeometry(textInfo.meshInfo[m].mesh, m);
+            }
+        }, 1f, totalDuration).SetEase(Ease.Linear).OnStart(() =>
+        {
+            if (textComp != null)
+            {
+                textComp.maxVisibleCharacters = 99999;
+                textComp.ForceMeshUpdate();
+                cachedMeshInfo = textComp.textInfo.CopyMeshInfoVertexData();
+                SetAllCharactersAlpha(textComp, 0);
+            }
+        });
+    }
+
+    private void SetAllCharactersAlpha(TMP_Text textComp, byte alpha)
+    {
+        textComp.ForceMeshUpdate();
+        TMP_TextInfo textInfo = textComp.textInfo;
+
+        for (int i = 0; i < textInfo.characterCount; i++)
+        {
+            TMP_CharacterInfo charInfo = textInfo.characterInfo[i];
+            if (!charInfo.isVisible) continue;
+
+            Color32[] colors = textInfo.meshInfo[charInfo.materialReferenceIndex].colors32;
+            int vertIndex = charInfo.vertexIndex;
+            for (int v = 0; v < 4; v++)
+            {
+                colors[vertIndex + v].a = alpha;
+            }
+        }
+        textComp.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
     }
 
     public void ShowInstant()
     {
-        if (sequenceElements != null)
+        KillActiveSequence();
+
+        if (sequenceElements == null) return;
+
+        for (int i = 0; i < sequenceElements.Length; i++)
         {
-            for (int i = 0; i < sequenceElements.Length; i++)
+            PageElement element = sequenceElements[i];
+            if (element == null || element.canvasGroup == null) continue;
+
+            element.canvasGroup.alpha = 1f;
+            element.canvasGroup.transform.localScale = Vector3.one;
+
+            if (element.revealStyle == RevealStyle.Scribble && element.imageComponent != null)
+                element.imageComponent.fillAmount = 1f;
+
+            if ((element.revealStyle == RevealStyle.Typewriter || element.revealStyle == RevealStyle.HandwritingInk)
+                && element.textComponent != null)
             {
-                PageElement element = sequenceElements[i];
-                if (element != null && element.canvasGroup != null)
-                {
-                    element.canvasGroup.alpha = 1f;
-                    element.canvasGroup.transform.localScale = Vector3.one;
-
-                    if (element.revealStyle == RevealStyle.Scribble && element.imageComponent != null)
-                    {
-                        element.imageComponent.fillAmount = 1f;
-                    }
-
-                    if (element.revealStyle == RevealStyle.Typewriter && element.textComponent != null)
-                    {
-                        element.textComponent.maxVisibleCharacters = 99999; 
-                    }
-                }
+                element.textComponent.maxVisibleCharacters = 99999;
+                SetAllCharactersAlpha(element.textComponent, 255);
             }
         }
     }

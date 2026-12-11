@@ -67,11 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Got my hands on an Egyptian artefact today! Reminds me of those days where
-    I used to be obsessed with the entire ancient Egyptian civilization...\n\nI still
-    can\u2019t believe she got diagnosed with that yesterday. I wish I could be there
-    with her but she keeps insisting that doing this project for her is the best
-    way I can help her... Thank goodness Auntie is there to accompany her."
+  m_text: "Got my hands on an Egyptian artefact today! Reminds me of those days where I used to be obsessed with the entire ancient Egyptian civilization...\n\nI still can\u2019t believe she got diagnosed with that yesterday. I wish I could be there with her but she keeps insisting that doing this project for her is the best way I can help her... Thank goodness Auntie is there to accompany her."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
   m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
@@ -98,7 +94,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 33.8
   m_fontSizeBase: 23.6
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -121,7 +117,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -340,9 +336,14 @@ MonoBehaviour:
     textComponent: {fileID: 0}
     imageComponent: {fileID: 6962456499235970717}
   - canvasGroup: {fileID: 8119752861468450381}
-    revealStyle: 1
+    revealStyle: 3
     textComponent: {fileID: 7902998536033445515}
     imageComponent: {fileID: 0}
   delayBetweenElements: 1
   fadeDuration: 0.5
+  charactersPerSecond: 35
+  characterFadeDuration: 0.12
+  penStrokeOffset: {x: -3, y: 2}
+  punctuationPause: 0.15
+  waitForWritingToFinish: 1
   uiNoteTexts: []

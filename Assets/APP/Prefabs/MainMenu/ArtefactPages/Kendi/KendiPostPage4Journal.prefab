@@ -155,15 +155,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Got another Indonesian artifact! It was so, so shiny with pretty carvings...
-    I LOVE how pretty it looked. Can totally understand how Mama fell in love with
-    tham and wanted to share it with the world so badly.
+  m_text: 'Got another Indonesian artifact! It was so, so shiny with pretty carvings... I LOVE how pretty it looked. Can totally understand how Mama fell in love with tham and wanted to share it with the world so badly.
 
 
-    Also! Just realized
-    how cool Mama was for being an Indonesian archeologist working abroad in the
-    80s. I distinctly remember begging Mama to go with her on excavation trips but
-    she would only take me to ones within the Netherlands...'
+    Also! Just realized how cool Mama was for being an Indonesian archeologist working abroad in the 80s. I distinctly remember begging Mama to go with her on excavation trips but she would only take me to ones within the Netherlands...'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
   m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
@@ -213,7 +208,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -341,7 +336,7 @@ MonoBehaviour:
   initialDelay: 0.5
   sequenceElements:
   - canvasGroup: {fileID: 3394034285584440516}
-    revealStyle: 1
+    revealStyle: 3
     textComponent: {fileID: 6817081388233978907}
     imageComponent: {fileID: 0}
   - canvasGroup: {fileID: 4912455594448011911}
@@ -349,11 +344,16 @@ MonoBehaviour:
     textComponent: {fileID: 0}
     imageComponent: {fileID: 5570609979015446402}
   - canvasGroup: {fileID: 750456083722929762}
-    revealStyle: 1
+    revealStyle: 3
     textComponent: {fileID: 8134794417820480607}
     imageComponent: {fileID: 0}
   delayBetweenElements: 1
   fadeDuration: 0.5
+  charactersPerSecond: 35
+  characterFadeDuration: 0.12
+  penStrokeOffset: {x: -3, y: 2}
+  punctuationPause: 0.15
+  waitForWritingToFinish: 1
   uiNoteTexts: []
 --- !u!1 &4774810813469631686
 GameObject:
@@ -422,15 +422,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Got another Indonesian artifact! It was so, so shiny with pretty carvings...
-    I LOVE how pretty it looked. Can totally understand how Mama fell in love with
-    tham and wanted to share it with the world so badly.
+  m_text: 'Got another Indonesian artifact! It was so, so shiny with pretty carvings... I LOVE how pretty it looked. Can totally understand how Mama fell in love with tham and wanted to share it with the world so badly.
 
 
-    Also! Just realized
-    how cool Mama was for being an Indonesian archeologist working abroad in the
-    80s. I distinctly remember begging Mama to go with her on excavation trips but
-    she would only take me to ones within the Netherlands...'
+    Also! Just realized how cool Mama was for being an Indonesian archeologist working abroad in the 80s. I distinctly remember begging Mama to go with her on excavation trips but she would only take me to ones within the Netherlands...'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
   m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
@@ -480,7 +475,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1

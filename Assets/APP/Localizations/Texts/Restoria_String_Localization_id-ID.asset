@@ -110,69 +110,32 @@ MonoBehaviour:
     m_Localized: Koin bertuliskan Chong Ning Tong Bao
     m_Metadata:
       m_Items: []
-  - m_Id: 661675153166336
-    m_Localized: "Karakter pada koin ini menunjukkan gaya kaligrafi khas Kaisar Huizong, yang dikenal sebagai \u201Cslender gold\" atau emas ramping karena menyerupai filamen logam mulia yang dipintal halus. Huizong menampilkan dirinya sebagai orang yang memiliki selera yang tinggi melalui berbagai cara. Tulisan-tulisannya sering diukir pada batu atau logam, seperti di sini, dan beredar luas di kalangan masyarakat."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 661711144488960
-    m_Localized: 'Halo, Nova. Selamat datang ke museum ini! Kami senang sekali ada Nova di sini. Saya harap Nova betah di sini, ya!
-
-
-      - Bu Maya :)'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 661745072214016
-    m_Localized: "P.S Saya senang sekali proyek ini dikerjakan oleh konservator sehandal Nova! \nSaya dengar dari Mama Nova kalau Nova senang berada di sini. Titip salam ke Bu Tara, ya. Sudah lama sekali sejak saya bekerja bersama dia."
-    m_Metadata:
-      m_Items: []
   - m_Id: 661833643331584
     m_Localized: Pemberat kertas berbentuk kuda
     m_Metadata:
       m_Items: []
-  - m_Id: 661993203044352
-    m_Localized: 'Terbuat dari bahan perak, kuda yang berdiri dengan anggun ini kemungkinan berfungsi sebagai pemberat kertas di meja orang-orang terpelajar di masa itu. Artefak tersebut merefleksikan apa yang dihargai oleh para intelektual pada masa itu: pengerjaan logam yang halus dan selera estetika yang elegan.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662160123760640
-    m_Localized: 'Ini artefak Tiongkok lagi! Indah sekali... Sesuatu sejujurnya ingin saya miliki di rumah saya sendiri :)
-
-
-      - Bu Maya'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662186422046720
+  - m_Id: 78583419083558914
     m_Localized: 'p.s Jadi ibumu itu Tara Arkana? Saya pernah dengar tentang Bu Tara dari proyek penggalian artefak di awal tahun 2000an... Dulu, sebagai sejarawan muda, saya merasa dedikasinya untuk mewakili Indonesia di dunia internasional sangat menginspirasi!
 
+      
 
       - Bu Maya'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78583419083558913
+    m_Localized: 'Ini artefak Tiongkok lagi! Indah sekali... Sesuatu sejujurnya ingin saya miliki di rumah saya sendiri :)
+
+      
+
+      - Bu Maya'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78583419083558912
+    m_Localized: 'Terbuat dari bahan perak, kuda yang berdiri dengan anggun ini kemungkinan berfungsi sebagai pemberat kertas di meja orang-orang terpelajar di masa itu. Artefak tersebut merefleksikan apa yang dihargai oleh para intelektual pada masa itu: pengerjaan logam yang halus dan selera estetika yang elegan.'
     m_Metadata:
       m_Items: []
   - m_Id: 662376306577408
     m_Localized: Guci dengan Naga
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662389711572992
-    m_Localized: Guci ini terbuat dari porselen putih yang dilukis dengan warna biru kobalt. Gaya yang pertama kali berkembang di Tiongkok pada abad keempat belas ini dapat disebut sebagai perkembangan terpenting dalam sejarah keramik. Dipesan oleh istana, toples penyimpanan spektakuler ini dibuat di tempat pembakaran di Jingdezhen, bertanggal pada masa pemerintahan kaisar Xuande dengan tulisan di bahunya. Dekorasi lukisannya menampilkan animasi naga yang bergelombang melintasi langit yang berawan.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662411404513280
-    m_Localized: Hari yang melegakan, ya, hari ini! Kalau tidak salah ingat, seharusnya Bu Tara sudah keluar dari rumah sakit sekarang, kan? Semoga masa pemulihannya di rumah berjalan lancar, ya.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662432128569344
-    m_Localized: "Dan inilah artefak untukmu hari ini! Menurutku, ini adalah guci yang indah; hanya perlu dikonservasi dengan baik. Aku yakin kau bisa merestorasinya, seperti semua hal yang berhasil kau restorasi sebelumnya. \n\n-Ms. Maya"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662559601856512
-    m_Localized: Kendi adalah wadah air tradisional yang sering kali digunakan untuk menyimpan dan meminum air. Kendi juga dapat digunakan untuk keperluan ritual dan upacara. Istilah ini berasal dari kata Sansekerta "kundika", yang berarti wadah air. Kendi ini terbuat dari emas, kendi ini berasal dari abad ke 8-9 periode Jawa Tengah di Indonesia.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662600655704064
-    m_Localized: Ini artifak selanjutnya, ya, Nova. Artifak dari Indonesia lagi! Oh iya, terima kasih sudah memberikan kontak Bu Tara lagi. Saya sudah meneleponnya kemarin. Saya senang sekali dia sudah merasa lebih baik.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662615998468096
-    m_Localized: "Apakah Nova tahu kapan dia akan keluar dari rumah sakit? Kemarin kami keasyikan mengobrol sampai saya lupa menanyakan hal itu padanya. \n\n- Bu Maya"
     m_Metadata:
       m_Items: []
   - m_Id: 662704598945792
@@ -196,21 +159,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 662827815014400
     m_Localized: Jimat Scarab Bersayap
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662876884176896
-    m_Localized: 'Kumbang scarab bersayap ini terdiri dari tiga bagian: satu kumbang scarab asli dan dua sayap yang dibuat terpisah. Sayap pada <i>amulet</i> ini bukan sayap kumbang, melainkan sayap burung, yang terlihat dari bentuk keseluruhannya dan bentuk bulunya. Setiap bagian memiliki beberapa lubang kecil yang digunakan untuk mengikat scarab bersayap ke pembungkus mumi. Scarab bersayap, yang dimaksudkan untuk menjamin kelahiran kembali orang yang meninggal, adalah jimat penguburan yang sangat populer.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662906575654912
-    m_Localized: Senang bisa mengobrol denganmu kemarin, Nova! Saya turut senang Tante kamu bisa ada di sana untuk menemani Bu Tara.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662950208999424
-    m_Localized: 'Ini sebuah <i>amulet</i> scarab yang menurut saya menawan sekali. Apakah dulu kamu juga penggemar peradaban Mesir kuno seperti saya di masa remaja saya?
-
-
-      - Ms. Maya'
     m_Metadata:
       m_Items: []
   - m_Id: 670290119364608
@@ -582,6 +530,68 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 51116466513514496
     m_Localized: 'Tips: Sorot papan klip kalau tidak mengingat kontrolnya.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992627486720
+    m_Localized: 'Halo, Nova. Selamat datang ke museum ini! Kami senang sekali ada Nova di sini. Saya harap Nova betah di sini, ya!
+
+      
+
+      - Bu Maya :)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992627486721
+    m_Localized: 'P.S Saya senang sekali proyek ini dikerjakan oleh konservator sehandal Nova!
+
+      Saya dengar dari Mama Nova kalau Nova senang berada di sini. Titip salam ke Bu Tara, ya. Sudah lama sekali sejak saya bekerja bersama dia.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681031
+    m_Localized: Hari yang melegakan, ya, hari ini! Kalau tidak salah ingat, seharusnya Bu Tara sudah keluar dari rumah sakit sekarang, kan? Semoga masa pemulihannya di rumah berjalan lancar, ya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992631681032
+    m_Localized: 'Dan inilah artefak untukmu hari ini! Menurutku, ini adalah guci yang indah; hanya perlu dikonservasi dengan baik. Aku yakin kau bisa merestorasinya, seperti semua hal yang berhasil kau restorasi sebelumnya.
+
+      
+
+      -Ms. Maya'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875328
+    m_Localized: Ini artifak selanjutnya, ya, Nova. Artifak dari Indonesia lagi! Oh iya, terima kasih sudah memberikan kontak Bu Tara lagi. Saya sudah meneleponnya kemarin. Saya senang sekali dia sudah merasa lebih baik.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875329
+    m_Localized: 'Apakah Nova tahu kapan dia akan keluar dari rumah sakit? Kemarin kami keasyikan mengobrol sampai saya lupa menanyakan hal itu padanya.
+
+      
+
+      - Bu Maya'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875338
+    m_Localized: Selamat pagi, Nova. Saya baru dengar tentang Mama kamu. Maaf ya saya belum bisa ngobrol langsung dengan kamu hari ini, tapi saya harap dia cepat sembuh, ya!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875339
+    m_Localized: 'Ini artefak hari ini, sebuah keris. Saya jadi ingat penemuan besar ibumu bertahun-tahun yang lalu... Mungkin kamu mau mengambil foto keris ini dan mengirimnya ke Mama kamu? Mungkin ini bisa membuat dia senang!
+
+      
+
+      - Bu Maya'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875346
+    m_Localized: Senang bisa mengobrol denganmu kemarin, Nova! Saya turut senang Tante kamu bisa ada di sana untuk menemani Bu Tara.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78570992635875347
+    m_Localized: 'Ini sebuah <i>amulet</i> scarab yang menurut saya menawan sekali. Apakah dulu kamu juga penggemar peradaban Mesir kuno seperti saya di masa remaja saya?
+
+      
+
+      - Ms. Maya'
     m_Metadata:
       m_Items: []
   references:

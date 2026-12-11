@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ecdad67285e4111b58296d98da9caa, type: 3}
+  m_Name: Artefact_Kabuto
+  m_EditorClassIdentifier: Assembly-CSharp::ArtefactData
+  baseData:
+    id: Artefact_Kabuto
+    itemName: Bowl of a Helmet (Suji Kabuto)
+    itemDescription: "One of the earliest known melon-shaped (akodanari) helmet bowls, a style common in the 15th\u201316th centuries, still with its original lacquer."
+    itemIcon: {fileID: 0}
+    exclude: 1
+  stickyNoteTexts: []
+  infoSections:
+  - artefactInfos:
+    - title: 'Culture:'
+      useSharedTitleKey: 1
+      description: Japanese
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457859
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406145
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      description: Iron, lacquer, copper, gold
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457861
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406146
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      description: H. 9 1/4 in. (23.5 cm); L. 11 in. (27.9 cm)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457863
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406147
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Classification:'
+      useSharedTitleKey: 1
+      description: Helmets
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457865
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406148
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 'Source:'
+      useSharedTitleKey: 1
+      description: The Metropolitan Museum of Art.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457867
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78576244550406149
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  localizedItemName:
+    m_TableReference:
+      m_TableCollectionName: Restoria_String_Localization
+    m_TableEntryReference:
+      m_KeyId: 78576244546211846
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedItemDescription:
+    m_TableReference:
+      m_TableCollectionName: Restoria_String_Localization
+    m_TableEntryReference:
+      m_KeyId: 78576244550406144
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedStickyNoteTexts: []
+  customGameplayBGM: 0
+  preRestorationPagePrefab: {fileID: 0}
+  postRestorationPagePrefabs: []
+  unlockedByDefault: 0
+  unlockRequirements: []
+  allowedToolTypes: 0
+  artefactFragmentDatas: []
+  finalRotation: {x: 0, y: 0, z: 0}
+  finalScaleMultiplier: 0
+  clueTreshold: 0
+  zoomValue: 0
+  references:
+    version: 2
+    RefIds: []

@@ -15,12 +15,144 @@ MonoBehaviour:
   baseData:
     id: Artefact_Kendi
     itemName: Kendi
-    itemDescription: Kendi is a traditional water container, often made of earthenware, used for storing and drinking water, and also served ritual and ceremonial purposes. It is an ancient object, with archaeological evidence of similar vessels existing in the region before the Majapahit era and even appearing in reliefs at Borobudur Temple. The term is derived from the Sanskrit word "kundika," which refers to a water vessel.
+    itemDescription: Draft neeed winda
     itemIcon: {fileID: 21300000, guid: 0e9d767a9cde89f4aa9a742d79e697a3, type: 3}
     exclude: 0
+  stickyNoteTexts:
+  - "Here\u2019s your next artifact, Nova. Another Indonesian one! Also, thanks for reconnecting me with Tara. I called her yesterday. Glad to hear she\u2019s doing better!"
+  - "Do you know when she\u2019ll get out from hospital? We got carried away talking yesterday and I forgot to ask her that.\n\n-Ms. Maya"
+  infoSections:
+  - artefactInfos:
+    - title: 'Period:'
+      useSharedTitleKey: 1
+      description: Central Javanese period
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696079851520
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992635875330
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Culture:'
+      useSharedTitleKey: 1
+      description: Indonesia (Java)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457859
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992635875331
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      description: Gold
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457861
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992635875332
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      description: H. 6 3/4 in. (17.1 cm); Diam. 4 1/4 in. (10.8 cm)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457863
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992635875333
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Classification:'
+      useSharedTitleKey: 1
+      description: Metalwork
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457865
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992635875334
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 'Source:'
+      useSharedTitleKey: 1
+      description: The Metropolitan Museum of Art.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457867
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78570992635875335
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
       m_KeyId: 662504727777280
       m_Key: 
@@ -29,33 +161,30 @@ MonoBehaviour:
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 662559601856512
+      m_KeyId: 78570992631681033
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedStickyNoteTexts:
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 662600655704064
+      m_KeyId: 78570992635875328
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 662615998468096
+      m_KeyId: 78570992635875329
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  stickyNoteTexts:
-  - "Here\u2019s your next artifact. Another Indonesian artifact! Take good care of this one, Nova :)\n\nGood luck!\n\n-Ms. Maya"
-  - "p.s I want to make sure of something: did your mom really move to the Netherlands in the 80\u2019s for work? She always sounded so cool to me... Like, she\u2019s an Indonesian archeologist abroad when only a small amount of Indonesians were able to afford any kind of higher education back in her times!"
   customGameplayBGM: 4
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: 85fab7291bb1e644ba52df88307e8821, type: 3}
   postRestorationPagePrefabs:

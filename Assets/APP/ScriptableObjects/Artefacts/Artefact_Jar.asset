@@ -14,13 +14,145 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseData:
     id: Artefact_Jar
-    itemName: Jar With Dragon
-    itemDescription: White porcelain painted with cobalt blue, a style that first flourished in China in the fourteenth century, is arguably the most important development in the history of ceramics. Commissioned by the court, this spectacular storage jar, made in the kilns in Jingdezhen, is dated to the rule of the Xuande emperor by an inscription on its shoulder. Its painted decoration features an animated dragon undulating across a sparsely clouded sky.
+    itemName: Jar with Dragon
+    itemDescription: Ming dynasty imperial porcelain jar from Jingdezhen, dated to the Xuande reign by an inscription on its shoulder; a dragon flies through clouds, and the monster masks on the neck may come from the kirtimukha motif.
     itemIcon: {fileID: 21300000, guid: 9c2d16b02c88bd845b9bd5f6ea312d43, type: 3}
     exclude: 0
+  stickyNoteTexts:
+  - "A big artifact today! If I remember correctly, Tara should be out of hospital now, isn\u2019t she? I hope she\u2019ll have good recovery time at home."
+  - "And here\u2019s your artifact for today! a beautiful jar, I believe, it just needs good care. I know you can restore this one too, like everything you\u2019ve successfully restored before.\n\n-Ms. Maya"
+  infoSections:
+  - artefactInfos:
+    - title: 'Period:'
+      useSharedTitleKey: 1
+      description: Ming dynasty, Xuande mark and period (Dinastia Ming, periodo e marchio Xuande)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696079851520
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457856
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Culture:'
+      useSharedTitleKey: 1
+      description: 'Not listed (Geography: China, Jiangxi province)'
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457859
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457858
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      description: Porcelain with underglaze blue (Porcellana con sottostrato di smalto blu)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457861
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457860
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      description: H. 48.3 cm
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457863
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457862
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Classification:'
+      useSharedTitleKey: 1
+      description: Not listed
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457865
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457864
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 'Source:'
+      useSharedTitleKey: 1
+      description: The Metropolitan Museum of Art.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457867
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: Restoria_String_Localization
+        m_TableEntryReference:
+          m_KeyId: 78519696222457868
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
       m_KeyId: 662376306577408
       m_Key: 
@@ -29,39 +161,30 @@ MonoBehaviour:
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 662389711572992
+      m_KeyId: 78570992631681030
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedStickyNoteTexts:
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 662411404513280
+      m_KeyId: 78570992631681031
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: Restoria_String_Localization
     m_TableEntryReference:
-      m_KeyId: 662432128569344
+      m_KeyId: 78570992631681032
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  stickyNoteTexts:
-  - 'Great job on the last one!
-
-
-    Think you can handle this bigger artifact? You got this! :)
-
-
-    -Ms. Maya :)'
-  - p.s So it is true! So were you born and raised in the Netherlands? I heard they have amazing museums there, including the museum we got these returned Indonesian artifacts from!
   customGameplayBGM: 3
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: dae117185661d894b99eb5e4524ba49b, type: 3}
   postRestorationPagePrefabs:
