@@ -27,6 +27,10 @@ public class Inspection : MonoBehaviour
 
     private PlaneReference planeReference;
 
+    [Header("Panning Settings")]
+    [SerializeField] private float panSpeed = 0.002f;
+    [Range(0.05f, 0.45f)]
+    [SerializeField] private float viewportPadding = 0.15f; // Batas aman dari pinggir layar (0.15 = 15% dari tepi)
     [SerializeField] private Renderer sphereRenderer;
 
     [Inject]
@@ -66,6 +70,9 @@ public class Inspection : MonoBehaviour
         );
 
         GameplayUIManager.OnGameWrapped += HandleGameWrapped;
+
+        InteractionEvents.OnPanningPerformed += OnPanningPerformed;
+        InteractionEvents.OnPanningReset += OnPanningReset;
     }
 
     void OnDestroy()
@@ -82,6 +89,9 @@ public class Inspection : MonoBehaviour
         AssembleEvents.OnAssembleFinished -= HandleAssembleFinished;
 
         GameplayUIManager.OnGameWrapped -= HandleGameWrapped;
+
+        InteractionEvents.OnPanningPerformed -= OnPanningPerformed;
+        InteractionEvents.OnPanningReset -= OnPanningReset;
     }
 
     void Update()
@@ -108,6 +118,38 @@ public class Inspection : MonoBehaviour
     {
         isGameFinished = true;
         FinishPosition();
+    }
+
+    public void OnPanningPerformed(Vector2 delta)
+    {
+        if (!isContain || isGameFinished || isAssembling) return;
+        if (_mainCamera == null) _mainCamera = Camera.main;
+
+        Vector3 move = (_mainCamera.transform.right * delta.x + _mainCamera.transform.up * delta.y) * panSpeed;
+        Vector3 nextTargetPos = _targetPosition + move;
+
+        Vector3 viewportPos = _mainCamera.WorldToViewportPoint(nextTargetPos);
+        viewportPos.x = Mathf.Clamp(viewportPos.x, viewportPadding, 1f - viewportPadding);
+        viewportPos.y = Mathf.Clamp(viewportPos.y, viewportPadding, 1f - viewportPadding);
+
+        _targetPosition = _mainCamera.ViewportToWorldPoint(viewportPos);
+
+        planeReference.SetReferencePosition(_targetPosition);
+    }
+
+    public void OnPanningReset()
+    {
+        if (!isContain || isGameFinished || isAssembling) return;
+        if (_mainCamera == null) _mainCamera = Camera.main;
+
+        Vector3 initialViewport = _mainCamera.WorldToViewportPoint(InitialInspectPosition);
+        Vector3 currentViewport = _mainCamera.WorldToViewportPoint(_targetPosition);
+
+        currentViewport.x = initialViewport.x;
+        currentViewport.y = initialViewport.y;
+
+        _targetPosition = _mainCamera.ViewportToWorldPoint(currentViewport);
+        planeReference.SetReferencePosition(_targetPosition);
     }
 
     public void OnRotatePerformed(Vector2 delta)

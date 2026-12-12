@@ -3633,6 +3633,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inspection
   rotateSpeed: 0.5
   assemblyRoot: {fileID: 2092014629}
+  panSpeed: 0.002
+  viewportPadding: 0.15
   sphereRenderer: {fileID: 1554462531}
 --- !u!23 &240419236
 MeshRenderer:
@@ -39203,7 +39205,7 @@ GameObject:
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!222 &2671835270257957965
 CanvasRenderer:
   m_ObjectHideFlags: 0

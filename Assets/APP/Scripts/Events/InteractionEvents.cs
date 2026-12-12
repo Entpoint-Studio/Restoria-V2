@@ -22,6 +22,8 @@ public static class InteractionEvents
 
     public static Action<Vector2> OnRotatePerformed;
     public static Action<float> OnZoomPerformed;
+    public static Action<Vector2> OnPanningPerformed;
+    public static Action OnPanningReset;
 
     public static Action<IInteractObject, float, Vector2> OnHoldPerformed;
     public static Action<IInteractObject, Vector2> OnHoldCanceled;
@@ -44,6 +46,8 @@ public static class InteractionEvents
         OnDragEnded = null;
         OnRotatePerformed = null;
         OnZoomPerformed = null;
+        OnPanningPerformed = null;
+        OnPanningReset = null;
         OnHoldPerformed = null;
         OnHoldCanceled = null;
         OnHoldCompleted = null;

@@ -23,6 +23,8 @@ public class InputSystemService : IInitializable, IDisposable, ITickable
     public event Action OnPlayerKeycodeEnterPerformed;
     public event Action OnPlayerKeycodeTabPerformed;
     public event Action OnPlayerKeycodeTabCanceled;
+    public event Action OnPlayerMiddleClickPerformed;
+    public event Action OnPlayerMiddleClickCanceled;
 
     public event Action OnUIKeycodeEnterPerformed;
     public event Action OnUIKeycodeEscapePerformed;
@@ -59,6 +61,10 @@ public class InputSystemService : IInitializable, IDisposable, ITickable
         Input.Player.KeycodeEnter.performed += HandlePlayerKeycodeEnterPerformed;
         Input.Player.KeycodeTab.performed += HandlePlayerKeycodeTabPerformed;
         Input.Player.KeycodeTab.canceled += HandlePlayerKeycodeTabCanceled;
+        Input.Player.MiddleClick.started += HandleMiddleClickPerformed;
+        Input.Player.MiddleClick.canceled += HandleMiddleClickCanceled;
+
+
 
         Input.UI.KeycodeEnter.performed += HandleUIKeycodeEnterPerformed;
         Input.UI.KeycodeEscape.performed += HandleUIKeycodeEscapePerformed;
@@ -87,6 +93,8 @@ public class InputSystemService : IInitializable, IDisposable, ITickable
         Input.Player.KeycodeEnter.performed -= HandlePlayerKeycodeEnterPerformed;
         Input.Player.KeycodeTab.performed -= HandlePlayerKeycodeTabPerformed;
         Input.Player.KeycodeTab.canceled -= HandlePlayerKeycodeTabCanceled;
+        Input.Player.MiddleClick.started -= HandleMiddleClickPerformed;
+        Input.Player.MiddleClick.canceled -= HandleMiddleClickCanceled;
 
         Input.UI.KeycodeEnter.performed -= HandleUIKeycodeEnterPerformed;
         Input.UI.KeycodeEscape.performed -= HandleUIKeycodeEscapePerformed;
@@ -95,6 +103,16 @@ public class InputSystemService : IInitializable, IDisposable, ITickable
         Input.UI.KeycodeArrowLeft.performed -= HandleUIKeycodeArrowLeftPerformed;
         Input.UI.KeycodeSpace.started -= HandleUIKeycodeSpaceStarted;
         Input.UI.KeycodeSpace.canceled -= HandleUIKeycodeSpaceCanceled;
+    }
+
+    private void HandleMiddleClickCanceled(InputAction.CallbackContext context)
+    {
+        OnPlayerMiddleClickCanceled?.Invoke();
+    }
+
+    private void HandleMiddleClickPerformed(InputAction.CallbackContext context)
+    {
+        OnPlayerMiddleClickPerformed?.Invoke();
     }
 
     public void Tick()
