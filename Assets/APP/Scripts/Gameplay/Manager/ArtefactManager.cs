@@ -20,6 +20,7 @@ public class ArtefactManager : IInitializable, IDisposable
 
     private GameplayManager gameplayManager;
     private TutorialService tutorialService;
+    private ObjectPanningService objectPanningService;
 
     [Inject]
     public ArtefactManager(ToolService toolService,
@@ -28,7 +29,8 @@ public class ArtefactManager : IInitializable, IDisposable
     GameConfigData config,
     GameplayManager gameplayManager,
     TutorialService tutorialService,
-    Inspection inspection)
+    Inspection inspection,
+    ObjectPanningService objectPanningService)
     {
         this.assemblyService = assemblyService;
         this.toolService = toolService;
@@ -37,6 +39,7 @@ public class ArtefactManager : IInitializable, IDisposable
         this.gameplayManager = gameplayManager;
         this.tutorialService = tutorialService;
         this.inspection = inspection;
+        this.objectPanningService = objectPanningService;
     }
 
     public void Initialize()
@@ -124,7 +127,6 @@ public class ArtefactManager : IInitializable, IDisposable
                 {
                     if (assemblyService.TotalCurrentParts() == 1)
                     {
-                        Debug.Log("masuk gk");
                         tutorialService.StartInstantTutorial(3, 0);
                         isTutorialShown = true;
                     }
@@ -134,6 +136,7 @@ public class ArtefactManager : IInitializable, IDisposable
                 {
                     if (tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 0)
                     {
+                        // objectPanningService.SetPanningEnabled(true);
                         tutorialService.CompleteAndAdvance(true);
                     }
                 }
@@ -184,7 +187,7 @@ public class ArtefactManager : IInitializable, IDisposable
         if (partToDetach != null)
         {
             assemblyService.Detach(partToDetach);
-            if (tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 1)
+            if (tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 3)
             {
                 tutorialService.CompleteStage();
             }

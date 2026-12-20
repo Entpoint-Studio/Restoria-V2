@@ -14,12 +14,12 @@ public class ObjectPanningService : IInitializable, IDisposable
     private float lastMiddleClickTime = -1f;
     private const float DoubleClickThreshold = 0.3f;
 
+    private bool isPanningEnabled = true;
+    private bool isResetPanningEnabled = true;
+
     [Inject]
     public ObjectPanningService(
-        InputSystemService inputSystemService,
-        GameConfigData config,
-        ObjectDetectionService detectionService,
-        TutorialService tutorialService)
+        InputSystemService inputSystemService)
     {
         this.inputSystemService = inputSystemService;
     }
@@ -40,20 +40,25 @@ public class ObjectPanningService : IInitializable, IDisposable
 
     private void HandleMiddleClickPerformed()
     {
-        float currentTime = Time.unscaledTime;
+        if (!isPanningEnabled) return;
 
-        if (currentTime - lastMiddleClickTime <= DoubleClickThreshold)
+        if (isResetPanningEnabled)
         {
-            InteractionEvents.OnPanningReset?.Invoke();
-            lastMiddleClickTime = -1f;
-        }
-        else
-        {
-            lastMiddleClickTime = currentTime;
+            float currentTime = Time.unscaledTime;
+
+            if (currentTime - lastMiddleClickTime <= DoubleClickThreshold)
+            {
+                InteractionEvents.OnPanningReset?.Invoke();
+                lastMiddleClickTime = -1f;
+            }
+            else
+            {
+                lastMiddleClickTime = currentTime;
+            }
         }
 
         isMiddleClicking = true;
-        hasLastPosition = false; // Reset agar frame pertama tidak loncat
+        hasLastPosition = false;
     }
 
     private void HandleMiddleClickCanceled()
@@ -64,7 +69,7 @@ public class ObjectPanningService : IInitializable, IDisposable
 
     private void HandleMouseMove(Vector2 currentMousePosition)
     {
-        if (!isMiddleClicking) return;
+        if (!isPanningEnabled || !isMiddleClicking) return;
 
         if (!hasLastPosition)
         {
@@ -79,6 +84,28 @@ public class ObjectPanningService : IInitializable, IDisposable
         if (delta.sqrMagnitude > 0f)
         {
             InteractionEvents.OnPanningPerformed?.Invoke(delta);
+        }
+    }
+
+    public void SetPanningEnabled(bool enabled)
+    {
+        isPanningEnabled = enabled;
+
+        if (!enabled)
+        {
+            isMiddleClicking = false;
+            hasLastPosition = false;
+            lastMiddleClickTime = -1f;
+        }
+    }
+
+    public void SetResetPanningEnabled(bool enabled)
+    {
+        isResetPanningEnabled = enabled;
+
+        if (!enabled)
+        {
+            lastMiddleClickTime = -1f;
         }
     }
 }

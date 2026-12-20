@@ -26,20 +26,28 @@ public class Inspection : MonoBehaviour
     private GameplayManager gameplayManager;
 
     private PlaneReference planeReference;
+    private ObjectPanningService objectPanningService;
 
     [Header("Panning Settings")]
     [SerializeField] private float panSpeed = 0.002f;
     [Range(0.05f, 0.45f)]
-    [SerializeField] private float viewportPadding = 0.15f; // Batas aman dari pinggir layar (0.15 = 15% dari tepi)
+    [SerializeField] private float viewportPadding = 0.15f;
+    [SerializeField] private float requiredTutorialPanOffset = 0.15f;
     [SerializeField] private Renderer sphereRenderer;
 
+    private bool _isWaitingPanTutorial;
+    private Tween _panTutorialTween;
+    private bool _isWaitingResetPanTutorial;
+    private Tween _resetPanTutorialTween;
+
     [Inject]
-    public void Construct(TutorialService tutorialService, GameConfigData config, GameplayManager gameplayManager, PlaneReference plane)
+    public void Construct(TutorialService tutorialService, GameConfigData config, GameplayManager gameplayManager, PlaneReference plane, ObjectPanningService objectPanningService)
     {
         this.tutorialService = tutorialService;
         this.config = config;
         this.gameplayManager = gameplayManager;
         this.planeReference = plane;
+        this.objectPanningService = objectPanningService;
         this._zoomVelocity = config.inspectionZoomSpeed * Vector3.one;
     }
 
@@ -78,6 +86,8 @@ public class Inspection : MonoBehaviour
     void OnDestroy()
     {
         transform.DOKill();
+        _panTutorialTween?.Kill();
+        _resetPanTutorialTween?.Kill();
     }
 
     void OnDisable()
@@ -122,6 +132,8 @@ public class Inspection : MonoBehaviour
 
     public void OnPanningPerformed(Vector2 delta)
     {
+        if (gameplayManager.isTutorialAvailable && !tutorialService.CanPanning()) return;
+
         if (!isContain || isGameFinished || isAssembling) return;
         if (_mainCamera == null) _mainCamera = Camera.main;
 
@@ -135,10 +147,21 @@ public class Inspection : MonoBehaviour
         _targetPosition = _mainCamera.ViewportToWorldPoint(viewportPos);
 
         planeReference.SetReferencePosition(_targetPosition);
+
+        if (gameplayManager.isTutorialAvailable && tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 1 && !_isWaitingPanTutorial)
+        {
+            _isWaitingPanTutorial = true;
+            _panTutorialTween = DOVirtual.DelayedCall(1.5f, () =>
+            {
+                tutorialService.CompleteAndAdvance(true);
+            });
+        }
     }
 
     public void OnPanningReset()
     {
+        if (gameplayManager.isTutorialAvailable && !tutorialService.CanResetPanning()) return;
+
         if (!isContain || isGameFinished || isAssembling) return;
         if (_mainCamera == null) _mainCamera = Camera.main;
 
@@ -150,12 +173,22 @@ public class Inspection : MonoBehaviour
 
         _targetPosition = _mainCamera.ViewportToWorldPoint(currentViewport);
         planeReference.SetReferencePosition(_targetPosition);
+
+        if (gameplayManager.isTutorialAvailable && tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 2 && !_isWaitingResetPanTutorial)
+        {
+            _isWaitingResetPanTutorial = true;
+            _resetPanTutorialTween = DOVirtual.DelayedCall(1.5f, () =>
+            {
+                tutorialService.CompleteAndAdvance(true);
+            });
+        }
     }
 
     public void OnRotatePerformed(Vector2 delta)
     {
         // if (isDragging) return;
         if (gameplayManager.isTutorialAvailable && !tutorialService.CanRotate()) return;
+
         if (!isContain || isAssembling) return;
         if (_mainCamera == null) return;
 
@@ -175,7 +208,7 @@ public class Inspection : MonoBehaviour
         //rotate tutorial
         if (!tutorialService.IsProcessing && tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 2)
         {
-            //TUTORIAL [BRUSH]
+            //TUTORIAL [CHISEL]
             tutorialService.CompleteAndAdvance(true);
             tutorialService.TriggerHighlight(true, ToolType.Chisel);
         }

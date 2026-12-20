@@ -28,7 +28,7 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
     private ObjectDetectionService detectionService;
     private FragmentService fragmentService;
     private Inspection inspection;
-    
+
     // Added for safe UI positioning
     private RectTransform canvasRect;
     private Canvas parentCanvas;
@@ -50,20 +50,20 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
     {
         base.OnEnable();
         mainCam = Camera.main;
-        
+
         // Cache canvas components
         parentCanvas = GetComponentInParent<Canvas>();
         if (parentCanvas != null) canvasRect = parentCanvas.GetComponent<RectTransform>();
-        
+
         detectionService.OnInteractDetected += HandleObjectHover;
         AssembleEvents.OnAssembleFinished += HandleAssembleFinished;
-        
+
         HideUIElements();
         FindPieces();
-        
+
         if (sourcePiece != null && targetPiece != null && !isTaskCompleted)
         {
-            StartTutorialSequence(true); 
+            StartTutorialSequence(true);
         }
     }
 
@@ -90,7 +90,7 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
     private void FindPieces()
     {
         if (inspection == null || fragmentService == null) return;
-        
+
         Transform assemblyRoot = inspection.GetAssemblyRoot();
 
         foreach (var piece in fragmentService.GetAllPieces())
@@ -105,7 +105,7 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
             }
         }
 
-        if (sourcePiece == null) 
+        if (sourcePiece == null)
         {
             CompleteTutorial();
         }
@@ -148,7 +148,7 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
         // 1. Convert Screen Pixels to safe Canvas Coordinates
         Vector2 startScreen = mainCam.WorldToScreenPoint(sourcePiece.position);
         Vector2 endScreen = mainCam.WorldToScreenPoint(targetPiece.position);
-        
+
         Camera uiCam = parentCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : mainCam;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, startScreen, uiCam, out Vector2 startLocal);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, endScreen, uiCam, out Vector2 endLocal);
@@ -164,7 +164,7 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
         {
             dottedRect.anchoredPosition = startLocal;
             dottedRect.sizeDelta = new Vector2(dottedRect.sizeDelta.x, 0);
-            
+
             // Calculate distance and rotation based on CANVAS coordinates, not screen pixels
             Vector2 direction = endLocal - startLocal;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -172,14 +172,16 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
         }
 
         // 3. Hover
-        attachSequence.AppendCallback(() => {
+        attachSequence.AppendCallback(() =>
+        {
             cursorImage.sprite = hoverCursorSprite;
             if (physicalMouseImage != null) physicalMouseImage.sprite = mouseDefaultSprite;
         });
         attachSequence.AppendInterval(0.3f);
 
         // 4. Grab
-        attachSequence.AppendCallback(() => {
+        attachSequence.AppendCallback(() =>
+        {
             cursorImage.sprite = grabCursorSprite;
             if (physicalMouseImage != null) physicalMouseImage.sprite = mouseLeftClickSprite;
             if (clickIndicatorObject != null) clickIndicatorObject.SetActive(true);
@@ -187,21 +189,23 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
         attachSequence.AppendInterval(0.2f);
 
         // 5. Start Drag to Target Piece
-        attachSequence.AppendCallback(() => {
+        attachSequence.AppendCallback(() =>
+        {
             if (physicalMouseImage != null) physicalMouseImage.sprite = mouseLeftClickSprite;
             if (dottedGameObject != null) dottedGameObject.SetActive(true);
             if (clickIndicatorObject != null) clickIndicatorObject.SetActive(false);
         });
-        
-        attachSequence.Append(DOVirtual.Float(0f, 1f, 1.5f, (val) => {
+
+        attachSequence.Append(DOVirtual.Float(0f, 1f, 1.5f, (val) =>
+        {
             if (sourcePiece == null || targetPiece == null) return;
-            
+
             Camera uiCam = parentCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : mainCam;
-            
+
             // Recalculate safe local positions every single frame
             Vector2 currentStartScreen = mainCam.WorldToScreenPoint(sourcePiece.position);
             Vector2 currentEndScreen = mainCam.WorldToScreenPoint(targetPiece.position);
-            
+
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, currentStartScreen, uiCam, out Vector2 dynamicStartLocal);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, currentEndScreen, uiCam, out Vector2 dynamicEndLocal);
 
@@ -212,12 +216,12 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
             if (dottedRect != null)
             {
                 dottedRect.anchoredPosition = dynamicStartLocal;
-                
+
                 Vector2 direction = dynamicEndLocal - dynamicStartLocal;
                 float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-                
+
                 dottedRect.localRotation = Quaternion.Euler(0, 0, angle - 90f);
-                
+
                 // Multiply total distance by 'val' so it visually grows alongside the hand
                 float currentDistance = direction.magnitude * val;
                 dottedRect.sizeDelta = new Vector2(dottedRect.sizeDelta.x, currentDistance);
@@ -225,7 +229,8 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
         }).SetEase(Ease.InOutSine));
 
         // 6. Release at Target Piece
-        attachSequence.AppendCallback(() => {
+        attachSequence.AppendCallback(() =>
+        {
             cursorImage.sprite = hoverCursorSprite;
             if (physicalMouseImage != null) physicalMouseImage.sprite = mouseDefaultSprite;
             if (dottedGameObject != null) dottedGameObject.SetActive(false);
@@ -233,12 +238,13 @@ public class TutorialAttachAnimator : TutorialAnimatorBase
         });
 
         attachSequence.AppendInterval(0.2f);
-        attachSequence.AppendCallback(() => {
+        attachSequence.AppendCallback(() =>
+        {
             if (clickIndicatorObject != null) clickIndicatorObject.SetActive(false);
         });
-        
+
         attachSequence.AppendInterval(0.3f);
-        
+
         attachSequence.OnComplete(OnSequenceLoopComplete);
     }
 }

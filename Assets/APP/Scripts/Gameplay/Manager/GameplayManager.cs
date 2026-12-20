@@ -4,6 +4,14 @@ using Modules;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
+
+public enum CurrentTutorial
+{
+    None,
+    First,
+    Second
+}
+
 public class GameplayManager : IInitializable, IDisposable
 {
     private readonly PlayerProgressionData playerProgressionData;
@@ -16,6 +24,7 @@ public class GameplayManager : IInitializable, IDisposable
 
 
     private readonly GameplayToolUIManager gameplayToolUIManager;
+    private readonly ObjectPanningService objectPanningService;
 
     private ArtefactData artefactData;
     public bool isTutorialAvailable;
@@ -26,6 +35,7 @@ public class GameplayManager : IInitializable, IDisposable
     private string targetScene = "MainMenu";
     public float overallProgress;
 
+    public CurrentTutorial currentTutorial = CurrentTutorial.None;
 
     [Inject]
     public GameplayManager(PlayerProgressionData playerProgressionData,
@@ -36,7 +46,8 @@ public class GameplayManager : IInitializable, IDisposable
     TutorialService tutorialService,
      List<Light> firstDirectionalLight,
     GameConfigData config,
-    GameplayToolUIManager gameplayToolUIManager)
+    GameplayToolUIManager gameplayToolUIManager,
+    ObjectPanningService objectPanningService)
     {
         this.playerProgressionData = playerProgressionData;
         this.activeArtefactData = activeArtefactData;
@@ -47,6 +58,7 @@ public class GameplayManager : IInitializable, IDisposable
         this.tutorialService = tutorialService;
         this.firstDirectionalLight = firstDirectionalLight;
         this.gameplayToolUIManager = gameplayToolUIManager;
+        this.objectPanningService = objectPanningService;
 
         InitializeSession();
     }
@@ -80,10 +92,8 @@ public class GameplayManager : IInitializable, IDisposable
 
     private void HandleTabPerformed()
     {
-        // AppLogger.Log("Tab nyala" + overallProgress + " < " + GameplayUIManager.clueEnableTreshold);
         if (overallProgress >= clueTreshold)
         {
-            // AppLogger.Log("[HARUSNYA] Tab nyala");
             foreach (var light in firstDirectionalLight)
             {
                 light.enabled = false;
@@ -234,12 +244,21 @@ public class GameplayManager : IInitializable, IDisposable
         {
             case 1:
                 tutorialAvailable = artefactData.BaseData.Id == config.tutorialItemId;
+                if (tutorialAvailable)
+                {
+                    isTutorialAvailable = tutorialAvailable;
+                }
                 break;
             case 2:
                 tutorialAvailable = artefactData.BaseData.Id == config.tutorialSecondItemId;
+                if (tutorialAvailable)
+                {
+                    isTutorialAvailable = tutorialAvailable;
+                }
                 break;
         }
 
+        // isTutorialAvailable = tutorialAvailable;
         return tutorialAvailable;
     }
 }

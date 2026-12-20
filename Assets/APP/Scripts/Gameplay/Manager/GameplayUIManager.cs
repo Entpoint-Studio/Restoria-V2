@@ -114,7 +114,7 @@ public class GameplayUIManager : MonoBehaviour
         if (tutorialDesktopRoot != null) tutorialDesktopRoot.SetActive(!isMobile);
         if (tutorialMobileRoot != null) tutorialMobileRoot.SetActive(isMobile);
 
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1f);
 
         if (gameplayManager.isTutorialAvailable)
         {
@@ -349,7 +349,7 @@ public class GameplayUIManager : MonoBehaviour
         // Change to "progress >= 1f" if you want them to destroy ALL chunks before the brush tutorial!
         if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 3 && progress > 0f)
         {
-            //TUTORIAL [PROGRESS BAR]
+            //TUTORIAL [CHISEL]
             tutorialService.CompleteAndAdvance(true);
 #if UNITY_EDITOR || UNITY_IOS || UNITY_ANDROID
             tutorialService.TriggerHighlight(false, ToolType.Chisel);
@@ -367,6 +367,7 @@ public class GameplayUIManager : MonoBehaviour
 #if UNITY_EDITOR || UNITY_IOS || UNITY_ANDROID
             tutorialService.TriggerHighlight(false, ToolType.Brush);
 #endif
+            //TUTORIAL [PROGRESS BAR]
             tutorialService.CompleteAndAdvance(true);
         }
     }
@@ -515,9 +516,9 @@ public class GameplayUIManager : MonoBehaviour
     private void UpdateUIVisibility(int stage, int module)
     {
         if (!gameplayManager.isTutorialAvailable) return;
-
         // 1. VISIBILITY: Hidden before Module 5. Visible during and after Module 5.
         bool shouldBeVisible = stage > 0 || (stage == 0 && module >= 5);
+
 
         if (toDoListObject != null)
         {
