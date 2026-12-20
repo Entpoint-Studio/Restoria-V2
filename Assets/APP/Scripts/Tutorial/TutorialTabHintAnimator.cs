@@ -14,9 +14,9 @@ public class TutorialTabHintAnimator : TutorialAnimatorBase
     protected override void OnEnable()
     {
         base.OnEnable();
-        
+
         InteractionEvents.OnTabPerformed += HandleTabPerformed;
-        
+
         StartTutorialSequence(false);
     }
 
@@ -36,7 +36,7 @@ public class TutorialTabHintAnimator : TutorialAnimatorBase
         if (tabKeyIcon != null) tabKeyIcon.gameObject.SetActive(true);
         if (radiatingLines != null) radiatingLines.gameObject.SetActive(true);
 
-        if (overlayController != null) 
+        if (overlayController != null)
         {
             overlayController.ShowOverlay(null);
         }
@@ -48,7 +48,7 @@ public class TutorialTabHintAnimator : TutorialAnimatorBase
     {
         if (tabKeyIcon != null) tabKeyIcon.gameObject.SetActive(false);
         if (radiatingLines != null) radiatingLines.gameObject.SetActive(false);
-        
+
         if (overlayController != null) overlayController.HideOverlay();
     }
 
@@ -73,7 +73,7 @@ public class TutorialTabHintAnimator : TutorialAnimatorBase
 
         // 2. "Press" the key down
         hintSequence.Append(tabKeyIcon.DOScale(new Vector3(0.85f, 0.85f, 1f), 0.15f).SetEase(Ease.OutQuad));
-        
+
         // 3. Lines burst outward and fade in simultaneously
         hintSequence.Join(radiatingLines.DOScale(1.1f, 0.15f).SetEase(Ease.OutBack));
         if (radiatingLinesCanvasGroup != null)

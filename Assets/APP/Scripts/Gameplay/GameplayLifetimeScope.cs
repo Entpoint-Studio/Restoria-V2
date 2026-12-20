@@ -59,6 +59,7 @@ public class GameplayLifetimeScope : LifetimeScope
         builder.RegisterEntryPoint<ObjectRotateService>(Lifetime.Scoped).AsSelf();
         builder.RegisterEntryPoint<ObjectHoldService>(Lifetime.Scoped).AsSelf();
         builder.RegisterEntryPoint<ObjectZoomService>(Lifetime.Scoped).AsSelf();
+        builder.RegisterEntryPoint<ObjectPanningService>(Lifetime.Scoped).AsSelf();
 
         // builder.RegisterEntryPoint<MobileInputSystemService>(Lifetime.Scoped).AsSelf();
 

@@ -31,16 +31,16 @@ public class TutorialClipboardAnimator : TutorialAnimatorBase
     protected override void OnEnable()
     {
         base.OnEnable();
-        
+
         if (toolService != null)
         {
             toolService.ForceReturnTool();
         }
 
         ClipBoardUI.OnClipboardHovered += HandleClipboardHovered;
-        
+
         HideUIElements();
-        StartTutorialSequence(false); 
+        StartTutorialSequence(false);
     }
 
     protected override void OnDisable()
@@ -51,10 +51,10 @@ public class TutorialClipboardAnimator : TutorialAnimatorBase
 
     private void HandleClipboardHovered()
     {
-        if (!gameplayManager.isTutorialAvailable) 
+        if (!gameplayManager.isTutorialAvailable)
             return;
-        
-        if (hasHovered) 
+
+        if (hasHovered)
             return;
         hasHovered = true;
 
@@ -95,7 +95,7 @@ public class TutorialClipboardAnimator : TutorialAnimatorBase
         }
 
         // 2. Dim the background and dynamically highlight the Artefact at the inspect point!
-        if (overlayController != null && assemblyService != null) 
+        if (overlayController != null && assemblyService != null)
         {
             overlayController.ShowOverlay(assemblyService.GetInspectPoint());
         }
@@ -104,7 +104,7 @@ public class TutorialClipboardAnimator : TutorialAnimatorBase
     protected override void HideUIElements()
     {
         TutorialEvents.OnShowClipBoardArrow?.Invoke(false);
-        
+
         // Restore original clipboard sorting
         if (clipboardCanvas != null)
         {

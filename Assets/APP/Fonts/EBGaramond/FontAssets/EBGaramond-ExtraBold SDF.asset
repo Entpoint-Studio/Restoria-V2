@@ -554994,8 +554994,7 @@ MonoBehaviour:
         m_YPositionAdjustment: -2.43
     m_MarkToMarkAdjustmentRecords: []
   m_ShouldReimportFontFeatures: 0
-  m_FallbackFontAssetTable:
-  - {fileID: 11400000, guid: a350089ee9b553c46b237bf3c6c641fd, type: 2}
+  m_FallbackFontAssetTable: []
   m_FontWeightTable:
   - regularTypeface: {fileID: 0}
     italicTypeface: {fileID: 0}

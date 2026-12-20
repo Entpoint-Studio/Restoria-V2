@@ -20,7 +20,7 @@ public class TutorialService
     public static Action<ToolType> OnTutorialHighlightOn;
     public static Action<ToolType> OnTutorialHighlightOff;
     public event Action<int, int> OnTutorialStateChanged;
-    
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Init()
     {
@@ -63,7 +63,6 @@ public class TutorialService
     public void StartTutorial(int sIndex, int mIndex, float initialDelay = 0.5f)
     {
         if (isProcessing) return;
-        // Debug.Log($"[TutorialService] Starting tutorial for Stage: {sIndex}, Module: {mIndex} with initial delay: {initialDelay}s");
         TutorialManager.Instance.StartCoroutine(StartTutorialRoutine(sIndex, mIndex, initialDelay));
         NotifyStateChange();
     }
@@ -98,8 +97,6 @@ public class TutorialService
 
         int actualStage = GetActualStageIndex(sIndex);
         bool success = TutorialManager.Instance.ForceStageStarted(actualStage, mIndex);
-        // Debug.Log($"[TutorialService] Instantly starting tutorial for Stage: {actualStage}, Module: {mIndex}, Success: {success}");
-
 
         if (success)
         {
@@ -137,7 +134,7 @@ public class TutorialService
         isProcessing = false;
 
         if (isNext) StartTutorial(currentStage, currentModule);
-        
+
         NotifyStateChange();
     }
 
@@ -174,27 +171,30 @@ public class TutorialService
     }
 
     // --- GATEKEEPER METHODS ---
-    // Stage 0 (Tutorial 1): 0=Drag, 1=Zoom, 2=Rotate, 3=Chisel, 4=Brush
-    // Stage 3 (Tutorial 4): 0=Attach, 1=Detach
-    
-    public bool CanZoom() => currentStage > 0 || currentModule >= 1;
-    public bool CanRotate() => currentStage > 0 || currentModule >= 2;
-    
+    // Stage 0 (Tutorial 1): 0=Drag, 1=Zoom, 2=Rotate, 3=Chisel, 4=Brush, 5=Clipboard
+    // Stage 3 (Tutorial 4): 0=Attach, 1=Panning, 2=ResetPanning, 3=Detach
+
+    private bool IsAtLeast(int requiredStage, int requiredModule)
+    {
+        return currentStage > requiredStage || (currentStage == requiredStage && currentModule >= requiredModule);
+    }
+
+    public bool CanZoom() => IsAtLeast(0, 1);
+    public bool CanRotate() => IsAtLeast(0, 2);
+
     public bool CanUseTool(ToolType toolType)
     {
         if (currentStage > 0) return true; // Unlocked after Tutorial 1
-        
-        if (toolType == ToolType.Chisel) return currentModule >= 3;
-        if (toolType == ToolType.Brush) return currentModule >= 4;
-        
-        return false;
+
+        return toolType switch
+        {
+            ToolType.Chisel => IsAtLeast(0, 3),
+            ToolType.Brush => IsAtLeast(0, 4),
+            _ => false
+        };
     }
 
-    public bool CanDetach()
-    {
-        // Detach is taught in Tutorial 4 (Stage 3), Module 1
-        if (currentStage < 3) return false; 
-        if (currentStage == 3 && currentModule < 1) return false;
-        return true; 
-    }
+    public bool CanPanning() => IsAtLeast(3, 1);
+    public bool CanResetPanning() => IsAtLeast(3, 2);
+    public bool CanDetach() => IsAtLeast(3, 3);
 }
