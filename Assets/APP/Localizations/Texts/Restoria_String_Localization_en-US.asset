@@ -102,10 +102,6 @@ MonoBehaviour:
     m_Localized: Language
     m_Metadata:
       m_Items: []
-  - m_Id: 661625995923456
-    m_Localized: "Coin inscribed \u201CChong Ning Tong Bao\u201D"
-    m_Metadata:
-      m_Items: []
   - m_Id: 661833643331584
     m_Localized: Paperweight in the shape of a horse
     m_Metadata:
@@ -134,10 +130,6 @@ MonoBehaviour:
     m_Localized: "Here\u2019s the Kris for today\u2019s artifact. Reminds me of a big discovery she did several years ago... Would you want to take a picture and maybe send it to her? Might cheer her up!\n\n-Ms. Maya"
     m_Metadata:
       m_Items: []
-  - m_Id: 662827815014400
-    m_Localized: Winged Scarab Amulet
-    m_Metadata:
-      m_Items: []
   - m_Id: 670290119364608
     m_Localized: Replay
     m_Metadata:
@@ -155,7 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 681396854460416
-    m_Localized: Just started my first day here and got a coin from China. Reminded me of my earliest memory with artefacts.
+    m_Localized: "Today, I restored my very first artifact at The Grand Museum. My very first day here! Dreams DO come true... sometimes, at least.\n\nA small one, but don\u2019t underestimate the thought that goes into the coin. After all, the Emperor Huizong is known to have \u201Cmade an effort to present himself as a man of cultivated tastes through various means.\u201D Hmm... made an effort to appear sophisticated... is it bad that this reminds me of my sister?"
     m_Metadata:
       m_Items: []
   - m_Id: 681702430478336
@@ -355,23 +347,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 27490745039851520
-    m_Localized: I was a tiny toddler obsessed with playing as a cashier. Mama was well on her way to the peak of her archeologist career and just got back from an excavation in China.
+    m_Localized: "I mean, no shade to Stella. She\u2019s probably the best sister you can get. She\u2019s so kind. Very cool. Makes the best cookies in the world. Works at some big company. Great! Perfect! Too perfect! Makes you wonder how I\u2019m possibly related to her in any way."
     m_Metadata:
       m_Items: []
   - m_Id: 27490861284986880
-    m_Localized: She showed me ancient coins in her office, how they were so convenient to carry around with strings (with those holes in the middle!).
+    m_Localized: But if people are too perfect, it does make me wonder if all of that are real. Or how much of it is forced, are any of those fake? Nobody is ever THAT perfect, right? Is she not tired of being Little Miss Perfect all the time?
     m_Metadata:
       m_Items: []
   - m_Id: 27490904515678208
-    m_Localized: I was so fascinated by how cool that was compared to the modern coins I knew!
+    m_Localized: "Like, everyone in our lives literally loves her. Our parents, the extended family, the students and teachers at school... If I get a dollar every time I get a surprised \u201COh, you\u2019re Stella\u2019s sister?\u201D and a disappointed \u201CYou\u2019re so different from her,\u201D I would probably be the richest girl in the city."
     m_Metadata:
       m_Items: []
   - m_Id: 27490971410632704
-    m_Localized: Anyways, Mama is still in the hospital.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 27491019536076800
-    m_Localized: "Good thing Mama has Auntie to stay with her. I hope she\u2019ll feel better soon, I\u2019ll call her as soon as I get home later."
+    m_Localized: But if people are too perfect, it does make me wonder if all of that are real. Or how much of it is forced, are any of those fake? Nobody is ever THAT perfect, right? Is she not tired of being Little Miss Perfect all the time?
     m_Metadata:
       m_Items: []
   - m_Id: 27522868757008384
@@ -506,10 +494,6 @@ MonoBehaviour:
     m_Localized: 'Tip: Hover over the clipboard if you forget the controls.'
     m_Metadata:
       m_Items: []
-  - m_Id: 78519696079851520
-    m_Localized: 'Period:'
-    m_Metadata:
-      m_Items: []
   - m_Id: 78519696222457856
     m_Localized: Ming dynasty, Xuande mark and period (Dinastia Ming, periodo e marchio Xuande)
     m_Metadata:
@@ -518,75 +502,19 @@ MonoBehaviour:
     m_Localized: 'Not listed (Geography: China, Jiangxi province)'
     m_Metadata:
       m_Items: []
-  - m_Id: 78519696222457859
-    m_Localized: 'Culture:'
-    m_Metadata:
-      m_Items: []
   - m_Id: 78519696222457860
     m_Localized: Porcelain with underglaze blue (Porcellana con sottostrato di smalto blu)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78519696222457861
-    m_Localized: 'Medium:'
     m_Metadata:
       m_Items: []
   - m_Id: 78519696222457862
     m_Localized: H. 48.3 cm
     m_Metadata:
       m_Items: []
-  - m_Id: 78519696222457863
-    m_Localized: 'Dimensions:'
-    m_Metadata:
-      m_Items: []
   - m_Id: 78519696222457864
     m_Localized: Not listed
     m_Metadata:
       m_Items: []
-  - m_Id: 78519696222457865
-    m_Localized: 'Classification:'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78519696222457867
-    m_Localized: 'Source:'
-    m_Metadata:
-      m_Items: []
   - m_Id: 78519696222457868
-    m_Localized: The Metropolitan Museum of Art.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992526823424
-    m_Localized: Coin whose characters are written in Emperor Huizong's "slender gold" calligraphy; Huizong used his handwriting to project refined taste, and his inscriptions circulated widely in stone and metal.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992627486720
-    m_Localized: "Hello, Nova. Welcome to the museum! We\u2019re delighted to have you here. I hope you\u2019ll have a wonderful time here!\n\n-Ms. Maya :)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992627486721
-    m_Localized: "P.S Amazing to see this project in the hands of someone so competent!\nHeard from your Mama that you\u2019re happy to be here. Please send my hello to Mrs. Tara. It\u2019s been a while since I\u2019ve worked with her."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681024
-    m_Localized: Archaic
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681025
-    m_Localized: China
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681026
-    m_Localized: Copper alloy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681027
-    m_Localized: Diam. 1 3/8 in. (3.5 cm)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681028
-    m_Localized: Coins
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681029
     m_Localized: The Metropolitan Museum of Art.
     m_Metadata:
       m_Items: []
@@ -635,78 +563,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 78570992635875335
-    m_Localized: The Metropolitan Museum of Art.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875336
-    m_Localized: Kris
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875337
-    m_Localized: Balinese dagger whose carved wooden hilt, once read as Krishna, most likely shows Arjuna, hero of the Mahabharata, recognizable by his headdress, ear ornaments and calm pose.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875338
-    m_Localized: "Good morning, Nova. I heard about your Mama. I\u2019m sorry I can\u2019t talk to you face to face today, but I hope she will be better soon!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875339
-    m_Localized: "Here\u2019s the Kris for today\u2019s artifact. Reminds me of a big discovery she did several years ago... Would you want to take a picture and maybe send it to her? Might cheer her up!\n\n-Ms. Maya"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875340
-    m_Localized: Balinese
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875341
-    m_Localized: Steel, silver, wood
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875342
-    m_Localized: L. 17 5/8 in. (44.7 cm); W. 3 1/2 in. (8.9 cm); Wt. 6.7 oz. (189.9 g)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875343
-    m_Localized: Krisses
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875344
-    m_Localized: The Metropolitan Museum of Art.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875345
-    m_Localized: "Egyptian funerary amulet (Late Period, 664\u2013332 BCE) in three parts: a scarab and two separately made bird wings, pierced so they could be attached to mummy wrappings to help ensure rebirth."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875346
-    m_Localized: Nice chat we had yesterday, Nova! Happy to know your Auntie is there to help Tara.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875347
-    m_Localized: "Here\u2019s a scarab amulet, one I personally think is exceptionally stunning. Were you an ancient Egypt nerd like I was in my teenage years?\n\n-Ms. Maya"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875348
-    m_Localized: Late Period
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875349
-    m_Localized: 'Not listed (Geography: From Egypt)'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875350
-    m_Localized: Faience
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875351
-    m_Localized: "Scarab (A): L. 3 \xD7 W. 2.4 \xD7 H. 1.3 cm (1 3/16 \xD7 15/16 \xD7 1/2 in.); Left Wing (B): L. 7.2 \xD7 W. 2 \xD7 Th. 0.6 cm (2 13/16 \xD7 13/16 \xD7 1/4 in.); Right Wing (C): L. 6.9 \xD7 W. 2 \xD7 Th. 0.5 cm (2 11/16 \xD7 13/16 \xD7 3/16 in.)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875352
-    m_Localized: Not listed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875353
     m_Localized: The Metropolitan Museum of Art.
     m_Metadata:
       m_Items: []
@@ -968,6 +824,194 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 78655395059863552
     m_Localized: "UV light is ready to help you find hidden dust. hold <sprite=0> \u201CTab\u201D to use. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052465229824
+    m_Localized: "Coin inscribed \u201CChong Ning Tong Bao\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052477812736
+    m_Localized: "The characters on this coin exhibit Emperor Huizong\u2019s distinctive calligraphic style, known as \u201Cslender gold\u201D because it resembled finely spun filaments of the precious metal. Huizong made an effort to present himself as a man of cultivated tastes through various means. His writings were often carved in stone or metal, as here, and circulated widely among the public."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052477812737
+    m_Localized: "Hi Nova! Welcome to The Grand Museum. We are delighted to have such passionate young talents! Love the excitement you showed during our onboarding. Can\u2019t wait to see your work here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052477812738
+    m_Localized: Your first artifact would be this coin from China. A small, valuable artifact. I hope this can ease your way into your journey in this museum, Nova! Please let me know if you need anything :) And please just call me Hannah! Being called by my last name makes me feel old and distant... (Hannah)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007040
+    m_Localized: 'Period:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007041
+    m_Localized: "Northern Song dynasty (960\u20131127)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007042
+    m_Localized: 'Date:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007043
+    m_Localized: "1102\u201306"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007044
+    m_Localized: 'Culture:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007045
+    m_Localized: China
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007046
+    m_Localized: 'Medium:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007047
+    m_Localized: Copper alloy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007048
+    m_Localized: 'Dimensions:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007049
+    m_Localized: Diam. 1 3/8 in. (3.5 cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007050
+    m_Localized: 'Classification:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007051
+    m_Localized: Coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007052
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007053
+    m_Localized: Kris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007054
+    m_Localized: The kris, with its sinuous, snakelike blade, is the most characteristic weapon of Indonesia. Considered from early times to be imbued with great spiritual power, it is still an integral part of Indonesian culture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007055
+    m_Localized: "Good morning, Nova. I heard about your Mama. I\u2019m sorry I can\u2019t talk to you face to face today, but I hope she will be better soon!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007056
+    m_Localized: "Here\u2019s the Kris for today\u2019s artifact. Reminds me of a big discovery she did several years ago... Would you want to take a picture and maybe send it to her? Might cheer her up!\n\n-Ms. Maya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007057
+    m_Localized: "16th\u201319th century"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007058
+    m_Localized: Javanese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007059
+    m_Localized: Steel, wood, gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007060
+    m_Localized: L. 18 3/8 in. (46.6 cm); W. 3 1/4 in. (8.3 cm); Wt. 11.1 oz. (314.7 g)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007061
+    m_Localized: Krisses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007062
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007063
+    m_Localized: Winged Scarab Amulet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007064
+    m_Localized: 'This winged scarab consists of three pieces: an actual scarab beetle and two separately made wings. The wings are not those of a beetle, but those of a bird, as is apparent by their shape and the indication of individual feathers. Each piece features several small holes that were used to fasten the winged scarab to the wrappings of a mummy. Winged scarabs, meant to guarantee the rebirth of the deceased, were very popular funerary amulets.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007065
+    m_Localized: Nice chat we had yesterday, Nova! Happy to know your Auntie is there to help Tara.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007066
+    m_Localized: "Here\u2019s a scarab amulet, one I personally think is exceptionally stunning. Were you an ancient Egypt nerd like I was in my teenage years?\n\n-Ms. Maya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007067
+    m_Localized: Late Period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007068
+    m_Localized: "664\u2013332 BCE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007069
+    m_Localized: From Egypt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007070
+    m_Localized: Faience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007071
+    m_Localized: "Scarab (A): L. 3 \xD7 W. 2.4 \xD7 H. 1.3 cm (1 3/16 \xD7 15/16 \xD7 1/2 in.); Left Wing (B): L. 7.2 \xD7 W. 2 \xD7 Th. 0.6 cm (2 13/16 \xD7 13/16 \xD7 1/4 in.); Right Wing (C): L. 6.9 \xD7 W. 2 \xD7 Th. 0.5 cm (2 11/16 \xD7 13/16 \xD7 3/16 in.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007072
+    m_Localized: Aerophone-Reed Vibrated-double reed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007073
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007074
+    m_Localized: "Taepyeongso (\uD0DC\uD3C9\uC18C)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007075
+    m_Localized: 'The Taepyeongso, a double-reed instrument with a conical wood body and cup-shaped metal bell, finds its antecedents in Chinese and Middle Eastern wind instruments. Introduced to Korea in the 14th century during the Goryeo dynasty (918-1392), its piercings sounds accompanied vernacular and court processional music.\n\nDescription: conical wood tube incised with three lines near each end, seven fingerholes, one thumbhole, brass bell, narrow end covered by brass sleeve into which slips a brass staple composed of flat disc topped by stem for reed; hanging separately by a short chain attached to disc is another flat disc with a small hole in the center to fit over stem; a larger chain attaches staple to bell. (J. Kenneth Moore, 1981)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007076
+    m_Localized: Joseon dynasty (1392-1910)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007077
+    m_Localized: late 19th century
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395648
+    m_Localized: Korean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395649
+    m_Localized: Wood, metal, reed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395650
+    m_Localized: "L. 16 1/2 \xD7 Bell Diam. 4 15/16 in. (41.9 \xD7 12.5 cm)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395651
+    m_Localized: Aerophone-Reed Vibrated-double reed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395652
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
     m_Metadata:
       m_Items: []
   references:

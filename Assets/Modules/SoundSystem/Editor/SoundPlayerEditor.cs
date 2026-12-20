@@ -29,6 +29,7 @@ namespace Modules.SoundSystems
             DrawPropertyField("autoplay");
             DrawPropertyField("is3DAudio");
             DrawPropertyField("isLooped");
+            DrawPropertyField("preventSpam");
         }
     }
 }

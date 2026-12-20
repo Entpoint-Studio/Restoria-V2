@@ -17,11 +17,9 @@ MonoBehaviour:
   items:
   - key: Artefact_Coin
     value: {fileID: 11400000, guid: be5bcc866d7c24e92a67ef37e57beff7, type: 2}
-  - key: Artefact_Jar
-    value: {fileID: 11400000, guid: 1c3b6e9d8184949cf8925a6e79acfa83, type: 2}
-  - key: Artefact_Kendi
-    value: {fileID: 11400000, guid: e1fd02f44ca454e028dbb6f9a0ed00fe, type: 2}
   - key: Artefact_Keris
     value: {fileID: 11400000, guid: 438a20ec48c10f140a4418156d10a0cd, type: 2}
   - key: Artefact_Scarab
     value: {fileID: 11400000, guid: a3924d72a67c0455eb511e7925877898, type: 2}
+  - key: Artefact_Taepyeongso
+    value: {fileID: 11400000, guid: c17ccc9bc05532042913f52a4eb2cbe9, type: 2}

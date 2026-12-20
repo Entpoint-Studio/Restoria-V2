@@ -42,12 +42,20 @@ public class ArtefactInfoTextItem : MonoBehaviour
 
     private void UpdateTitle(string value)
     {
-        if (textTitle != null) textTitle.text = value;
+        if (textTitle != null)
+        {
+            textTitle.text = value;
+            textTitle.gameObject.SetActive(!string.IsNullOrEmpty(value));
+        }
     }
 
     private void UpdateDescription(string value)
     {
-        if (textDescription != null) textDescription.text = value;
+        if (textDescription != null)
+        {
+            textDescription.text = value;
+            textDescription.gameObject.SetActive(!string.IsNullOrEmpty(value));
+        }
     }
 
     private void Unsubscribe()

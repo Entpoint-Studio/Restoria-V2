@@ -27,7 +27,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 231890499564953590}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.00001613227}
+  m_LocalPosition: {x: 0, y: 0, z: 0.00012781694}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -36,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.9998779, y: -228.49997}
-  m_SizeDelta: {x: 682, y: 435}
+  m_AnchoredPosition: {x: 112.5, y: -225.5}
+  m_SizeDelta: {x: 673, y: 473}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9013391972163736709
 CanvasRenderer:
@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 614182ac0c5b48c46b64cf900a9ca1e2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 07185c520fc5a4343a1fe24fc604f389, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -116,7 +116,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2452105284762346103}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.000004250838}
+  m_LocalPosition: {x: 0, y: 0, z: 0.00015004672}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -125,8 +125,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -195.99994, y: 177.00003}
-  m_SizeDelta: {x: 434, y: 460}
+  m_AnchoredPosition: {x: -70.50003, y: 215.00003}
+  m_SizeDelta: {x: 649, y: 480}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1088357770515974574
 CanvasRenderer:
@@ -156,7 +156,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7651f8a59735cf54494076b00922c070, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 93c2a8fdab996b741b7cf66da9d16487, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -203,17 +203,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5274272406394012199}
-  m_LocalRotation: {x: 0, y: 0, z: 0.026176924, w: 0.99965733}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.01745245, w: 0.99984777}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6229348842589140171}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 3}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 2}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 5, y: -35}
-  m_SizeDelta: {x: -80, y: -160}
+  m_AnchoredPosition: {x: -0.7000122, y: -65.70001}
+  m_SizeDelta: {x: -103.659, y: -186.654}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6754475517997798808
 CanvasRenderer:
@@ -243,7 +243,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Hello, Nova. Welcome to the museum! We\u2019re delighted to have you here. I hope you\u2019ll have a wonderful time here!\n\n-Ms. Maya :)"
+  m_text: "Hi Nova! Welcome to The Grand Museum. We are delighted to have such passionate young talents! Love the excitement you showed during our onboarding. Can\u2019t wait to see your work here."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 39b1bbea04b08e840b1f23c0dca88986, type: 2}
   m_sharedMaterial: {fileID: 1341749201458778120, guid: 39b1bbea04b08e840b1f23c0dca88986, type: 2}
@@ -271,7 +271,7 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 4294967295
   m_fontSize: 32
-  m_fontSizeBase: 18
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 11
@@ -344,9 +344,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3951553486749249955}
   - {fileID: 6229348842589140171}
-  - {fileID: 8787540573911664447}
+  - {fileID: 3951553486749249955}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -376,17 +375,12 @@ MonoBehaviour:
     revealStyle: 0
     textComponent: {fileID: 0}
     imageComponent: {fileID: 0}
-  - canvasGroup: {fileID: 7562388926122944462}
-    revealStyle: 0
-    textComponent: {fileID: 0}
-    imageComponent: {fileID: 0}
   delayBetweenElements: 1
   fadeDuration: 0.5
+  ignoreTimeScale: 1
   charactersPerSecond: 35
   characterFadeDuration: 0.12
   penStrokeOffset: {x: -3, y: 2}
-  punctuationPause: 0.15
-  waitForWritingToFinish: 0
   uiNoteTexts:
   - {fileID: 3219662322298170474}
   - {fileID: 7836100299114512907}
@@ -415,17 +409,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6298831498972271029}
-  m_LocalRotation: {x: 0, y: 0, z: 0.008726558, w: 0.999962}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.008726465, w: 0.999962}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3951553486749249955}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 1}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -1}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -4.499996, y: -12.5}
-  m_SizeDelta: {x: -135, y: -175}
+  m_AnchoredPosition: {x: -0.1000061, y: -60.700012}
+  m_SizeDelta: {x: -70, y: -175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3700499937800694769
 CanvasRenderer:
@@ -455,7 +449,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "P.S Amazing to see this project in the hands of someone so competent!\nHeard from your Mama that you\u2019re happy to be here. Please send my hello to her. It\u2019s been a while since I\u2019ve worked with her."
+  m_text: Your first artifact would be this coin from China. A small, valuable artifact. I hope this can ease your way into your journey in this museum, Nova! Please let me know if you need anything :) And please just call me Hannah! Being called by my last name makes me feel old and distant... (Hannah)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 39b1bbea04b08e840b1f23c0dca88986, type: 2}
   m_sharedMaterial: {fileID: 1341749201458778120, guid: 39b1bbea04b08e840b1f23c0dca88986, type: 2}
@@ -527,91 +521,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!1 &7058145392043192421
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8787540573911664447}
-  - component: {fileID: 636702319851082821}
-  - component: {fileID: 1701851290263806664}
-  - component: {fileID: 7562388926122944462}
-  m_Layer: 5
-  m_Name: StickyNote2D (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &8787540573911664447
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7058145392043192421}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.000036062418}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4983229867018499867}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 194.45557, y: 180.81653}
-  m_SizeDelta: {x: 403.089, y: 452.367}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &636702319851082821
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7058145392043192421}
-  m_CullTransparentMesh: 1
---- !u!114 &1701851290263806664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7058145392043192421}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 70179e347a389074ea1da6c7e331db28, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!225 &7562388926122944462
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7058145392043192421}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0

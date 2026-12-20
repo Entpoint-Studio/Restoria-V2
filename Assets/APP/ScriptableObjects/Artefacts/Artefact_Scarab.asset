@@ -15,7 +15,7 @@ MonoBehaviour:
   baseData:
     id: Artefact_Scarab
     itemName: Winged Scarab Amulet
-    itemDescription: "Egyptian funerary amulet (Late Period, 664\u2013332 BCE) in three parts: a scarab and two separately made bird wings, pierced so they could be attached to mummy wrappings to help ensure rebirth."
+    itemDescription: 'This winged scarab consists of three pieces: an actual scarab beetle and two separately made wings. The wings are not those of a beetle, but those of a bird, as is apparent by their shape and the indication of individual feathers. Each piece features several small holes that were used to fasten the winged scarab to the wrappings of a mummy. Winged scarabs, meant to guarantee the rebirth of the deceased, were very popular funerary amulets.'
     itemIcon: {fileID: 21300000, guid: e9d3de414e2f6174aaf09ec0720bdcbd, type: 3}
     exclude: 0
   stickyNoteTexts:
@@ -28,39 +28,60 @@ MonoBehaviour:
       description: Late Period
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78519696079851520
+          m_KeyId: 81587052482007040
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78570992635875348
+          m_KeyId: 81587052482007067
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Date:'
+      useSharedTitleKey: 1
+      description: "664\u2013332 BCE"
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+        m_TableEntryReference:
+          m_KeyId: 81587052482007042
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+        m_TableEntryReference:
+          m_KeyId: 81587052482007068
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
     - title: 'Culture:'
       useSharedTitleKey: 1
-      description: 'Not listed (Geography: From Egypt)'
+      description: From Egypt
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78519696222457859
+          m_KeyId: 81587052482007044
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78570992635875349
+          m_KeyId: 81587052482007069
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -70,18 +91,18 @@ MonoBehaviour:
       description: Faience
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78519696222457861
+          m_KeyId: 81587052482007046
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78570992635875350
+          m_KeyId: 81587052482007070
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -91,96 +112,96 @@ MonoBehaviour:
       description: "Scarab (A): L. 3 \xD7 W. 2.4 \xD7 H. 1.3 cm (1 3/16 \xD7 15/16 \xD7 1/2 in.); Left Wing (B): L. 7.2 \xD7 W. 2 \xD7 Th. 0.6 cm (2 13/16 \xD7 13/16 \xD7 1/4 in.); Right Wing (C): L. 6.9 \xD7 W. 2 \xD7 Th. 0.5 cm (2 11/16 \xD7 13/16 \xD7 3/16 in.)"
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78519696222457863
+          m_KeyId: 81587052482007048
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78570992635875351
+          m_KeyId: 81587052482007071
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
     - title: 'Classification:'
       useSharedTitleKey: 1
-      description: Not listed
+      description: Aerophone-Reed Vibrated-double reed
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78519696222457865
+          m_KeyId: 81587052482007050
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78570992635875352
+          m_KeyId: 81587052482007072
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
   - artefactInfos:
-    - title: 'Source:'
-      useSharedTitleKey: 1
-      description: The Metropolitan Museum of Art.
+    - title: 
+      useSharedTitleKey: 0
+      description: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: 
         m_TableEntryReference:
-          m_KeyId: 78519696222457867
+          m_KeyId: 0
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
+          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
         m_TableEntryReference:
-          m_KeyId: 78570992635875353
+          m_KeyId: 81587052482007073
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
+      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
     m_TableEntryReference:
-      m_KeyId: 662827815014400
+      m_KeyId: 81587052482007063
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
+      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
     m_TableEntryReference:
-      m_KeyId: 78570992635875345
+      m_KeyId: 81587052482007064
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedStickyNoteTexts:
   - m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
+      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
     m_TableEntryReference:
-      m_KeyId: 78570992635875346
+      m_KeyId: 81587052482007065
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
+      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
     m_TableEntryReference:
-      m_KeyId: 78570992635875347
+      m_KeyId: 81587052482007066
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

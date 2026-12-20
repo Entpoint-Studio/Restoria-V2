@@ -17,7 +17,7 @@ MonoBehaviour:
     itemName: Jar with Dragon
     itemDescription: Ming dynasty imperial porcelain jar from Jingdezhen, dated to the Xuande reign by an inscription on its shoulder; a dragon flies through clouds, and the monster masks on the neck may come from the kirtimukha motif.
     itemIcon: {fileID: 21300000, guid: 9c2d16b02c88bd845b9bd5f6ea312d43, type: 3}
-    exclude: 0
+    exclude: 1
   stickyNoteTexts:
   - "A big artifact today! If I remember correctly, Tara should be out of hospital now, isn\u2019t she? I hope she\u2019ll have good recovery time at home."
   - "And here\u2019s your artifact for today! a beautiful jar, I believe, it just needs good care. I know you can restore this one too, like everything you\u2019ve successfully restored before.\n\n-Ms. Maya"
