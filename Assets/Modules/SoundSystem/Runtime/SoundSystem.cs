@@ -296,22 +296,19 @@ namespace Modules.SoundSystems
             Audio audio;
 
             audio = GetMusicAudio(audioID);
-            if (audio != null)
-            {
-                return audio;
-            }
+            if (audio != null) return audio;
 
             audio = GetSoundAudio(audioID);
-            if (audio != null)
-            {
-                return audio;
-            }
+            if (audio != null) return audio;
 
             audio = GetUISoundAudio(audioID);
-            if (audio != null)
-            {
-                return audio;
-            }
+            if (audio != null) return audio;
+
+            audio = GetAmbienceAudio(audioID);
+            if (audio != null) return audio;
+
+            audio = GetVoiceAudio(audioID);
+            if (audio != null) return audio;
 
             return null;
         }
@@ -1261,6 +1258,8 @@ namespace Modules.SoundSystems
             ResumeAllMusic();
             ResumeAllSounds();
             ResumeAllUISounds();
+            ResumeAllAmbiences();
+            ResumeAllVoices();
         }
 
         /// <summary>

@@ -106,10 +106,6 @@ MonoBehaviour:
     m_Localized: Kendi
     m_Metadata:
       m_Items: []
-  - m_Id: 661625995923456
-    m_Localized: Koin bertuliskan Chong Ning Tong Bao
-    m_Metadata:
-      m_Items: []
   - m_Id: 661833643331584
     m_Localized: Pemberat kertas berbentuk kuda
     m_Metadata:
@@ -117,7 +113,7 @@ MonoBehaviour:
   - m_Id: 78583419083558914
     m_Localized: 'p.s Jadi ibumu itu Tara Arkana? Saya pernah dengar tentang Bu Tara dari proyek penggalian artefak di awal tahun 2000an... Dulu, sebagai sejarawan muda, saya merasa dedikasinya untuk mewakili Indonesia di dunia internasional sangat menginspirasi!
 
-      
+
 
       - Bu Maya'
     m_Metadata:
@@ -125,7 +121,7 @@ MonoBehaviour:
   - m_Id: 78583419083558913
     m_Localized: 'Ini artefak Tiongkok lagi! Indah sekali... Sesuatu sejujurnya ingin saya miliki di rumah saya sendiri :)
 
-      
+
 
       - Bu Maya'
     m_Metadata:
@@ -157,10 +153,6 @@ MonoBehaviour:
       - Bu Maya'
     m_Metadata:
       m_Items: []
-  - m_Id: 662827815014400
-    m_Localized: Jimat Scarab Bersayap
-    m_Metadata:
-      m_Items: []
   - m_Id: 670290119364608
     m_Localized: Ulangi
     m_Metadata:
@@ -178,7 +170,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 681396854460416
-    m_Localized: Hari ini aku baru mulai hari pertama kerja di sini dan merestorasi koin dari Cina. Aku jadi teringat memori paling awalku bersama artefak bersejarah.
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 681702430478336
@@ -381,23 +373,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 27490745039851520
-    m_Localized: Dulu, aku anak kecil yang sedang suka sekali bermain menjadi kasir. Waktu itu Mama sudah di jalan menuju puncak karir arkeolognya dan baru saja kembali dari sebuah ekskavasi di Cina.
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 27490861284986880
-    m_Localized: Mama menunjukkan koin-koin bersejarah di kantornya. Sangat terlihat bagaimana koin ini praktis sekali untuk dibawa ke mana-mana (dengan lubang yang di tengahnya itu!)
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 27490904515678208
-    m_Localized: Aku sangat terpesona dengan seberapa kerennya koin-koin ini dibanding koin modern yang aku tahu!
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 27490971410632704
-    m_Localized: Ngomongin tentang Mama, Mama sekarang masih di rumah sakit.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 27491019536076800
-    m_Localized: Untungnya, ada Tante yang menemani Mama di sana. Semoga Mama cepat merasa baikan. Nanti aku telepon Mama waktu sudah sampai di rumah.
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 27522868757008384
@@ -532,20 +520,6 @@ MonoBehaviour:
     m_Localized: 'Tips: Sorot papan klip kalau tidak mengingat kontrolnya.'
     m_Metadata:
       m_Items: []
-  - m_Id: 78570992627486720
-    m_Localized: 'Halo, Nova. Selamat datang ke museum ini! Kami senang sekali ada Nova di sini. Saya harap Nova betah di sini, ya!
-
-      
-
-      - Bu Maya :)'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992627486721
-    m_Localized: 'P.S Saya senang sekali proyek ini dikerjakan oleh konservator sehandal Nova!
-
-      Saya dengar dari Mama Nova kalau Nova senang berada di sini. Titip salam ke Bu Tara, ya. Sudah lama sekali sejak saya bekerja bersama dia.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 78570992631681031
     m_Localized: Hari yang melegakan, ya, hari ini! Kalau tidak salah ingat, seharusnya Bu Tara sudah keluar dari rumah sakit sekarang, kan? Semoga masa pemulihannya di rumah berjalan lancar, ya
     m_Metadata:
@@ -553,7 +527,7 @@ MonoBehaviour:
   - m_Id: 78570992631681032
     m_Localized: 'Dan inilah artefak untukmu hari ini! Menurutku, ini adalah guci yang indah; hanya perlu dikonservasi dengan baik. Aku yakin kau bisa merestorasinya, seperti semua hal yang berhasil kau restorasi sebelumnya.
 
-      
+
 
       -Ms. Maya'
     m_Metadata:
@@ -565,33 +539,9 @@ MonoBehaviour:
   - m_Id: 78570992635875329
     m_Localized: 'Apakah Nova tahu kapan dia akan keluar dari rumah sakit? Kemarin kami keasyikan mengobrol sampai saya lupa menanyakan hal itu padanya.
 
-      
+
 
       - Bu Maya'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875338
-    m_Localized: Selamat pagi, Nova. Saya baru dengar tentang Mama kamu. Maaf ya saya belum bisa ngobrol langsung dengan kamu hari ini, tapi saya harap dia cepat sembuh, ya!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875339
-    m_Localized: 'Ini artefak hari ini, sebuah keris. Saya jadi ingat penemuan besar ibumu bertahun-tahun yang lalu... Mungkin kamu mau mengambil foto keris ini dan mengirimnya ke Mama kamu? Mungkin ini bisa membuat dia senang!
-
-      
-
-      - Bu Maya'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875346
-    m_Localized: Senang bisa mengobrol denganmu kemarin, Nova! Saya turut senang Tante kamu bisa ada di sana untuk menemani Bu Tara.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875347
-    m_Localized: 'Ini sebuah <i>amulet</i> scarab yang menurut saya menawan sekali. Apakah dulu kamu juga penggemar peradaban Mesir kuno seperti saya di masa remaja saya?
-
-      
-
-      - Ms. Maya'
     m_Metadata:
       m_Items: []
   references:

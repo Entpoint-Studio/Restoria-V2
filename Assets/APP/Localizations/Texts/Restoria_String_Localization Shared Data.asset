@@ -99,10 +99,6 @@ MonoBehaviour:
     m_Key: UI_Language_Selection
     m_Metadata:
       m_Items: []
-  - m_Id: 661625995923456
-    m_Key: Artefact_Coin_Name
-    m_Metadata:
-      m_Items: []
   - m_Id: 661833643331584
     m_Key: Artefact_Horse_Name
     m_Metadata:
@@ -129,10 +125,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 662772081102848
     m_Key: Artefact_Kris_StickyNote2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 662827815014400
-    m_Key: Artefact_Scarab_Name
     m_Metadata:
       m_Items: []
   - m_Id: 670290119364608
@@ -367,10 +359,6 @@ MonoBehaviour:
     m_Key: UI_Coin_Post_5
     m_Metadata:
       m_Items: []
-  - m_Id: 27491019536076800
-    m_Key: UI_Coin_Post_6
-    m_Metadata:
-      m_Items: []
   - m_Id: 27521418584788992
     m_Key: UI_Kris_Post_2
     m_Metadata:
@@ -503,10 +491,6 @@ MonoBehaviour:
     m_Key: UI_Tutoria_9.2
     m_Metadata:
       m_Items: []
-  - m_Id: 78519696079851520
-    m_Key: Artefact_Label_Period
-    m_Metadata:
-      m_Items: []
   - m_Id: 78519696222457856
     m_Key: Artefact_Jar_Sec_0_Info_0_Desc
     m_Metadata:
@@ -515,76 +499,20 @@ MonoBehaviour:
     m_Key: Artefact_Jar_Sec_0_Info_1_Desc
     m_Metadata:
       m_Items: []
-  - m_Id: 78519696222457859
-    m_Key: Artefact_Label_Culture
-    m_Metadata:
-      m_Items: []
   - m_Id: 78519696222457860
     m_Key: Artefact_Jar_Sec_0_Info_2_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78519696222457861
-    m_Key: Artefact_Label_Medium
     m_Metadata:
       m_Items: []
   - m_Id: 78519696222457862
     m_Key: Artefact_Jar_Sec_0_Info_3_Desc
     m_Metadata:
       m_Items: []
-  - m_Id: 78519696222457863
-    m_Key: Artefact_Label_Dimensions
-    m_Metadata:
-      m_Items: []
   - m_Id: 78519696222457864
     m_Key: Artefact_Jar_Sec_0_Info_4_Desc
     m_Metadata:
       m_Items: []
-  - m_Id: 78519696222457865
-    m_Key: Artefact_Label_Classification
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78519696222457867
-    m_Key: Artefact_Label_Source
-    m_Metadata:
-      m_Items: []
   - m_Id: 78519696222457868
     m_Key: Artefact_Jar_Sec_1_Info_0_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992526823424
-    m_Key: Artefact_Coin_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992627486720
-    m_Key: Artefact_Coin_Note_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992627486721
-    m_Key: Artefact_Coin_Note_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681024
-    m_Key: Artefact_Coin_Sec_0_Info_0_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681025
-    m_Key: Artefact_Coin_Sec_0_Info_1_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681026
-    m_Key: Artefact_Coin_Sec_0_Info_2_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681027
-    m_Key: Artefact_Coin_Sec_0_Info_3_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681028
-    m_Key: Artefact_Coin_Sec_0_Info_4_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992631681029
-    m_Key: Artefact_Coin_Sec_1_Info_0_Desc
     m_Metadata:
       m_Items: []
   - m_Id: 78570992631681030
@@ -633,78 +561,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 78570992635875335
     m_Key: Artefact_Kendi_Sec_1_Info_0_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875336
-    m_Key: Artefact_Keris_Name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875337
-    m_Key: Artefact_Keris_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875338
-    m_Key: Artefact_Keris_Note_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875339
-    m_Key: Artefact_Keris_Note_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875340
-    m_Key: Artefact_Keris_Sec_0_Info_0_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875341
-    m_Key: Artefact_Keris_Sec_0_Info_1_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875342
-    m_Key: Artefact_Keris_Sec_0_Info_2_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875343
-    m_Key: Artefact_Keris_Sec_0_Info_3_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875344
-    m_Key: Artefact_Keris_Sec_1_Info_0_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875345
-    m_Key: Artefact_Scarab_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875346
-    m_Key: Artefact_Scarab_Note_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875347
-    m_Key: Artefact_Scarab_Note_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875348
-    m_Key: Artefact_Scarab_Sec_0_Info_0_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875349
-    m_Key: Artefact_Scarab_Sec_0_Info_1_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875350
-    m_Key: Artefact_Scarab_Sec_0_Info_2_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875351
-    m_Key: Artefact_Scarab_Sec_0_Info_3_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875352
-    m_Key: Artefact_Scarab_Sec_0_Info_4_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 78570992635875353
-    m_Key: Artefact_Scarab_Sec_1_Info_0_Desc
     m_Metadata:
       m_Items: []
   - m_Id: 78576244487491584
@@ -965,6 +821,194 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 78655395059863552
     m_Key: UI_Hint_PopUp_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052465229824
+    m_Key: Artefact_Coin_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052477812736
+    m_Key: Artefact_Coin_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052477812737
+    m_Key: Artefact_Coin_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052477812738
+    m_Key: Artefact_Coin_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007040
+    m_Key: Artefact_Label_Period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007041
+    m_Key: Artefact_Coin_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007042
+    m_Key: Artefact_Label_Date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007043
+    m_Key: Artefact_Coin_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007044
+    m_Key: Artefact_Label_Culture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007045
+    m_Key: Artefact_Coin_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007046
+    m_Key: Artefact_Label_Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007047
+    m_Key: Artefact_Coin_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007048
+    m_Key: Artefact_Label_Dimensions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007049
+    m_Key: Artefact_Coin_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007050
+    m_Key: Artefact_Label_Classification
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007051
+    m_Key: Artefact_Coin_Sec_0_Info_5_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007052
+    m_Key: Artefact_Coin_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007053
+    m_Key: Artefact_Keris_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007054
+    m_Key: Artefact_Keris_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007055
+    m_Key: Artefact_Keris_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007056
+    m_Key: Artefact_Keris_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007057
+    m_Key: Artefact_Keris_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007058
+    m_Key: Artefact_Keris_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007059
+    m_Key: Artefact_Keris_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007060
+    m_Key: Artefact_Keris_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007061
+    m_Key: Artefact_Keris_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007062
+    m_Key: Artefact_Keris_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007063
+    m_Key: Artefact_Scarab_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007064
+    m_Key: Artefact_Scarab_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007065
+    m_Key: Artefact_Scarab_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007066
+    m_Key: Artefact_Scarab_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007067
+    m_Key: Artefact_Scarab_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007068
+    m_Key: Artefact_Scarab_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007069
+    m_Key: Artefact_Scarab_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007070
+    m_Key: Artefact_Scarab_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007071
+    m_Key: Artefact_Scarab_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007072
+    m_Key: Artefact_Scarab_Sec_0_Info_5_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007073
+    m_Key: Artefact_Scarab_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007074
+    m_Key: Artefact_Taepyeongso_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007075
+    m_Key: Artefact_Taepyeongso_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007076
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052482007077
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395648
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395649
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395650
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395651
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_5_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81587052490395652
+    m_Key: Artefact_Taepyeongso_Sec_1_Info_0_Desc
     m_Metadata:
       m_Items: []
   m_Metadata:

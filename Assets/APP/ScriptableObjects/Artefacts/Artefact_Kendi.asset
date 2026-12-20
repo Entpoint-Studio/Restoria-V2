@@ -17,7 +17,7 @@ MonoBehaviour:
     itemName: Kendi
     itemDescription: Draft neeed winda
     itemIcon: {fileID: 21300000, guid: 0e9d767a9cde89f4aa9a742d79e697a3, type: 3}
-    exclude: 0
+    exclude: 1
   stickyNoteTexts:
   - "Here\u2019s your next artifact, Nova. Another Indonesian one! Also, thanks for reconnecting me with Tara. I called her yesterday. Glad to hear she\u2019s doing better!"
   - "Do you know when she\u2019ll get out from hospital? We got carried away talking yesterday and I forgot to ask her that.\n\n-Ms. Maya"

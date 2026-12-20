@@ -88,10 +88,7 @@ public class ArtefactData : ScriptableObject
             baseData.SetId(this.name);
     }
 
-    public void EditorSetLocalizedRefs(
-        LocalizedString nameLoc,
-        LocalizedString descLoc,
-        LocalizedString[] notesLoc)
+    public void EditorSetLocalizedRefs(LocalizedString nameLoc, LocalizedString descLoc, LocalizedString[] notesLoc)
     {
         localizedItemName = nameLoc;
         localizedItemDescription = descLoc;

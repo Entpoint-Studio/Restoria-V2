@@ -5716,16 +5716,16 @@ MonoBehaviour:
   m_FontFeatureTable:
     m_MultipleSubstitutionRecords: []
     m_LigatureSubstitutionRecords:
-    - m_ComponentGlyphIDs: 4b00000051000000
+    - m_ComponentGlyphIDs: 4b00000051000000u
       m_LigatureGlyphID: 436
-    - m_ComponentGlyphIDs: 4b0000004e000000
+    - m_ComponentGlyphIDs: 4b0000004e000000u
       m_LigatureGlyphID: 435
     m_GlyphPairAdjustmentRecords: []
     m_MarkToBaseAdjustmentRecords: []
     m_MarkToMarkAdjustmentRecords: []
   m_ShouldReimportFontFeatures: 0
   m_FallbackFontAssetTable:
-  - {fileID: 11400000, guid: ed9ef388650bb41e399c7cbafe1e6168, type: 2}
+  - {fileID: 11400000, guid: 23e78fadc561403439175660c8c9407e, type: 2}
   m_FontWeightTable:
   - regularTypeface: {fileID: 0}
     italicTypeface: {fileID: 0}
