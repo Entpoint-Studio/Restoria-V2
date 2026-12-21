@@ -62,11 +62,10 @@ MonoBehaviour:
     imageComponent: {fileID: 3970135986266185397}
   delayBetweenElements: 1
   fadeDuration: 0.5
+  ignoreTimeScale: 1
   charactersPerSecond: 35
   characterFadeDuration: 0.12
   penStrokeOffset: {x: -3, y: 2}
-  punctuationPause: 0.15
-  waitForWritingToFinish: 1
   uiNoteTexts: []
 --- !u!1 &7461386768172586387
 GameObject:
@@ -95,7 +94,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7461386768172586387}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -103,8 +102,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6.4, y: -281.5}
-  m_SizeDelta: {x: 701, y: 155}
+  m_AnchoredPosition: {x: 3.5, y: -119}
+  m_SizeDelta: {x: 609, y: 456}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4180506626438637822
 CanvasRenderer:
@@ -134,7 +133,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0f903c8bceb919e4583a5f0442e1091d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 098cd0ea0f7c17a438d19d9e1c304f29, type: 3}
   m_Type: 3
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -170,7 +169,7 @@ GameObject:
   - component: {fileID: 3860348425954540402}
   - component: {fileID: 8396353074914731036}
   m_Layer: 5
-  m_Name: UI_Scarab_Post_4
+  m_Name: UI_Scarab_Post_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -184,7 +183,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8404127077589823619}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -192,8 +191,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3, y: 100}
-  m_SizeDelta: {x: 812.969, y: 640}
+  m_AnchoredPosition: {x: -11, y: 260.50003}
+  m_SizeDelta: {x: 800, y: 255}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4803105625420124256
 CanvasRenderer:
@@ -223,10 +222,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Got my hands on an Egyptian artefact today! Reminds me of those days where I used to be obsessed with the entire ancient Egyptian civilization...\n\nI still can\u2019t believe she got diagnosed with that yesterday. I wish I could be there with her but she keeps insisting that doing this project for her is the best way I can help her... Thank goodness Auntie is there to accompany her."
+  m_text: "It hit me like a truck when a long time friend asked me why I work way too hard at school, or in college, or in every little thing that I do. She basically called me a \u201Ctry hard\u201D in the nicest, most caring way possible. I didn\u2019t have the answer at that moment."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
-  m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b55930ffb277a2a4b98b4553de50d5f1, type: 2}
+  m_sharedMaterial: {fileID: -3490866910626104111, guid: b55930ffb277a2a4b98b4553de50d5f1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -250,12 +249,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 31.95
   m_fontSizeBase: 23.6
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 11
-  m_fontSizeMax: 40
+  m_fontSizeMax: 32
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -321,9 +320,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 27521887495393280
+      m_KeyId: 3214111281168
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

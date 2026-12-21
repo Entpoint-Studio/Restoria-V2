@@ -28,18 +28,18 @@ MonoBehaviour:
       description: "Northern Song dynasty (960\u20131127)"
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007040
+          m_KeyId: 1163323117568
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007041
+          m_KeyId: 1163323117569
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -49,18 +49,18 @@ MonoBehaviour:
       description: "1102\u201306"
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007042
+          m_KeyId: 1163323117570
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007043
+          m_KeyId: 1163323117571
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -70,18 +70,18 @@ MonoBehaviour:
       description: China
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007044
+          m_KeyId: 1163323117572
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007045
+          m_KeyId: 1163323117573
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -91,18 +91,18 @@ MonoBehaviour:
       description: Copper alloy
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007046
+          m_KeyId: 1163323117574
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007047
+          m_KeyId: 1163323117575
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -112,18 +112,18 @@ MonoBehaviour:
       description: Diam. 1 3/8 in. (3.5 cm)
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007048
+          m_KeyId: 1163323117576
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007049
+          m_KeyId: 1163323117577
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -133,18 +133,18 @@ MonoBehaviour:
       description: Coins
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007050
+          m_KeyId: 1163323117578
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007051
+          m_KeyId: 1163323117579
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -164,44 +164,44 @@ MonoBehaviour:
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007052
+          m_KeyId: 1163323117580
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 81587052465229824
+      m_KeyId: 1163239231488
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 81587052477812736
+      m_KeyId: 1163318923264
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedStickyNoteTexts:
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 81587052477812737
+      m_KeyId: 1163318923265
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 81587052477812738
+      m_KeyId: 1163318923266
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

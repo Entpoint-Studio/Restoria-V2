@@ -15,94 +15,94 @@ MonoBehaviour:
   baseData:
     id: Artefact_Keris
     itemName: Kris
-    itemDescription: The kris, with its sinuous, snakelike blade, is the most characteristic weapon of Indonesia. Considered from early times to be imbued with great spiritual power, it is still an integral part of Indonesian culture.
+    itemDescription: "The kris, with its sinuous, snakelike blade, is the most characteristic weapon of Indonesia. Considered from early times to be imbued with great spiritual power, it is still an integral part of Indonesian culture. \n\nFigural kris hilts are associated in particular with Bali, where the traditions of Hindu art continued uninterrupted despite the influence of Islam, and with nearby eastern Java. \n\nAlthough the identity of some hilt figures is uncertain, many appear to be inspired by characters and episodes from the M\u0101h\u0101bharata and the R\u0101m\u0101yana. The profound impact of these great literary epics on Indonesian life, from as early as the tenth century until the present day, cannot be overestimated. \n\nThe finely carved wood hilt of this kris has been thought to represent Krishna, an immensely popular Hindu god and a key figure in the M\u0101h\u0101bharata. It seems more likely, however, that it depicts Krishna's companion Arjuna, prince of the P\u0101ndava family and the most renowned epic character in Indonesia."
     itemIcon: {fileID: 21300000, guid: b85b78e13cb888d469a9c0e0a9a5df4a, type: 3}
     exclude: 0
   stickyNoteTexts:
-  - "Good morning, Nova. I heard about your Mama. I\u2019m sorry I can\u2019t talk to you face to face today, but I hope she will be better soon!"
-  - "Here\u2019s the Kris for today\u2019s artifact. Reminds me of a big discovery she did several years ago... Would you want to take a picture and maybe send it to her? Might cheer her up!\n\n-Ms. Maya"
+  - "Good morning, Nova. Good job on the coin! I knew I didn\u2019t make a mistake pestering everyone involved to choose you during the hiring process. I can feel something so different and genuine about your love for conservation."
+  - "Here\u2019s your next one, a Kris. Aren\u2019t you Indonesian, Nova? Or have Indonesian descent? I hope I remember correctly, because I assigned this one to you because you mentioned how much you love your Indonesian heritage. I hope you enjoy this one!\n -Hannah"
   infoSections:
   - artefactInfos:
     - title: 'Date:'
       useSharedTitleKey: 1
-      description: "16th\u201319th century"
+      description: "18th\u201319th century"
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007042
+          m_KeyId: 1163323117570
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007057
+          m_KeyId: 1163323117585
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
     - title: 'Culture:'
       useSharedTitleKey: 1
-      description: Javanese
+      description: Balinese
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007044
+          m_KeyId: 1163323117572
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007058
+          m_KeyId: 1163323117586
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
     - title: 'Medium:'
       useSharedTitleKey: 1
-      description: Steel, wood, gold
+      description: Steel, silver, wood
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007046
+          m_KeyId: 1163323117574
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007059
+          m_KeyId: 1163323117587
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
     - title: 'Dimensions:'
       useSharedTitleKey: 1
-      description: L. 18 3/8 in. (46.6 cm); W. 3 1/4 in. (8.3 cm); Wt. 11.1 oz. (314.7 g)
+      description: L. 17 5/8 in. (44.7 cm); W. 3 1/2 in. (8.9 cm); Wt. 6.7 oz. (189.9 g)
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007048
+          m_KeyId: 1163323117576
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007060
+          m_KeyId: 1163323117588
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -112,18 +112,18 @@ MonoBehaviour:
       description: Krisses
       localizedTitle:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007050
+          m_KeyId: 1163323117578
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007061
+          m_KeyId: 1163323117589
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -143,44 +143,44 @@ MonoBehaviour:
         m_LocalVariables: []
       localizedDescription:
         m_TableReference:
-          m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 81587052482007062
+          m_KeyId: 1163323117590
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 81587052482007053
+      m_KeyId: 1163323117581
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 81587052482007054
+      m_KeyId: 1163323117582
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedStickyNoteTexts:
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 81587052482007055
+      m_KeyId: 1163323117583
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 81587052482007056
+      m_KeyId: 1163323117584
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

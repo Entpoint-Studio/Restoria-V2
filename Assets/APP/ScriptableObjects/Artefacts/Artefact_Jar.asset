@@ -21,170 +21,26 @@ MonoBehaviour:
   stickyNoteTexts:
   - "A big artifact today! If I remember correctly, Tara should be out of hospital now, isn\u2019t she? I hope she\u2019ll have good recovery time at home."
   - "And here\u2019s your artifact for today! a beautiful jar, I believe, it just needs good care. I know you can restore this one too, like everything you\u2019ve successfully restored before.\n\n-Ms. Maya"
-  infoSections:
-  - artefactInfos:
-    - title: 'Period:'
-      useSharedTitleKey: 1
-      description: Ming dynasty, Xuande mark and period (Dinastia Ming, periodo e marchio Xuande)
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696079851520
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457856
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - title: 'Culture:'
-      useSharedTitleKey: 1
-      description: 'Not listed (Geography: China, Jiangxi province)'
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457859
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457858
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - title: 'Medium:'
-      useSharedTitleKey: 1
-      description: Porcelain with underglaze blue (Porcellana con sottostrato di smalto blu)
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457861
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457860
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - title: 'Dimensions:'
-      useSharedTitleKey: 1
-      description: H. 48.3 cm
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457863
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457862
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - title: 'Classification:'
-      useSharedTitleKey: 1
-      description: Not listed
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457865
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457864
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-  - artefactInfos:
-    - title: 'Source:'
-      useSharedTitleKey: 1
-      description: The Metropolitan Museum of Art.
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457867
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457868
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+  infoSections: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
+      m_TableCollectionName: 
     m_TableEntryReference:
-      m_KeyId: 662376306577408
+      m_KeyId: 0
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
+      m_TableCollectionName: 
     m_TableEntryReference:
-      m_KeyId: 78570992631681030
+      m_KeyId: 0
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  localizedStickyNoteTexts:
-  - m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
-    m_TableEntryReference:
-      m_KeyId: 78570992631681031
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
-    m_TableEntryReference:
-      m_KeyId: 78570992631681032
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
+  localizedStickyNoteTexts: []
   customGameplayBGM: 3
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: dae117185661d894b99eb5e4524ba49b, type: 3}
   postRestorationPagePrefabs:
@@ -194,8 +50,7 @@ MonoBehaviour:
   - {fileID: 6803005672757313535, guid: d7e16f1c251da194c95dec7186c9389d, type: 3}
   - {fileID: 3136208152901961810, guid: 55a7574c50718594dbd226ff2bb5f639, type: 3}
   unlockedByDefault: 0
-  unlockRequirements:
-  - {fileID: 11400000, guid: e1fd02f44ca454e028dbb6f9a0ed00fe, type: 2}
+  unlockRequirements: []
   allowedToolTypes: 11
   artefactFragmentDatas:
   - prefab: {fileID: 7039195393670596243, guid: 6781f9a25090242b68110397376fdf36, type: 3}

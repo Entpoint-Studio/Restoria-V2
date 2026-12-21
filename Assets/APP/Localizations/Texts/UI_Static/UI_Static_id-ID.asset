@@ -1,0 +1,351 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Static_id-ID
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: id-ID
+  m_SharedData: {fileID: 11400000, guid: cb92ced7c936e1d488319505859ec2f0, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 560681324544
+    m_Localized: Lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 563277598720
+    m_Localized: Permainan Baru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 564934348800
+    m_Localized: Pengaturan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 566884700160
+    m_Localized: Keluar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595376737751040
+    m_Localized: Kembali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595483675725824
+    m_Localized: Suara Utama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595613241970688
+    m_Localized: Musik Latar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595838270574592
+    m_Localized: Efek Suara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613522156687360
+    m_Localized: Atur Ulang Pengaturan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614080221417472
+    m_Localized: Mulai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 621278116843520
+    m_Localized: Ayo Restorasi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623313050537984
+    m_Localized: Batalkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623576838705152
+    m_Localized: Wishlist Sekarang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623666726834176
+    m_Localized: Gabung Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623783311708160
+    m_Localized: Ikuti Kami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 624123373293568
+    m_Localized: Terima kasih telah merestorasi artefak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 624517835001856
+    m_Localized: Kembalilah kapan saja untuk melanjutkan restorasi artefak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 626313739505664
+    m_Localized: Apakah yakin Memulai Permainan Baru?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 626544380088320
+    m_Localized: Pekerjaan Anda akan diulang dan tidak dapat dikembalikan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 626889151877120
+    m_Localized: Setuju
+    m_Metadata:
+      m_Items: []
+  - m_Id: 632810972254208
+    m_Localized: Bahasa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 662504727777280
+    m_Localized: Kendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 661833643331584
+    m_Localized: Pemberat kertas berbentuk kuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 662376306577408
+    m_Localized: Guci dengan Naga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 670290119364608
+    m_Localized: Ulangi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 670376157122560
+    m_Localized: Lanjutkan Cerita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 671280864301056
+    m_Localized: Lepaskan catatannya...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 671435663478784
+    m_Localized: Buka kotaknya dan mulai restorasi...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684852990316544
+    m_Localized: 'Daftar Tugas:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 689846674132992
+    m_Localized: Bersihkan Debu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 689932682530816
+    m_Localized: Bersihkan Lumpur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690033010282496
+    m_Localized: Menyusun Kembali Artefak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690839084208128
+    m_Localized: untuk memperbesar/memperkecil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690751289036800
+    m_Localized: Menggulir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690784596004864
+    m_Localized: Tahan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691354648055808
+    m_Localized: untuk mengambil & membersihkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691615315660800
+    m_Localized: untuk memutar artefak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692064299126784
+    m_Localized: Selesaikan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692417103007744
+    m_Localized: ~ Restorasi Selesai ~
+    m_Metadata:
+      m_Items: []
+  - m_Id: 693192948584448
+    m_Localized: Dijeda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 693439103897600
+    m_Localized: Lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 693643894984704
+    m_Localized: Kembali ke Menu Utama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694035294851072
+    m_Localized: Apakah Anda yakin ingin keluar?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694091263643648
+    m_Localized: Pekerjaan Anda tidak akan tersimpan dan permainan akan dimulai dari awal lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698589835038720
+    m_Localized: Membuka Kotak Artefak...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698550941257728
+    m_Localized: Kembali ke Menu...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698510105513984
+    m_Localized: Menampilkan Artefak...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720976676786176
+    m_Localized: Tarik artefak ke tengah untuk diperiksa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721210291130368
+    m_Localized: Gunakan roda mouse untuk memperbesar/memperkecil tampilan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721439744724992
+    m_Localized: Tahan klik kanan dan putar mouse untuk memutar Koin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721534246588416
+    m_Localized: Pilih kuas, lalu tahan dan tarik di atas artefak untuk membersihkannya.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721780603228160
+    m_Localized: Pilih alat pahat, lalu ketuk kotoran berulang kali untuk membersihkannya.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721970382901248
+    m_Localized: Tekan "Tab" untuk menemukan debu yang tersisa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722369328320512
+    m_Localized: Kerja bagus. Artefak ini siap dipajang di museum.\nAnda dapat mengetuk <b>Selesaikan</b> di kanan bawah untuk menyelesaikan, atau terus merestorasi hingga sempurna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2027892690116608
+    m_Localized: Seret setiap pecahan ke posisi yang tepat untuk menyusun kembali artefak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2027892694310912
+    m_Localized: Tahan untuk melepaskan pecahan dari artefak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9730903877488640
+    m_Localized: Jeda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9752920672571392
+    m_Localized: Petunjuk Hidup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753015136686080
+    m_Localized: Petunjuk Mati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897090187071488
+    m_Localized: Tarik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897175025258496
+    m_Localized: Cubit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897869581029376
+    m_Localized: untuk memperbesar atau memutar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897974782562304
+    m_Localized: untuk menggunakan tool dan memindahkan artefak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11898174888611840
+    m_Localized: untuk memisahkan artefak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11917221072080896
+    m_Localized: Cubit artefak dengan dua jari untuk memperbesar atau memperkecil.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11917584206532608
+    m_Localized: Tarik dengan dua jari untuk memutar artefak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11917800712310784
+    m_Localized: Tarik kuas dari sudut kanan bawah, lalu sapukan pada artefak untuk membersihkan debu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11918021454336000
+    m_Localized: Tarik alat pahat dari sudut kanan bawah, lalu arahkan pada lumpur untuk membersihkannya.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11919552463376384
+    m_Localized: Mode Petunjuk sudah dapat digunakan. Tekan tombol di sudut kanan atas\nuntuk menyalakan mode Tampak UV untuk melihat debu tersembunyi dengan lebih mudah.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11919898854166528
+    m_Localized: Kerja bagus. Artefak ini siap dipajang di museum.\nAnda dapat mengetuk <b>Selesaikan</b> di kanan bawah untuk menyelesaikan, atau terus merestorasi hingga sempurna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11920289440337920
+    m_Localized: Tarik setiap bagian ke tempat yang tepat untuk menyatukan artefak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11921232164687872
+    m_Localized: Tahan sebuah bagian untuk melepaskannya dari artefak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27588052347392000
+    m_Localized: Selanjutnya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27588092256194560
+    m_Localized: Sebelumnya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28608384751505408
+    m_Localized: Terima kasih telah merestorasi artefak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28608466515267584
+    m_Localized: Nantikan versi lengkap Restoria!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28608507481034752
+    m_Localized: Bergabung ke Komunitas Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28608569686757376
+    m_Localized: Kunjungi media sosial kami!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28626490194530304
+    m_Localized: Daftar Pembuat Karya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49636632817963008
+    m_Localized: Periksa papan klip di kiri bawah untuk melihat perkembangan restorasimu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49996563693834240
+    m_Localized: 'Tips: Klik papan klip kalau tidak mengingat kontrolnya.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51116466513514496
+    m_Localized: 'Tips: Sorot papan klip kalau tidak mengingat kontrolnya.'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

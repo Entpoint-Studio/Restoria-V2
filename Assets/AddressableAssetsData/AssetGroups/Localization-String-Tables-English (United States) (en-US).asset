@@ -15,8 +15,15 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English (United States) (en-US)
   m_GUID: 9db000c1a7030d846b66bb1bc88baa0a
   m_SerializeEntries:
+  - m_GUID: 24d6cfe7ee24e2b40b0bce6e9f62dc8a
+    m_Address: UI_Artefact_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5121a76cbb4b2244e9b7974ff16a2bb9
-    m_Address: Restoria_String_Localization_en-US
+    m_Address: UI_Static_en-US
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US

@@ -95,7 +95,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1229788055218737735}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.000010961763}
+  m_LocalPosition: {x: 0, y: 0, z: 0.000008759327}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -103,8 +103,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 19.200012, y: 291.49997}
-  m_SizeDelta: {x: 769.6, y: 255}
+  m_AnchoredPosition: {x: 7.999939, y: 256}
+  m_SizeDelta: {x: 800, y: 306}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7826327933676978932
 CanvasRenderer:
@@ -134,7 +134,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: But if people are too perfect, it does make me wonder if all of that are real. Or how much of it is forced, are any of those fake? Nobody is ever THAT perfect, right? Is she not tired of being Little Miss Perfect all the time?
+  m_text: "I mean, how can they not? Despite the constant comparison, I can\u2019t help but love her too. She\u2019s always been the warmest, brightest person in the room. But I can\u2019t shake the feeling that something about her perfection feels... fake. Or am I just jealous? Was that just my jealousy speaking?"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b55930ffb277a2a4b98b4553de50d5f1, type: 2}
   m_sharedMaterial: {fileID: -3490866910626104111, guid: b55930ffb277a2a4b98b4553de50d5f1, type: 2}
@@ -232,9 +232,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 27490971410632704
+      m_KeyId: 3214111281161
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -285,7 +285,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2678129616927121178}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.000033637167}
+  m_LocalPosition: {x: 0, y: 0, z: 0.00020896673}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -293,7 +293,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 6.9999695, y: -117.5}
+  m_AnchoredPosition: {x: 6.999939, y: -120.5}
   m_SizeDelta: {x: 748, y: 445}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3067486677192962214

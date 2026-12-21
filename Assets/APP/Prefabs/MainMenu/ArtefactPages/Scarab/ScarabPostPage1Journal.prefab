@@ -28,7 +28,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2140565966222655866}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.000026311}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -11.46, y: -173.24}
-  m_SizeDelta: {x: 813.03, y: 467.73}
+  m_AnchoredPosition: {x: 8, y: -190}
+  m_SizeDelta: {x: 800, y: 306}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1477905407710442776
 CanvasRenderer:
@@ -67,10 +67,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Got my hands on an Egyptian artefact today! Reminds me of those days where I used to be obsessed with the entire ancient Egyptian civilization...\n\nI still can\u2019t believe she got diagnosed with that yesterday. I wish I could be there with her but she keeps insisting that doing this project for her is the best way I can help her... Thank goodness Auntie is there to accompany her."
+  m_text: "Winged scarab amulet! So vibrant, so blue... A symbol of rebirth, of course, but a funerary amulet nonetheless. I hate to make this about myself again but I genuinely thought I\u2019d gradually feel less dead inside every time my parents does this, but I guess it still hurts just the same today..."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
-  m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b55930ffb277a2a4b98b4553de50d5f1, type: 2}
+  m_sharedMaterial: {fileID: -3490866910626104111, guid: b55930ffb277a2a4b98b4553de50d5f1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -94,12 +94,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 33.8
+  m_fontSize: 31.95
   m_fontSizeBase: 23.6
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 11
-  m_fontSizeMax: 40
+  m_fontSizeMax: 32
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -165,9 +165,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 681785788076032
+      m_KeyId: 3214111281157
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -217,17 +217,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2140621435347144561}
-  m_LocalRotation: {x: 0, y: 0, z: 0.068276495, w: 0.9976665}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.00011001284}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7074408936120278615}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 7.83}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -7.4, y: 213.6}
-  m_SizeDelta: {x: 673.124, y: 673.124}
+  m_AnchoredPosition: {x: 3.499939, y: 195.50003}
+  m_SizeDelta: {x: 635, y: 635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1753006237653431838
 CanvasRenderer:
@@ -341,9 +341,8 @@ MonoBehaviour:
     imageComponent: {fileID: 0}
   delayBetweenElements: 1
   fadeDuration: 0.5
+  ignoreTimeScale: 1
   charactersPerSecond: 35
   characterFadeDuration: 0.12
   penStrokeOffset: {x: -3, y: 2}
-  punctuationPause: 0.15
-  waitForWritingToFinish: 1
   uiNoteTexts: []

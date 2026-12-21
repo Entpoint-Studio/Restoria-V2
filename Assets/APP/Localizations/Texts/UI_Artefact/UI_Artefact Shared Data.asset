@@ -1,0 +1,376 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Artefact Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Artefact
+  m_TableCollectionNameGuidString: cf0aff9c2756f9047aad0e0967031dae
+  m_Entries:
+  - m_Id: 1163239231488
+    m_Key: Artefact_Coin_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163318923264
+    m_Key: Artefact_Coin_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163318923265
+    m_Key: Artefact_Coin_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163318923266
+    m_Key: Artefact_Coin_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117568
+    m_Key: Artefact_Label_Period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117569
+    m_Key: Artefact_Coin_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117570
+    m_Key: Artefact_Label_Date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117571
+    m_Key: Artefact_Coin_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117572
+    m_Key: Artefact_Label_Culture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117573
+    m_Key: Artefact_Coin_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117574
+    m_Key: Artefact_Label_Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117575
+    m_Key: Artefact_Coin_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117576
+    m_Key: Artefact_Label_Dimensions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117577
+    m_Key: Artefact_Coin_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117578
+    m_Key: Artefact_Label_Classification
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117579
+    m_Key: Artefact_Coin_Sec_0_Info_5_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117580
+    m_Key: Artefact_Coin_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117581
+    m_Key: Artefact_Keris_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117582
+    m_Key: Artefact_Keris_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117583
+    m_Key: Artefact_Keris_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117584
+    m_Key: Artefact_Keris_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117585
+    m_Key: Artefact_Keris_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117586
+    m_Key: Artefact_Keris_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117587
+    m_Key: Artefact_Keris_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117588
+    m_Key: Artefact_Keris_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117589
+    m_Key: Artefact_Keris_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117590
+    m_Key: Artefact_Keris_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117591
+    m_Key: Artefact_Scarab_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117592
+    m_Key: Artefact_Scarab_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117593
+    m_Key: Artefact_Scarab_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117594
+    m_Key: Artefact_Scarab_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117595
+    m_Key: Artefact_Scarab_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117596
+    m_Key: Artefact_Scarab_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117597
+    m_Key: Artefact_Scarab_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117598
+    m_Key: Artefact_Scarab_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117599
+    m_Key: Artefact_Scarab_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117600
+    m_Key: Artefact_Scarab_Sec_0_Info_5_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117601
+    m_Key: Artefact_Scarab_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117602
+    m_Key: Artefact_Taepyeongso_Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117603
+    m_Key: Artefact_Taepyeongso_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117604
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117605
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_1_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117606
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_2_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117607
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_3_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163327311872
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_4_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163327311873
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_5_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163327311874
+    m_Key: Artefact_Taepyeongso_Sec_1_Info_0_Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281152
+    m_Key: UI_Coin_Post_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281153
+    m_Key: UI_Horse_Post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281154
+    m_Key: UI_Jar_Post_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281155
+    m_Key: UI_Kendi_Post_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281156
+    m_Key: UI_Keris_Post_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281157
+    m_Key: UI_Scarab_Post_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281158
+    m_Key: UI_Coin_Post_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281159
+    m_Key: UI_Coin_Post_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281160
+    m_Key: UI_Coin_Post_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281161
+    m_Key: UI_Coin_Post_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281162
+    m_Key: UI_Keris_Post_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281163
+    m_Key: UI_Keris_Post_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281164
+    m_Key: UI_Keris_Post_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281165
+    m_Key: UI_Keris_Post_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281167
+    m_Key: UI_Scarab_Post_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281168
+    m_Key: UI_Scarab_Post_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281169
+    m_Key: UI_Scarab_Post_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281170
+    m_Key: UI_Kendi_Post_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281171
+    m_Key: UI_Kendi_Post_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281172
+    m_Key: UI_Kendi_Post_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281173
+    m_Key: UI_Kendi_Post_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281174
+    m_Key: UI_Kendi_Post_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281175
+    m_Key: UI_Kendi_Post_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281176
+    m_Key: UI_Kendi_Post_8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281177
+    m_Key: UI_Kendi_Post_9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281178
+    m_Key: UI_Jar_Post_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281179
+    m_Key: UI_Jar_Post_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281180
+    m_Key: UI_Jar_Post_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281181
+    m_Key: UI_Jar_Post_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281182
+    m_Key: UI_Jar_Post_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281183
+    m_Key: UI_Jar_Post_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281184
+    m_Key: UI_Jar_Post_8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47377938780160
+    m_Key: UI_Scarab_Post_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50662817009664
+    m_Key: UI_Taepyeongso_Post_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50686774874112
+    m_Key: UI_Taepyeongso_Post_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50714352422912
+    m_Key: UI_Taepyeongso_Post_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50743779659776
+    m_Key: UI_Taepyeongso_Post_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50768744157184
+    m_Key: UI_Taepyeongso_Post_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57827971698688
+    m_Key: Artefact_Taepyeongso_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57827971698689
+    m_Key: Artefact_Taepyeongso_Note_1
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1115596873114845185
+  references:
+    version: 2
+    RefIds:
+    - rid: 1115596873114845185
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797865608252

@@ -1,0 +1,374 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Artefact_en-US
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: cf0aff9c2756f9047aad0e0967031dae, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1163239231488
+    m_Localized: "Coin inscribed \u201CChong Ning Tong Bao\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163318923264
+    m_Localized: "The characters on this coin exhibit Emperor Huizong\u2019s distinctive calligraphic style, known as \u201Cslender gold\u201D because it resembled finely spun filaments of the precious metal. Huizong made an effort to present himself as a man of cultivated tastes through various means. His writings were often carved in stone or metal, as here, and circulated widely among the public."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163318923265
+    m_Localized: "Hi Nova! Welcome to The Grand Museum. We are delighted to have such passionate young talents! Love the excitement you showed during our onboarding. Can\u2019t wait to see your work here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163318923266
+    m_Localized: Your first artifact would be this coin from China. A small, valuable artifact. I hope this can ease your way into your journey in this museum, Nova! Please let me know if you need anything :) And please just call me Hannah! Being called by my last name makes me feel old and distant... (Hannah)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117568
+    m_Localized: 'Period:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117569
+    m_Localized: "Northern Song dynasty (960\u20131127)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117570
+    m_Localized: 'Date:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117571
+    m_Localized: "1102\u201306"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117572
+    m_Localized: 'Culture:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117573
+    m_Localized: China
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117574
+    m_Localized: 'Medium:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117575
+    m_Localized: Copper alloy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117576
+    m_Localized: 'Dimensions:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117577
+    m_Localized: Diam. 1 3/8 in. (3.5 cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117578
+    m_Localized: 'Classification:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117579
+    m_Localized: Coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117580
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117581
+    m_Localized: Kris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117582
+    m_Localized: "The kris, with its sinuous, snakelike blade, is the most characteristic weapon of Indonesia. Considered from early times to be imbued with great spiritual power, it is still an integral part of Indonesian culture. \n\nFigural kris hilts are associated in particular with Bali, where the traditions of Hindu art continued uninterrupted despite the influence of Islam, and with nearby eastern Java. \n\nAlthough the identity of some hilt figures is uncertain, many appear to be inspired by characters and episodes from the M\u0101h\u0101bharata and the R\u0101m\u0101yana. The profound impact of these great literary epics on Indonesian life, from as early as the tenth century until the present day, cannot be overestimated. \n\nThe finely carved wood hilt of this kris has been thought to represent Krishna, an immensely popular Hindu god and a key figure in the M\u0101h\u0101bharata. It seems more likely, however, that it depicts Krishna's companion Arjuna, prince of the P\u0101ndava family and the most renowned epic character in Indonesia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117583
+    m_Localized: "Good morning, Nova. Good job on the coin! I knew I didn\u2019t make a mistake pestering everyone involved to choose you during the hiring process. I can feel something so different and genuine about your love for conservation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117584
+    m_Localized: "Here\u2019s your next one, a Kris. Aren\u2019t you Indonesian, Nova? Or have Indonesian descent? I hope I remember correctly, because I assigned this one to you because you mentioned how much you love your Indonesian heritage. I hope you enjoy this one!\n -Hannah"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117585
+    m_Localized: "18th\u201319th century"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117586
+    m_Localized: Balinese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117587
+    m_Localized: Steel, silver, wood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117588
+    m_Localized: L. 17 5/8 in. (44.7 cm); W. 3 1/2 in. (8.9 cm); Wt. 6.7 oz. (189.9 g)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117589
+    m_Localized: Krisses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117590
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117591
+    m_Localized: Winged Scarab Amulet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117592
+    m_Localized: 'This winged scarab consists of three pieces: an actual scarab beetle and two separately made wings. The wings are not those of a beetle, but those of a bird, as is apparent by their shape and the indication of individual feathers. Each piece features several small holes that were used to fasten the winged scarab to the wrappings of a mummy. Winged scarabs, meant to guarantee the rebirth of the deceased, were very popular funerary amulets.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117593
+    m_Localized: "Hi, Nova! Glad to hear that you loved restoring the Kris. Also glad I remembered correctly that you\u2019re Indonesian! Hahaha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117594
+    m_Localized: "Anyways, here\u2019s an Egyptian artifact for today. Sooo interesting how it\u2019s a super popular funerary amulet. I always liked how vibrant the blue in some Egyptian artifacts are... It\u2019s actually my favorite color!\n\n-Hannah"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117595
+    m_Localized: Late Period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117596
+    m_Localized: "664\u2013332 BCE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117597
+    m_Localized: From Egypt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117598
+    m_Localized: Faience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117599
+    m_Localized: "Scarab (A): L. 3 \xD7 W. 2.4 \xD7 H. 1.3 cm (1 3/16 \xD7 15/16 \xD7 1/2 in.); Left Wing (B): L. 7.2 \xD7 W. 2 \xD7 Th. 0.6 cm (2 13/16 \xD7 13/16 \xD7 1/4 in.); Right Wing (C): L. 6.9 \xD7 W. 2 \xD7 Th. 0.5 cm (2 11/16 \xD7 13/16 \xD7 3/16 in.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117600
+    m_Localized: Aerophone-Reed Vibrated-double reed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117601
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117602
+    m_Localized: "Taepyeongso (\uD0DC\uD3C9\uC18C)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117603
+    m_Localized: 'The Taepyeongso, a double-reed instrument with a conical wood body and cup-shaped metal bell, finds its antecedents in Chinese and Middle Eastern wind instruments. Introduced to Korea in the 14th century during the Goryeo dynasty (918-1392), its piercings sounds accompanied vernacular and court processional music.
+
+
+      Description: conical wood tube incised with three lines near each end, seven fingerholes, one thumbhole, brass bell, narrow end covered by brass sleeve into which slips a brass staple composed of flat disc topped by stem for reed; hanging separately by a short chain attached to disc is another flat disc with a small hole in the center to fit over stem; a larger chain attaches staple to bell. (J. Kenneth Moore, 1981)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117604
+    m_Localized: Joseon dynasty (1392-1910)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117605
+    m_Localized: late 19th century
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117606
+    m_Localized: Korean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117607
+    m_Localized: Wood, metal, reed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163327311872
+    m_Localized: "L. 16 1/2 \xD7 Bell Diam. 4 15/16 in. (41.9 \xD7 12.5 cm)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163327311873
+    m_Localized: Aerophone-Reed Vibrated-double reed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163327311874
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281152
+    m_Localized: "Today, I restored my very first artifact at The Grand Museum. My very first day here! Dreams DO come true... sometimes, at least.\n\nA small one, but don\u2019t underestimate the thought that goes into the coin. After all, the Emperor Huizong is known to have \u201Cmade an effort to present himself as a man of cultivated tastes through various means.\u201D Hmm... made an effort to appear sophisticated... is it bad that this reminds me of my sister?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281153
+    m_Localized: "The artifact this time is a horse-shaped paperweight. I agree with Ms. Maya, this is something I would love to have at home :D\n\nAnyways, I chatted a little about Mama with Ms. Maya and found out that she is THAT famous in the Indonesian history scene...? I keep feeling prouder and prouder of her. I\u2019ll tell her that when I call tonight :) Hope that can help her feel better."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281154
+    m_Localized: What a beautiful artifact today! Working on this jar make me reflect on what me and Mama went through. Before this, I genuinely thought that our relationship was beyond repair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281155
+    m_Localized: 'Another Indonesian artifact today: a golden Kendi. Reminded me of our recent (and first!) professional project together, handling incoming Indonesian artifacts.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281156
+    m_Localized: A kris today! Actually unbelievable that I get an Indonesian artifact this early into the job. Love that Hana thought of me when she assigned me this one. The intricate carvings are so enticing. Hypnotizing. To think that something so beautiful can hurt somebody so much...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281157
+    m_Localized: "Winged scarab amulet! So vibrant, so blue... A symbol of rebirth, of course, but a funerary amulet nonetheless. I hate to make this about myself again but I genuinely thought I\u2019d gradually feel less dead inside every time my parents does this, but I guess it still hurts just the same today..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281158
+    m_Localized: "I mean, no shade to Stella. She\u2019s probably the best sister you can get. She\u2019s so kind. Very cool. Makes the best cookies in the world. Works at some big company. Great! Perfect! Too perfect! Makes you wonder how I\u2019m possibly related to her in any way."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281159
+    m_Localized: But if people are too perfect, it does make me wonder if all of that are real. Or how much of it is forced, are any of those fake? Nobody is ever THAT perfect, right? Is she not tired of being Little Miss Perfect all the time?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281160
+    m_Localized: "Like, everyone in our lives literally loves her. Our parents, the extended family, the students and teachers at school... If I get a dollar every time I get a surprised \u201COh, you\u2019re Stella\u2019s sister?\u201D and a disappointed \u201CYou\u2019re so different from her,\u201D I would probably be the richest girl in the city."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281161
+    m_Localized: "I mean, how can they not? Despite the constant comparison, I can\u2019t help but love her too. She\u2019s always been the warmest, brightest person in the room. But I can\u2019t shake the feeling that something about her perfection feels... fake. Or am I just jealous? Was that just my jealousy speaking?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281162
+    m_Localized: "Speaking of beautiful but hurtful... I hate to admit this but Stella keeps bugging my mind lately. Especially with Mom calling yesterday and most of our conversation was about Stella\u2019s award last week."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281163
+    m_Localized: "I get it, even I am proud of her. She\u2019s amazing at what she does. But is it wrong that I feel like she could also be proud that I got accepted to The Grand Museum? She knows it\u2019s the biggest museum in the country. She knows it\u2019s been my long time dream to work here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281164
+    m_Localized: The very week I start working at my dream museum, she could only hold a conversation about it for 5 minutes before going back to how the directors congratulated Stella personally, treated everyone to dinner, got a big bonus and sent a hefty amount to my parents...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281165
+    m_Localized: "Again, I\u2019m proud of her too and I can\u2019t help but admire her, but can\u2019t Mom also be proud of me...? I worked so hard to go for my dreams too..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47377938780160
+    m_Localized: "Based on what I heard from my friends, other families would value academic excellence over a pursuit of the arts. I guess my [artsy?] family isn\u2019t like that. Mom and Dad seems to obviously favor Stella\u2019s charm and warmth over however exemplary my grades were..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281167
+    m_Localized: "I still can\u2019t shake off my conversation with Mom. I thought she\u2019d at least be a bit more proud of me for getting into this huge museum... I guess things really haven\u2019t changed for so long."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281168
+    m_Localized: "It hit me like a truck when a long time friend asked me why I work way too hard at school, or in college, or in every little thing that I do. She basically called me a \u201Ctry hard\u201D in the nicest, most caring way possible. I didn\u2019t have the answer at that moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281169
+    m_Localized: "I guess I haven\u2019t really thought about it too hard, but after that conversation, I couldn\u2019t stop thinking about it. The more I think about it, the more I realize that I might be overcompensating for how small and insignificant I felt because of the constant comparison with Stella."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281170
+    m_Localized: "Isn\u2019t it crazy that this is the most time we spent together in a last decade?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281171
+    m_Localized: During this project we spent lots of time working closely and had our meals together. I think we are both slowly warming up to each other again after practically being roommates in the house for so long.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281172
+    m_Localized: However, at the end of the project, we were having a closing dinner when Mama suddenly asked,
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281173
+    m_Localized: Why do you act like a stranger in the house? Why do you never eat when I cook you something?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281174
+    m_Localized: "That was the tipping point for me. How dare she ask that, as if I was completely to blame here? She's the one who made me feel like I was a stranger in her house. I couldn\u2019t hold it in."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281175
+    m_Localized: All the resentment that has built up my whole life opened like floodgates and I told her exactly how she has abandoned me for work over and over again my whole entire life.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281176
+    m_Localized: Every important milestone in my life was filled with empty promises. Mama stayed silent the whole time, listening to every word. To my surprise, when I was finished, she simply walked over to me in tears, hugged me, and told me that she is truly sorry that she made me feel abandoned.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281177
+    m_Localized: The rest of the night was filled with sobbing, hugging, apologizing, and possibly, the start of a better relationship between me and Mama.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281178
+    m_Localized: "I guess it turns out that there\u2019s lots of things that can be fixed with lots of patience, care, and willingness to work on it together."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281179
+    m_Localized: "After the outburst I had that day, Mama apologized over and over saying that it is fully her fault, and in her mind, she was just trying to make ends meet to provide for us and fulfill her dreams. But she said that wasn\u2019t an excuse and she should have done better to be there for me, her only child."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281180
+    m_Localized: "I don\u2019t know if I have fully made peace with what happened in the past. Wounds don\u2019t heal in an instant. But I\u2019m glad that Mama is doing her part of acknowledging her mistakes and trying to make it up by being there for me whenever she can now. \n\nI\u2019m doing my part too, of actively trying to forgive her and slowly building a good relationship with her. After all, I still love her."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281181
+    m_Localized: Anyways, I need to go now. Mama got out from the hospital yesterday and she told me she got tickets for a carnival on my birthday next month.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281182
+    m_Localized: She told me she spent her time on the hospital bed looking for the best carnival available on my birthday!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281183
+    m_Localized: "That is very sweet of her. I still do love carnivals. But what I love more is that I\u2019m going with Mama this time for my birthday after a looong time!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281184
+    m_Localized: To more birthdays (and everything else) together with Mama!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50662817009664
+    m_Localized: "A taepyeongso! I used to learn Korean instruments at a Korean Culture Center in my city when I was, like, seven. Stella\u2019s best friend was Korean and she insisted on Stella joining the class too. I, of course, wanted to go wherever Stella went. Stella was immediately good at it (as she always does). I was terrible at it but I had fun playing it anyways!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50686774874112
+    m_Localized: However, this does remind me of what might be the earliest instance of feeling less appreciated than my sister. My extended family usually has a big get together around the new years. Every year, we would make a show called the SuperStella & SuperNova SuperShow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50714352422912
+    m_Localized: "As a little sister, of course I thought everything she did was the coolest thing ever and also performed whatever dance or song or play she wanted. We\u2019d have rehearsals where she\u2019d very kindly and patiently teach me and I genuinely think of them as a fond memory of mine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50743779659776
+    m_Localized: However, on the year we learned the instruments, I wanted to do something different for the first time ever. I just got back from a museum visit with my school and I was in complete awe. I wanted to make my own exhibition and show everyone at the get-together how cool of a dinosaur collection I had!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50768744157184
+    m_Localized: "So I spent the whole Saturday preparing a display for every single dinosaur thing I had. When only 2 people showed up to my exhibition, I was heartbroken. Especially because I just saw how loudly everyone applauded for Stella\u2019s music performance. All little Nova could think of was, \u201CWhy aren\u2019t they excited for what I like to do too?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57827971698688
+    m_Localized: Morning, Nova! Good job on restoring the winged scarab. I love how you brought back how bright and blue it originally is. So, so beautiful!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57827971698689
+    m_Localized: "Here\u2019s a Korean taepyeongso today. Reminds me of my granddaughter\u2019s music recital on culture day at school! She looked so adorable in Korean attire. I hope you have just as much fun with this one!\n\n-Hannah"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

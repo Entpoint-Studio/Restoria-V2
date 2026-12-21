@@ -15,8 +15,15 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Indonesian (Indonesia) (id-ID)
   m_GUID: ec945a4478dc3384b93467027cedec11
   m_SerializeEntries:
+  - m_GUID: 248b90a65bb069c479e62f1a0ac7fb38
+    m_Address: UI_Artefact_id-ID
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id-ID
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9b78f92c34285d848bc08ab12b637869
-    m_Address: Restoria_String_Localization_id-ID
+    m_Address: UI_Static_id-ID
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-id-ID

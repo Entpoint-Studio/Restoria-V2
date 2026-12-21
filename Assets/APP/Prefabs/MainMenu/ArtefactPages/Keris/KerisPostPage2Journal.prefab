@@ -28,7 +28,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4572822161132443125}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.000029054}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 24.204, y: 283.02}
-  m_SizeDelta: {x: 846.227, y: 272.35}
+  m_AnchoredPosition: {x: 14.000244, y: -245}
+  m_SizeDelta: {x: 800, y: 204}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5990181580241791748
 CanvasRenderer:
@@ -67,13 +67,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Got another Indonesian artifact! It was so, so shiny with pretty carvings... I LOVE how pretty it looked. Can totally understand how Mama fell in love with tham and wanted to share it with the world so badly.
-
-
-    Also! Just realized how cool Mama was for being an Indonesian archeologist working abroad in the 80s. I distinctly remember begging Mama to go with her on excavation trips but she would only take me to ones within the Netherlands...'
+  m_text: "Speaking of beautiful but hurtful... I hate to admit this but Stella keeps bugging my mind lately. Especially with Mom calling yesterday and most of our conversation was about Stella\u2019s award last week."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
-  m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b55930ffb277a2a4b98b4553de50d5f1, type: 2}
+  m_sharedMaterial: {fileID: -3490866910626104111, guid: b55930ffb277a2a4b98b4553de50d5f1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -97,12 +94,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 31.95
   m_fontSizeBase: 23.6
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 11
-  m_fontSizeMax: 40
+  m_fontSizeMax: 32
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -168,9 +165,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
-      m_KeyId: 27521418584788992
+      m_KeyId: 3214111281162
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -223,8 +220,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2930542009224045151}
   - {fileID: 5355960687820502613}
+  - {fileID: 2930542009224045151}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -246,21 +243,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JournalPageAnimator
   initialDelay: 0.5
   sequenceElements:
-  - canvasGroup: {fileID: 4885167795218216716}
-    revealStyle: 3
-    textComponent: {fileID: 2143096281386564868}
-    imageComponent: {fileID: 0}
   - canvasGroup: {fileID: 2119336230438414402}
     revealStyle: 2
     textComponent: {fileID: 0}
     imageComponent: {fileID: 3336827181818764518}
+  - canvasGroup: {fileID: 4885167795218216716}
+    revealStyle: 3
+    textComponent: {fileID: 2143096281386564868}
+    imageComponent: {fileID: 0}
   delayBetweenElements: 1
   fadeDuration: 0.5
+  ignoreTimeScale: 1
   charactersPerSecond: 35
   characterFadeDuration: 0.12
   penStrokeOffset: {x: -3, y: 2}
-  punctuationPause: 0.15
-  waitForWritingToFinish: 1
   uiNoteTexts: []
 --- !u!1 &7271611591452327729
 GameObject:
@@ -289,7 +285,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7271611591452327729}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -297,8 +293,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 27.869, y: -63.603}
-  m_SizeDelta: {x: 882.285, y: 420.898}
+  m_AnchoredPosition: {x: -18.999847, y: 168.00006}
+  m_SizeDelta: {x: 640, y: 480}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9159328376224209156
 CanvasRenderer:
@@ -328,7 +324,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0885e0b5e7a07a446bbd860eb9708528, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 07da5c12d3c84514a802909f0ee80439, type: 3}
   m_Type: 3
   m_PreserveAspect: 1
   m_FillCenter: 1

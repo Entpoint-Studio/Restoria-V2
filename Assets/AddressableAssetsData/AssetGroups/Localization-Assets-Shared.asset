@@ -16,8 +16,12 @@ MonoBehaviour:
   m_GUID: aee77ab4999aa694e8b63df94464bd9a
   m_SerializeEntries:
   - m_GUID: cb92ced7c936e1d488319505859ec2f0
-    m_Address: Assets/APP/Localizations/Texts/Restoria_String_Localization Shared
-      Data.asset
+    m_Address: Assets/APP/Localizations/Texts/UI_Static/UI_Static Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf0aff9c2756f9047aad0e0967031dae
+    m_Address: Assets/APP/Localizations/Texts/UI_Artefact/UI_Artefact Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

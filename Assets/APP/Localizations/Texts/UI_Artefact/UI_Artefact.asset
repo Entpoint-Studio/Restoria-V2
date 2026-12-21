@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: UI_Artefact
+  m_EditorClassIdentifier: Unity.Localization.Editor::UnityEditor.Localization.StringTableCollection
+  m_SharedTableData: {fileID: 11400000, guid: cf0aff9c2756f9047aad0e0967031dae, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 24d6cfe7ee24e2b40b0bce6e9f62dc8a, type: 2}
+  - {fileID: 11400000, guid: 248b90a65bb069c479e62f1a0ac7fb38, type: 2}
+  m_Extensions:
+  - rid: 1115596873114845186
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds:
+    - rid: 1115596873114845186
+      type: {class: GoogleSheetsExtension, ns: UnityEditor.Localization.Plugins.Google, asm: Unity.Localization.Editor}
+      data:
+        m_Collection: {fileID: 11400000}
+        m_SheetsServiceProvider: {fileID: 11400000, guid: f166978d15444d74d807e285add8cb22, type: 2}
+        m_SpreadsheetId: 1lXQHuffKOHffNlUE8c5BKYYvaDaxu5YUxSj5OhP_OGc
+        m_SheetId: 1144384402
+        m_Columns:
+        - rid: 1115596873114845189
+        - rid: 1115596873114845188
+        - rid: 1115596873114845190
+        m_RemoveMissingPulledKeys: 1
+    - rid: 1115596873114845188
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: B
+        m_LocaleIdentifier:
+          m_Code: en-US
+        m_IncludeComments: 0
+    - rid: 1115596873114845189
+      type: {class: KeyColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: A
+    - rid: 1115596873114845190
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: C
+        m_LocaleIdentifier:
+          m_Code: id-ID
+        m_IncludeComments: 0

@@ -21,170 +21,26 @@ MonoBehaviour:
   stickyNoteTexts:
   - "Here\u2019s your next artifact, Nova. Another Indonesian one! Also, thanks for reconnecting me with Tara. I called her yesterday. Glad to hear she\u2019s doing better!"
   - "Do you know when she\u2019ll get out from hospital? We got carried away talking yesterday and I forgot to ask her that.\n\n-Ms. Maya"
-  infoSections:
-  - artefactInfos:
-    - title: 'Period:'
-      useSharedTitleKey: 1
-      description: Central Javanese period
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696079851520
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78570992635875330
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - title: 'Culture:'
-      useSharedTitleKey: 1
-      description: Indonesia (Java)
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457859
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78570992635875331
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - title: 'Medium:'
-      useSharedTitleKey: 1
-      description: Gold
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457861
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78570992635875332
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - title: 'Dimensions:'
-      useSharedTitleKey: 1
-      description: H. 6 3/4 in. (17.1 cm); Diam. 4 1/4 in. (10.8 cm)
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457863
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78570992635875333
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-    - title: 'Classification:'
-      useSharedTitleKey: 1
-      description: Metalwork
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457865
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78570992635875334
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-  - artefactInfos:
-    - title: 'Source:'
-      useSharedTitleKey: 1
-      description: The Metropolitan Museum of Art.
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78519696222457867
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: Restoria_String_Localization
-        m_TableEntryReference:
-          m_KeyId: 78570992635875335
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+  infoSections: []
   localizedItemName:
     m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
+      m_TableCollectionName: 
     m_TableEntryReference:
-      m_KeyId: 662504727777280
+      m_KeyId: 0
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   localizedItemDescription:
     m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
+      m_TableCollectionName: 
     m_TableEntryReference:
-      m_KeyId: 78570992631681033
+      m_KeyId: 0
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  localizedStickyNoteTexts:
-  - m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
-    m_TableEntryReference:
-      m_KeyId: 78570992635875328
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: Restoria_String_Localization
-    m_TableEntryReference:
-      m_KeyId: 78570992635875329
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
+  localizedStickyNoteTexts: []
   customGameplayBGM: 4
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: 85fab7291bb1e644ba52df88307e8821, type: 3}
   postRestorationPagePrefabs:
@@ -194,8 +50,7 @@ MonoBehaviour:
   - {fileID: 3115583987557316374, guid: 493c49dda07ac914e85ca289713af480, type: 3}
   - {fileID: 8884109989492254845, guid: a4fb43a3ee3540442883c5a241674fee, type: 3}
   unlockedByDefault: 0
-  unlockRequirements:
-  - {fileID: 11400000, guid: a3924d72a67c0455eb511e7925877898, type: 2}
+  unlockRequirements: []
   allowedToolTypes: 11
   artefactFragmentDatas:
   - prefab: {fileID: 6116740313426599018, guid: 7160a96b277fd4f8dad4104ea78bd8aa, type: 3}
