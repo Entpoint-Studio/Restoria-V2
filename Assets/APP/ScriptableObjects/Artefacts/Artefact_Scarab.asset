@@ -1,0 +1,226 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ecdad67285e4111b58296d98da9caa, type: 3}
+  m_Name: Artefact_Scarab
+  m_EditorClassIdentifier: 
+  baseData:
+    id: Artefact_Scarab
+    itemName: Winged Scarab Amulet
+    itemDescription: 'This winged scarab consists of three pieces: an actual scarab beetle and two separately made wings. The wings are not those of a beetle, but those of a bird, as is apparent by their shape and the indication of individual feathers. Each piece features several small holes that were used to fasten the winged scarab to the wrappings of a mummy. Winged scarabs, meant to guarantee the rebirth of the deceased, were very popular funerary amulets.'
+    itemIcon: {fileID: 21300000, guid: e9d3de414e2f6174aaf09ec0720bdcbd, type: 3}
+    exclude: 0
+  stickyNotes:
+  - text: "Hi, Nova! Glad to hear that you loved restoring the Kris. Also glad I remembered correctly that you\u2019re Indonesian! Hahaha."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710020
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - text: "Anyways, here\u2019s an Egyptian artifact for today. Sooo interesting how it\u2019s a super popular funerary amulet. I always liked how vibrant the blue in some Egyptian artifacts are... It\u2019s actually my favorite color!\n\n-Hannah"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710021
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  infoSections:
+  - artefactInfos:
+    - title: 'Period:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Late Period
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117568
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117595
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Date:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: "664\u2013332 BCE"
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117570
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117596
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Geography:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: From Egypt
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 61893615423488
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117597
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Faience
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117574
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117598
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: "Scarab (A): L. 3 \xD7 W. 2.4 \xD7 H. 1.3 cm (1 3/16 \xD7 15/16 \xD7 1/2 in.); Left Wing (B): L. 7.2 \xD7 W. 2 \xD7 Th. 0.6 cm (2 13/16 \xD7 13/16 \xD7 1/4 in.); Right Wing (C): L. 6.9 \xD7 W. 2 \xD7 Th. 0.5 cm (2 11/16 \xD7 13/16 \xD7 3/16 in.)"
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117576
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117599
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 
+      useSharedTitleKey: 0
+      useSharedDescriptionKey: 1
+      description: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: 
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 71813647699968
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  localizedItemName:
+    m_TableReference:
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+    m_TableEntryReference:
+      m_KeyId: 1163323117591
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedItemDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+    m_TableEntryReference:
+      m_KeyId: 1163323117592
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  customGameplayBGM: 5
+  preRestorationPagePrefab: {fileID: 8636906436748886089, guid: baf0f97423e7a6943b9110caf23df1b4, type: 3}
+  postRestorationPagePrefabs:
+  - {fileID: 8866635996392126511, guid: dc0a3121fb20bf6448a8f50eafe3ac94, type: 3}
+  - {fileID: 683276941396468826, guid: 1e3b5924764e35f4e8af318e205f75a1, type: 3}
+  - {fileID: 5872695661965174262, guid: 5ed9220d561394e47b805a7a04fe6965, type: 3}
+  - {fileID: 5872695661965174262, guid: 5b19435055fd334478c49754d08aa9ff, type: 3}
+  - {fileID: 5872695661965174262, guid: b93bf7403cf20b74dac5283fcf2a9ee7, type: 3}
+  unlockedByDefault: 0
+  unlockRequirements:
+  - {fileID: 11400000, guid: 438a20ec48c10f140a4418156d10a0cd, type: 2}
+  allowedToolTypes: 6
+  artefactFragmentDatas:
+  - prefab: {fileID: 53471993624062409, guid: 95bc42bef9ac249ec97aa4481504590f, type: 3}
+    spawnTransform:
+      rotation: {x: 0, y: -10.354, z: 0}
+      position: {x: -0.8199999, y: 0.805, z: 3.06}
+  - prefab: {fileID: 2925109091762957537, guid: 350fec65d1c714ec287dcb65a397ae4c, type: 3}
+    spawnTransform:
+      rotation: {x: 0, y: -18.556, z: 0}
+      position: {x: 1.57, y: 0.805, z: 3.19}
+  - prefab: {fileID: 2570862238850917623, guid: 723009185e4eb46ceb6d344b31b3036d, type: 3}
+    spawnTransform:
+      rotation: {x: 0, y: -12.307, z: 0}
+      position: {x: 0.52, y: 0.805, z: 3.14}
+  finalRotation: {x: 360, y: 180, z: 0}
+  finalScaleMultiplier: 1.25
+  clueTreshold: 85
+  zoomValue: 1.4
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,261 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ecdad67285e4111b58296d98da9caa, type: 3}
+  m_Name: Artefact_Taepyeongso
+  m_EditorClassIdentifier: Assembly-CSharp::ArtefactData
+  baseData:
+    id: Artefact_Taepyeongso
+    itemName: "Taepyeongso (\uD0DC\uD3C9\uC18C)"
+    itemDescription: 'The Taepyeongso, a double-reed instrument with a conical wood body and cup-shaped metal bell, finds its antecedents in Chinese and Middle Eastern wind instruments. Introduced to Korea in the 14th century during the Goryeo dynasty (918-1392), its piercings sounds accompanied vernacular and court processional music.
+
+
+      Description: conical wood tube incised with three lines near each end, seven fingerholes, one thumbhole, brass bell, narrow end covered by brass sleeve into which slips a brass staple composed of flat disc topped by stem for reed; hanging separately by a short chain attached to disc is another flat disc with a small hole in the center to fit over stem; a larger chain attaches staple to bell. (J. Kenneth Moore, 1981)'
+    itemIcon: {fileID: 21300000, guid: 6b7926869f3dd464d83d9fdd2437e258, type: 3}
+    exclude: 0
+  stickyNotes:
+  - text: Morning, Nova! Good job on restoring the winged scarab. I love how you brought back how bright and blue it originally is. So, so beautiful!
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710022
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - text: "Here\u2019s a Korean taepyeongso today. Reminds me of my granddaughter\u2019s music recital on culture day at school! She looked so adorable in Korean attire. I hope you have just as much fun with this one!\n\n-Hannah"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710023
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  infoSections:
+  - artefactInfos:
+    - title: 'Period:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Joseon dynasty (1392-1910)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117568
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117604
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Date:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: late 19th century
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117570
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117605
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Geography:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Korea
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 61893615423488
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 71379482710024
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Culture:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Korean
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117572
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 71379482710025
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Wood, metal, reed
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117574
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117607
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: "L. 16 1/2 \xD7 Bell Diam. 4 15/16 in. (41.9 \xD7 12.5 cm)"
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117576
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163327311872
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Classification:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Aerophone-Reed Vibrated-double reed
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117578
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163327311873
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 
+      useSharedTitleKey: 0
+      useSharedDescriptionKey: 1
+      description: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: 
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 71813647699968
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  localizedItemName:
+    m_TableReference:
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+    m_TableEntryReference:
+      m_KeyId: 1163323117602
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedItemDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+    m_TableEntryReference:
+      m_KeyId: 1163323117603
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  customGameplayBGM: 0
+  preRestorationPagePrefab: {fileID: 8636906436748886089, guid: b6105dcc28542b840b3a68c312b8253d, type: 3}
+  postRestorationPagePrefabs:
+  - {fileID: 8866635996392126511, guid: 0fc9ecfcf818fb141b3d3638ad598af8, type: 3}
+  - {fileID: 683276941396468826, guid: 65e629b3db73fe349858222236d7363c, type: 3}
+  - {fileID: 5872695661965174262, guid: c4beca483df8d7846bdbe57bfa26c6e1, type: 3}
+  - {fileID: 5872695661965174262, guid: 653c9914fdcd8e745a03f86973a8d022, type: 3}
+  - {fileID: 5872695661965174262, guid: 2b1f7e3303fc8e2498d031e35afc2d1d, type: 3}
+  unlockedByDefault: 0
+  unlockRequirements:
+  - {fileID: 11400000, guid: a3924d72a67c0455eb511e7925877898, type: 2}
+  allowedToolTypes: 0
+  artefactFragmentDatas: []
+  finalRotation: {x: 0, y: 0, z: 0}
+  finalScaleMultiplier: 0
+  clueTreshold: 0
+  zoomValue: 0
+  references:
+    version: 2
+    RefIds: []

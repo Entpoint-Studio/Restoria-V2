@@ -1,0 +1,244 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ecdad67285e4111b58296d98da9caa, type: 3}
+  m_Name: Artefact_Keris
+  m_EditorClassIdentifier: Assembly-CSharp::ArtefactData
+  baseData:
+    id: Artefact_Keris
+    itemName: Kris
+    itemDescription: "The kris, with its sinuous, snakelike blade, is the most characteristic weapon of Indonesia. Considered from early times to be imbued with great spiritual power, it is still an integral part of Indonesian culture. \n\nFigural kris hilts are associated in particular with Bali, where the traditions of Hindu art continued uninterrupted despite the influence of Islam, and with nearby eastern Java. \n\nAlthough the identity of some hilt figures is uncertain, many appear to be inspired by characters and episodes from the M\u0101h\u0101bharata and the R\u0101m\u0101yana. The profound impact of these great literary epics on Indonesian life, from as early as the tenth century until the present day, cannot be overestimated. \n\nThe finely carved wood hilt of this kris has been thought to represent Krishna, an immensely popular Hindu god and a key figure in the M\u0101h\u0101bharata. It seems more likely, however, that it depicts Krishna's companion Arjuna, prince of the P\u0101ndava family and the most renowned epic character in Indonesia."
+    itemIcon: {fileID: 21300000, guid: b85b78e13cb888d469a9c0e0a9a5df4a, type: 3}
+    exclude: 0
+  stickyNotes:
+  - text: "Good morning, Nova. Good job on the coin! I knew I didn\u2019t make a mistake pestering everyone involved to choose you during the hiring process. I can feel something so different and genuine about your love for conservation."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710017
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - text: "Here\u2019s your next one, a Kris. Aren\u2019t you Indonesian, Nova? Or have Indonesian descent? I hope I remember correctly, because I assigned this one to you because you mentioned how much you love your Indonesian heritage. I hope you enjoy this one!\n -Hannah"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710018
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  infoSections:
+  - artefactInfos:
+    - title: 'Date:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: "18th\u201319th century"
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117570
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117585
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Geography:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Bali
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 61893615423488
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117586
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Culture:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Balinese
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117572
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 71379482710019
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Medium:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Steel, silver, wood
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117574
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117587
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Dimensions:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: L. 17 5/8 in. (44.7 cm); W. 3 1/2 in. (8.9 cm); Wt. 6.7 oz. (189.9 g)
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117576
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117588
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+    - title: 'Classification:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Krisses
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117578
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 1163323117589
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  - artefactInfos:
+    - title: 
+      useSharedTitleKey: 0
+      useSharedDescriptionKey: 1
+      description: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: 
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 71813647699968
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+  localizedItemName:
+    m_TableReference:
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+    m_TableEntryReference:
+      m_KeyId: 1163323117581
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedItemDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+    m_TableEntryReference:
+      m_KeyId: 1163323117582
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  customGameplayBGM: 4
+  preRestorationPagePrefab: {fileID: 8636906436748886089, guid: 59d4cec8c38bc594ea457d5bb96c16c0, type: 3}
+  postRestorationPagePrefabs:
+  - {fileID: 8866635996392126511, guid: 0afd9824e5cbe134297ab0337b6d9c9b, type: 3}
+  - {fileID: 1276153152542897931, guid: d2efc443c93336d44b66fe79f0d29271, type: 3}
+  - {fileID: 7203347928531482933, guid: 67d4abb6cfb00b7449275cfe23dc52f7, type: 3}
+  - {fileID: 497317661898031955, guid: 17cdfab885eec074aaf2c521375bee62, type: 3}
+  - {fileID: 8860704531968068566, guid: 522db946c27dec94baa07d8c3f3b9184, type: 3}
+  unlockedByDefault: 0
+  unlockRequirements:
+  - {fileID: 11400000, guid: be5bcc866d7c24e92a67ef37e57beff7, type: 2}
+  allowedToolTypes: 3
+  artefactFragmentDatas:
+  - prefab: {fileID: 9222601886007199220, guid: 383b32101bd7a4180937c944993fb254, type: 3}
+    spawnTransform:
+      rotation: {x: 0, y: 72.334, z: 0}
+      position: {x: 0.73, y: 0.84, z: 2.95}
+  - prefab: {fileID: 7792939907070384339, guid: 6ec2462fd5ab64e4da615561e5d8ec56, type: 3}
+    spawnTransform:
+      rotation: {x: 0, y: 72.334, z: 0}
+      position: {x: -0.91, y: 0.8399999, z: 2.74}
+  finalRotation: {x: 345, y: 70, z: 175}
+  finalScaleMultiplier: 0
+  clueTreshold: 80
+  zoomValue: 1.28
+  references:
+    version: 2
+    RefIds: []

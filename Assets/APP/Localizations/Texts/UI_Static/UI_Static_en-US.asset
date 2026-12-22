@@ -1,0 +1,359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Static_en-US
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: cb92ced7c936e1d488319505859ec2f0, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 560681324544
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 563277598720
+    m_Localized: New Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 564934348800
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 566884700160
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595376737751040
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595483675725824
+    m_Localized: Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595613241970688
+    m_Localized: Background Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595838270574592
+    m_Localized: Sound Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613522156687360
+    m_Localized: Reset Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614080221417472
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 621278116843520
+    m_Localized: Let's Restore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623313050537984
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623576838705152
+    m_Localized: Wishlist Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623666726834176
+    m_Localized: Join Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623783311708160
+    m_Localized: Follow Us
+    m_Metadata:
+      m_Items: []
+  - m_Id: 624123373293568
+    m_Localized: Thank you for restoring the artifact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 624517835001856
+    m_Localized: Come back anytime to continue restoring the artifact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 626313739505664
+    m_Localized: Are you sure you want to start a new game?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 626544380088320
+    m_Localized: Your progress will be reset and cannot be recovered.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 626889151877120
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 632810972254208
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 661833643331584
+    m_Localized: Paperweight in the shape of a horse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 662376306577408
+    m_Localized: Jar with Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 662504727777280
+    m_Localized: Kendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 670290119364608
+    m_Localized: Replay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 670376157122560
+    m_Localized: Continue Story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 671280864301056
+    m_Localized: Peel off the sticky note...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 671435663478784
+    m_Localized: Open the box and start restore...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684852990316544
+    m_Localized: 'To-do List:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 689846674132992
+    m_Localized: Remove Dust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 689932682530816
+    m_Localized: Scrub Off Mud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690033010282496
+    m_Localized: Reassembling Artifacts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690839084208128
+    m_Localized: to zoom in/out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690751289036800
+    m_Localized: Scroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690784596004864
+    m_Localized: Hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691354648055808
+    m_Localized: to grab & cleaning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691615315660800
+    m_Localized: to rotate artifact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692064299126784
+    m_Localized: Wrap Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692417103007744
+    m_Localized: ~ Restoration Complete ~
+    m_Metadata:
+      m_Items: []
+  - m_Id: 693192948584448
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 693439103897600
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 693643894984704
+    m_Localized: Back to Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694035294851072
+    m_Localized: Are you sure you want to exit?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694091263643648
+    m_Localized: You progress will not be saved and the game starts  from the beginning again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698589835038720
+    m_Localized: Unboxing Artefact...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698550941257728
+    m_Localized: Returning to Menu...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698510105513984
+    m_Localized: Displaying Artefact...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720976676786176
+    m_Localized: Drag artefact to the center for inspection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721210291130368
+    m_Localized: Use the mouse wheel to Zoom in/out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721439744724992
+    m_Localized: Hold right click and rotate the mouse around to rotate the Coin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721534246588416
+    m_Localized: Select the brush, then hold and drag across the artifact to clean it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721780603228160
+    m_Localized: Select the chisel, then tap the dirt repeatedly to remove it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721970382901248
+    m_Localized: Press "Tab" to find the remaining dust.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722369328320512
+    m_Localized: "Nice work. The artifact is ready for display in the museum.\\nYou can tap <b>Wrap Up</b> in the bottom-right to finish, or keep restoring until it\u2019s perfect."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2027892690116608
+    m_Localized: Drag each piece to the correct spot to reassemble the artifact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2027892694310912
+    m_Localized: Hold a piece to detach it from the artifact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9730903877488640
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9752920672571392
+    m_Localized: Hint On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753015136686080
+    m_Localized: Hint Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897090187071488
+    m_Localized: Drag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897175025258496
+    m_Localized: Pinch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897869581029376
+    m_Localized: to zoom or rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897974782562304
+    m_Localized: to use tools & move artifact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11898174888611840
+    m_Localized: Artifact to separate pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11917221072080896
+    m_Localized: Pinch the artifact with two fingers to zoom in or out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11917584206532608
+    m_Localized: Drag with two fingers to rotate the artifact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11917800712310784
+    m_Localized: Drag the Brush from the bottom-right corner, then move it across the artifact to remove the dust.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11918021454336000
+    m_Localized: Drag the Chisel from the bottom-right corner, then move it across the artifact to remove the mud.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11919552463376384
+    m_Localized: Hint Mode is now unlocked. Tap the toggle button in the top-right corner\nto switch to UV View and spot hidden dust more easily.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11919898854166528
+    m_Localized: "Nice work. The artifact is ready for display in the museum.\\nYou can tap <b>Wrap Up</b> in the top-right to finish, or keep restoring until it\u2019s perfect."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11920289440337920
+    m_Localized: Drag each piece to the correct spot to assemble the artifact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11921232164687872
+    m_Localized: Hold a piece to detach it from the artifact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27588052347392000
+    m_Localized: Next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27588092256194560
+    m_Localized: Previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28608384751505408
+    m_Localized: Thank you for Restoring the Artifact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28608466515267584
+    m_Localized: "Stay tuned for the \nfull version of Restoria!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28608507481034752
+    m_Localized: Join the Discord Comunity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28608569686757376
+    m_Localized: 'Check out our socials! '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28626490194530304
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49636632817963008
+    m_Localized: Check the clipboard in the bottom-left corner for your restoration progress.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49996563693834240
+    m_Localized: 'Tip: Click the clipboard if you forget the controls.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51116466513514496
+    m_Localized: 'Tip: Hover over the clipboard if you forget the controls.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78655312415297536
+    m_Localized: UV Mode Activated!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78655395059863552
+    m_Localized: "UV light is ready to help you find hidden dust. hold <sprite=0> \u201CTab\u201D to use. "
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

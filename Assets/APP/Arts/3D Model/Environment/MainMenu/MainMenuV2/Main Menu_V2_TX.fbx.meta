@@ -1,0 +1,609 @@
+fileFormatVersion: 2
+guid: 2b376d9bee2a44544866ae456bc13073
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Auguste_TX
+    second: {fileID: 2100000, guid: 6a226a3e61efdf6499021b8d0347c363, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Base Museum
+    second: {fileID: 2100000, guid: 757fcb457c7b2f240b8a00b3ade179bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glass
+    second: {fileID: 2100000, guid: aa771b00eb00b344e926ef8cecf238c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gold
+    second: {fileID: 2100000, guid: bb7fbbd765482f146aadc76bf062d02f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jar_With_Dragon_TX
+    second: {fileID: 2100000, guid: 2edabb260e98fb9499823ae23bad59f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Komokwa_TX
+    second: {fileID: 2100000, guid: 6c6bca7138729b74aa14afdcce35698f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Leather_cup_TX
+    second: {fileID: 2100000, guid: 3f9b5726f4eab0b43b626327b49235d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Magnolia_Vase_TX
+    second: {fileID: 2100000, guid: 7331ac41e92fd5f47938898552ce5a9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Padestal
+    second: {fileID: 2100000, guid: 680e844ce039e444ab878b4f36b070df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pedestal_Emperor
+    second: {fileID: 2100000, guid: 07e3a80723a9dca48a9d998cd56150c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Phiale_TX
+    second: {fileID: 2100000, guid: 20b11edcfb0055c4eaa1a0e9a01fdd64, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Taepyeongso_TX
+    second: {fileID: 2100000, guid: c85ef9d026b31fd4eb0b541ae79c5815, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Teapot_TX
+    second: {fileID: 2100000, guid: e5e125d817d24604aae9a99ccbc6b06b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WallPainting
+    second: {fileID: 2100000, guid: 83219768f21810d4ca66f6ed2b3e7ca6, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Auguste_BaseColor
+    second: {fileID: 2800000, guid: 93f47c4c2a774c64fab812bdf49c7950, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Auguste_Normal
+    second: {fileID: 2800000, guid: 808210f1e1470754b9d0a48a7709d7ce, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Auguste_Roughness
+    second: {fileID: 2800000, guid: 365c715b8e592b948bb89e8347be3bde, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BaseColor_Teapot
+    second: {fileID: 2800000, guid: ef67838f151c04242b3a15e75a2e5d9d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jar_With_Dragon_Crack_V3_JWD_Clean_BaseColor.1001
+    second: {fileID: 2800000, guid: ae910b967471dcc478b79ddb61c69d83, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jar_With_Dragon_Crack_V3_JWD_Clean_Metallic.1001
+    second: {fileID: 2800000, guid: e9ab3f838a21eb04abd63f5cc3dda41c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jar_With_Dragon_Crack_V3_JWD_Clean_Normal.1001
+    second: {fileID: 2800000, guid: 1692a644ff49e544dae55c71eb2ce194, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jar_With_Dragon_Crack_V3_JWD_Clean_Roughness.1001
+    second: {fileID: 2800000, guid: 38b7ecbdb2701944ca734314fa807384, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Kendi_Gold_Clean_BaseColor.1001
+    second: {fileID: 2800000, guid: 95afe684012898b4d915a16c9a93be74, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Kendi_Gold_Clean_Metallic.1001
+    second: {fileID: 2800000, guid: 64b1aa227f3ae56458862bce10b98e5c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Kendi_Gold_Clean_Normal.1001
+    second: {fileID: 2800000, guid: 332da52d216e99944ac133631a0d9831, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Kendi_Gold_Clean_Roughness.1001
+    second: {fileID: 2800000, guid: 0a4610ccadca0374fb1e1d7ff8a38f65, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Komokwa_Mask_Komokwa_TX_BaseColor.1001
+    second: {fileID: 2800000, guid: d990d359e243dc64485002ab22d1b235, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Komokwa_Mask_Komokwa_TX_Metallic.1001
+    second: {fileID: 2800000, guid: 81643c1463a440e4d97d78ac60e568bb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Komokwa_Mask_Komokwa_TX_Normal.1001
+    second: {fileID: 2800000, guid: ce422340ce9d38044853cd38b336f3c3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Komokwa_Mask_Komokwa_TX_Roughness.1001
+    second: {fileID: 2800000, guid: 6515f2416b47a52458fa9f2c57aed1ca, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Magnolia_Vase_Topo_MagnoliaVase_Clean_BaseColor.1001
+    second: {fileID: 2800000, guid: c3294610dd322254fb7f3cf2aa002e86, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Magnolia_Vase_Topo_MagnoliaVase_Clean_Metallic.1001
+    second: {fileID: 2800000, guid: 471adb1b83c4b834ebf498bb1a1604c0, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Magnolia_Vase_Topo_MagnoliaVase_Clean_Normal.1001
+    second: {fileID: 2800000, guid: 7b1539883bb33bb42bef6aed9c57e1bf, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Magnolia_Vase_Topo_MagnoliaVase_Clean_Roughness.1001
+    second: {fileID: 2800000, guid: f6748c63980731240a00909b96f4abf2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_Base Museum_BaseColor.1001
+    second: {fileID: 2800000, guid: 1583b7ff81d25b44da4cec563c9917d6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_Base Museum_Emissive.1001
+    second: {fileID: 2800000, guid: ba0a5a44fd1440348886ff769ff661fa, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_Base Museum_Normal.1001
+    second: {fileID: 2800000, guid: f372a94cbf660cd4c8cf8c09ef832ea3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_Base Museum_Roughness.1001
+    second: {fileID: 2800000, guid: 2e92b7c46e0262b45aa4f33c5c07ec5d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_Padestal_BaseColor.1001
+    second: {fileID: 2800000, guid: 209aede186482c34db65ae07f7919a84, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_Padestal_Normal.1001
+    second: {fileID: 2800000, guid: b0a961219e4d214408b473a177c78523, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_Padestal_Roughness.1001
+    second: {fileID: 2800000, guid: f7dfcf6114aaa94479d18aece078715b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_WallPainting_BaseColor.1001
+    second: {fileID: 2800000, guid: 4881024dc6cdd9b4cae43a1e36c00543, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_WallPainting_Normal.1001
+    second: {fileID: 2800000, guid: bf6b111a2dc5f6e48b2cb9712ec83671, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Main Menu_WallPainting_Roughness.1001
+    second: {fileID: 2800000, guid: 870f9e32603a7b448814aaaa1437ca16, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Metallic_Teapot
+    second: {fileID: 2800000, guid: 3c37ddb4c7630b64596f91293dc9ad36, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Normal_Teapot
+    second: {fileID: 2800000, guid: 92de09eba61422f4bab117ccab3deb84, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Roughness_Teapot
+    second: {fileID: 2800000, guid: 6f994d00ad5a99448a7eb0dc756b0f7d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Shoe_Cup_Leather_cup_TX_BaseColor.1001
+    second: {fileID: 2800000, guid: bd03b047e6ed7e14eb5f6683d80f988d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Shoe_Cup_Leather_cup_TX_Metallic.1001
+    second: {fileID: 2800000, guid: cf281a3bc05cd09448c01dc7f529d718, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Shoe_Cup_Leather_cup_TX_Normal.1001
+    second: {fileID: 2800000, guid: b77c59c104f009f40ac08201d4571daf, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Shoe_Cup_Leather_cup_TX_Roughness.1001
+    second: {fileID: 2800000, guid: eff9ae8711e0e7a42b0a1f1ab1f07417, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Taepyeongso_Taepyeongso_Clean_TX_BaseColor.1001
+    second: {fileID: 2800000, guid: 690e1172089244c4bb3c52a4c6f91011, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Taepyeongso_Taepyeongso_Clean_TX_Metallic.1001
+    second: {fileID: 2800000, guid: 8e7d36c937d8bb047a60ee7a7cb8f45a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Taepyeongso_Taepyeongso_Clean_TX_Normal.1001
+    second: {fileID: 2800000, guid: 360ba568ce77a074b8eea606e1888581, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Taepyeongso_Taepyeongso_Clean_TX_Roughness.1001
+    second: {fileID: 2800000, guid: cdece902340be544abc7378b332d0d4c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Terracotta_Phiale_Phiale_Clean_TX_BaseColor.1001
+    second: {fileID: 2800000, guid: b22b4e0b4e3999841aeb55728a2d59c4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Terracotta_Phiale_Phiale_Clean_TX_Normal.1001
+    second: {fileID: 2800000, guid: f4ca3dbcb231e7643847db864565e66d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Terracotta_Phiale_Phiale_Clean_TX_Roughness.1001
+    second: {fileID: 2800000, guid: 98ea2f38e889deb46aba780b201b4ed4, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Kendi|KendiAction
+      takeName: Kendi|KendiAction
+      internalID: 2597353734152123728
+      firstFrame: 0
+      lastFrame: 59
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Komokwa_Mask|KendiAction
+      takeName: Komokwa_Mask|KendiAction
+      internalID: 7368743296634292284
+      firstFrame: 0
+      lastFrame: 59
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Magnolia_Vase|KendiAction
+      takeName: Magnolia_Vase|KendiAction
+      internalID: -3548891282633733421
+      firstFrame: 0
+      lastFrame: 59
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Shoe Cup|KendiAction
+      takeName: Shoe Cup|KendiAction
+      internalID: -6418032362207050337
+      firstFrame: 0
+      lastFrame: 59
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Taepyeongso|KendiAction
+      takeName: Taepyeongso|KendiAction
+      internalID: -807955710896735131
+      firstFrame: 0
+      lastFrame: 59
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Teapot_UK|KendiAction
+      takeName: Teapot_UK|KendiAction
+      internalID: 2686268477084828183
+      firstFrame: 0
+      lastFrame: 59
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Terracotta_Phiale|KendiAction
+      takeName: Terracotta_Phiale|KendiAction
+      internalID: -8361704603937913982
+      firstFrame: 0
+      lastFrame: 59
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 2
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 0
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

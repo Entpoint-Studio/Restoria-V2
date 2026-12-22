@@ -1,8 +1,6 @@
 ﻿<Solution>
   <Project Path="MoreMountains.Tools.csproj" />
-  <Project Path="BuildReportTool.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="BetterHierarchy.csproj" />
   <Project Path="MoreMountains.Tools.Editor.csproj" />
   <Project Path="AppModuleCommon.Editor.csproj" />
   <Project Path="MoreMountains.InventoryEngine.csproj" />
@@ -11,12 +9,12 @@
   <Project Path="MoreMountains.Interface.csproj" />
   <Project Path="VContainer.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
-  <Project Path="Assembly-CSharp-firstpass.csproj" />
-  <Project Path="BetterHierarchyDemoScripts.csproj" />
+  <Project Path="DOTween.Modules.csproj" />
   <Project Path="MoreMountains.InventoryEngine.Editor.csproj" />
   <Project Path="AppModuleSoundSystem.Editor.csproj" />
   <Project Path="AppModuleSavingSystem.csproj" />
   <Project Path="VContainer.Editor.csproj" />
+  <Project Path="SavingSystemEditor.csproj" />
   <Project Path="AppModuleSoundSystem.csproj" />
   <Project Path="SimpleJSON.csproj" />
   <Project Path="MoreMountains.Interface.Editor.csproj" />

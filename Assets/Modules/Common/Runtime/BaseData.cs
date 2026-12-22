@@ -23,4 +23,14 @@ public class BaseData
     {
         id = newId;
     }
+
+    public void SetName(string newName)
+    {
+        itemName = newName;
+    }
+
+    public void SetDescription(string newDescription)
+    {
+        itemDescription = newDescription;
+    }
 }

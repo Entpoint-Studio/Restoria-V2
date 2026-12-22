@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0c38fe8abc65764ca5574e6fd976589, type: 3}
+  m_Name: GlobalGameConfig
+  m_EditorClassIdentifier: Assembly-CSharp::GameConfigData
+  scrollSensitivity: 10
+  rotateSensitivity: 0.2
+  dragThreshold: 25
+  holdDelay: 0.2
+  holdDuration: 0.5
+  holdMoveTolerance: 5
+  socketSnapDistance: 2
+  emptySlotDistance: 1
+  recenterAnimDuration: 0.5
+  inspectionMinDistance: 2
+  inspectionZoomSpeed: 15
+  inspectionSmoothTime: 0.15
+  inspectionResetDuration: 1
+  inspectionPinchSensitivity: 1
+  toolTipOffset: 235
+  autoSaveCooldown: 1
+  minLoadingScreenDuration: 2
+  bgmFadeDuration: 2
+  tutorialItemId: Artefact_Coin
+  tutorialSecondItemId: Artefact_Keris
+  displayArtefactString:
+    m_TableReference:
+      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+    m_TableEntryReference:
+      m_KeyId: 698510105513984
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  returnToMenuString:
+    m_TableReference:
+      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+    m_TableEntryReference:
+      m_KeyId: 698550941257728
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  unboxingArtefactString:
+    m_TableReference:
+      m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
+    m_TableEntryReference:
+      m_KeyId: 698589835038720
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  steamURL: 
+  discordURL: https://discord.gg/2yy7k77TTP
+  instagramURL: https://www.instagram.com/restoria.game/
+  references:
+    version: 2
+    RefIds: []

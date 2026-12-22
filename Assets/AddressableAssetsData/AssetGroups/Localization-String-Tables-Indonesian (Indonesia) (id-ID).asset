@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-Indonesian (Indonesia) (id-ID)
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-String-Tables-Indonesian (Indonesia) (id-ID)
+  m_GUID: ec945a4478dc3384b93467027cedec11
+  m_SerializeEntries:
+  - m_GUID: 248b90a65bb069c479e62f1a0ac7fb38
+    m_Address: UI_Artefact_id-ID
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id-ID
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b78f92c34285d848bc08ab12b637869
+    m_Address: UI_Static_id-ID
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id-ID
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 37c954ff4ac1fbe46b2e19dc8e5e8b04, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 797e27e903ffc84479b529ca94055ad9, type: 2}
+    - {fileID: 11400000, guid: 5b375a68c1c90944786dac78931919e6, type: 2}

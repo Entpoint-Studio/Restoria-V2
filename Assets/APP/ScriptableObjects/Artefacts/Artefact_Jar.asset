@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ecdad67285e4111b58296d98da9caa, type: 3}
+  m_Name: Artefact_Jar
+  m_EditorClassIdentifier: 
+  baseData:
+    id: Artefact_Jar
+    itemName: Jar with Dragon
+    itemDescription: Ming dynasty imperial porcelain jar from Jingdezhen, dated to the Xuande reign by an inscription on its shoulder; a dragon flies through clouds, and the monster masks on the neck may come from the kirtimukha motif.
+    itemIcon: {fileID: 21300000, guid: 9c2d16b02c88bd845b9bd5f6ea312d43, type: 3}
+    exclude: 1
+  stickyNoteTexts:
+  - "A big artifact today! If I remember correctly, Tara should be out of hospital now, isn\u2019t she? I hope she\u2019ll have good recovery time at home."
+  - "And here\u2019s your artifact for today! a beautiful jar, I believe, it just needs good care. I know you can restore this one too, like everything you\u2019ve successfully restored before.\n\n-Ms. Maya"
+  stickyNotes:
+  - text: "A big artifact today! If I remember correctly, Tara should be out of hospital now, isn\u2019t she? I hope she\u2019ll have good recovery time at home."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - text: "And here\u2019s your artifact for today! a beautiful jar, I believe, it just needs good care. I know you can restore this one too, like everything you\u2019ve successfully restored before.\n\n-Ms. Maya"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  infoSections: []
+  localizedItemName:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedItemDescription:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedStickyNoteTexts: []
+  customGameplayBGM: 3
+  preRestorationPagePrefab: {fileID: 8636906436748886089, guid: dae117185661d894b99eb5e4524ba49b, type: 3}
+  postRestorationPagePrefabs:
+  - {fileID: 9082852065344812496, guid: 3aa84896d2cef6f4895b5e339bf4784b, type: 3}
+  - {fileID: 6966637530497812873, guid: 2fb662479feeb0f4083e29997c6f4107, type: 3}
+  - {fileID: 7983809961152370281, guid: 5a239316650ecf54289e8f08b2db95de, type: 3}
+  - {fileID: 6803005672757313535, guid: d7e16f1c251da194c95dec7186c9389d, type: 3}
+  - {fileID: 3136208152901961810, guid: 55a7574c50718594dbd226ff2bb5f639, type: 3}
+  unlockedByDefault: 0
+  unlockRequirements: []
+  allowedToolTypes: 11
+  artefactFragmentDatas:
+  - prefab: {fileID: 7039195393670596243, guid: 6781f9a25090242b68110397376fdf36, type: 3}
+    spawnTransform:
+      rotation: {x: 28.243, y: 1.889, z: 39.599}
+      position: {x: 1.9, y: 1.14, z: 3.3}
+  - prefab: {fileID: 6601395531800254230, guid: ed45e9c4544d24c8ab43da0bd66af490, type: 3}
+    spawnTransform:
+      rotation: {x: 0, y: 16.254, z: 0}
+      position: {x: -0.11, y: 1.34, z: 3.15}
+  - prefab: {fileID: 5819122582146555224, guid: 47714516a7b58474f81f14b613e15381, type: 3}
+    spawnTransform:
+      rotation: {x: 36.293, y: 120.495, z: 65.398}
+      position: {x: -2.45, y: 1.12, z: 3.19}
+  finalRotation: {x: 80, y: 0, z: 0}
+  finalScaleMultiplier: 0.85
+  clueTreshold: 75
+  zoomValue: 2
+  references:
+    version: 2
+    RefIds: []
