@@ -202,7 +202,7 @@ public class JournalController : MonoBehaviour
             if (currentData.PreRestorationPagePrefab != null)
             {
                 JournalPageAnimator prePage = Instantiate(currentData.PreRestorationPagePrefab, leftPageContainer);
-                prePage.InjectTexts(currentData.LocalizedStickyNoteTexts);
+                prePage.InjectTexts(currentData.StickyNotes);
                 spreads.Add(new JournalSpread { leftPage = prePage });
             }
         }
@@ -213,7 +213,7 @@ public class JournalController : MonoBehaviour
             if (currentData.PreRestorationPagePrefab != null)
             {
                 JournalPageAnimator prePage = Instantiate(currentData.PreRestorationPagePrefab, leftPageContainer);
-                prePage.InjectTexts(currentData.LocalizedStickyNoteTexts);
+                prePage.InjectTexts(currentData.StickyNotes);
                 spread0.leftPage = prePage;
             }
 

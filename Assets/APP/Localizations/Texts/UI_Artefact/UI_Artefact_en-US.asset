@@ -26,14 +26,6 @@ MonoBehaviour:
     m_Localized: "The characters on this coin exhibit Emperor Huizong\u2019s distinctive calligraphic style, known as \u201Cslender gold\u201D because it resembled finely spun filaments of the precious metal. Huizong made an effort to present himself as a man of cultivated tastes through various means. His writings were often carved in stone or metal, as here, and circulated widely among the public."
     m_Metadata:
       m_Items: []
-  - m_Id: 1163318923265
-    m_Localized: "Hi Nova! Welcome to The Grand Museum. We are delighted to have such passionate young talents! Love the excitement you showed during our onboarding. Can\u2019t wait to see your work here."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163318923266
-    m_Localized: Your first artifact would be this coin from China. A small, valuable artifact. I hope this can ease your way into your journey in this museum, Nova! Please let me know if you need anything :) And please just call me Hannah! Being called by my last name makes me feel old and distant... (Hannah)
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117568
     m_Localized: 'Period:'
     m_Metadata:
@@ -82,10 +74,6 @@ MonoBehaviour:
     m_Localized: Coins
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117580
-    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117581
     m_Localized: Kris
     m_Metadata:
@@ -94,20 +82,12 @@ MonoBehaviour:
     m_Localized: "The kris, with its sinuous, snakelike blade, is the most characteristic weapon of Indonesia. Considered from early times to be imbued with great spiritual power, it is still an integral part of Indonesian culture. \n\nFigural kris hilts are associated in particular with Bali, where the traditions of Hindu art continued uninterrupted despite the influence of Islam, and with nearby eastern Java. \n\nAlthough the identity of some hilt figures is uncertain, many appear to be inspired by characters and episodes from the M\u0101h\u0101bharata and the R\u0101m\u0101yana. The profound impact of these great literary epics on Indonesian life, from as early as the tenth century until the present day, cannot be overestimated. \n\nThe finely carved wood hilt of this kris has been thought to represent Krishna, an immensely popular Hindu god and a key figure in the M\u0101h\u0101bharata. It seems more likely, however, that it depicts Krishna's companion Arjuna, prince of the P\u0101ndava family and the most renowned epic character in Indonesia."
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117583
-    m_Localized: "Good morning, Nova. Good job on the coin! I knew I didn\u2019t make a mistake pestering everyone involved to choose you during the hiring process. I can feel something so different and genuine about your love for conservation."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117584
-    m_Localized: "Here\u2019s your next one, a Kris. Aren\u2019t you Indonesian, Nova? Or have Indonesian descent? I hope I remember correctly, because I assigned this one to you because you mentioned how much you love your Indonesian heritage. I hope you enjoy this one!\n -Hannah"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117585
     m_Localized: "18th\u201319th century"
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117586
-    m_Localized: Balinese
+    m_Localized: Bali
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117587
@@ -122,24 +102,12 @@ MonoBehaviour:
     m_Localized: Krisses
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117590
-    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117591
     m_Localized: Winged Scarab Amulet
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117592
     m_Localized: 'This winged scarab consists of three pieces: an actual scarab beetle and two separately made wings. The wings are not those of a beetle, but those of a bird, as is apparent by their shape and the indication of individual feathers. Each piece features several small holes that were used to fasten the winged scarab to the wrappings of a mummy. Winged scarabs, meant to guarantee the rebirth of the deceased, were very popular funerary amulets.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117593
-    m_Localized: "Hi, Nova! Glad to hear that you loved restoring the Kris. Also glad I remembered correctly that you\u2019re Indonesian! Hahaha."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117594
-    m_Localized: "Anyways, here\u2019s an Egyptian artifact for today. Sooo interesting how it\u2019s a super popular funerary amulet. I always liked how vibrant the blue in some Egyptian artifacts are... It\u2019s actually my favorite color!\n\n-Hannah"
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117595
@@ -162,14 +130,6 @@ MonoBehaviour:
     m_Localized: "Scarab (A): L. 3 \xD7 W. 2.4 \xD7 H. 1.3 cm (1 3/16 \xD7 15/16 \xD7 1/2 in.); Left Wing (B): L. 7.2 \xD7 W. 2 \xD7 Th. 0.6 cm (2 13/16 \xD7 13/16 \xD7 1/4 in.); Right Wing (C): L. 6.9 \xD7 W. 2 \xD7 Th. 0.5 cm (2 11/16 \xD7 13/16 \xD7 3/16 in.)"
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117600
-    m_Localized: Aerophone-Reed Vibrated-double reed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117601
-    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117602
     m_Localized: "Taepyeongso (\uD0DC\uD3C9\uC18C)"
     m_Metadata:
@@ -189,8 +149,8 @@ MonoBehaviour:
     m_Localized: late 19th century
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117606
-    m_Localized: Korean
+  - m_Id: 71813647699968
+    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117607
@@ -203,10 +163,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1163327311873
     m_Localized: Aerophone-Reed Vibrated-double reed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163327311874
-    m_Localized: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281152
@@ -361,12 +317,52 @@ MonoBehaviour:
     m_Localized: "So I spent the whole Saturday preparing a display for every single dinosaur thing I had. When only 2 people showed up to my exhibition, I was heartbroken. Especially because I just saw how loudly everyone applauded for Stella\u2019s music performance. All little Nova could think of was, \u201CWhy aren\u2019t they excited for what I like to do too?\u201D"
     m_Metadata:
       m_Items: []
-  - m_Id: 57827971698688
+  - m_Id: 61893615423488
+    m_Localized: 'Geography:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379478515712
+    m_Localized: "Hi Nova! Welcome to The Grand Museum. We are delighted to have such passionate young talents! Love the excitement you showed during our onboarding. Can\u2019t wait to see your work here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710016
+    m_Localized: Your first artifact would be this coin from China. A small, valuable artifact. I hope this can ease your way into your journey in this museum, Nova! Please let me know if you need anything :) And please just call me Hannah! Being called by my last name makes me feel old and distant... (Hannah)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710017
+    m_Localized: "Good morning, Nova. Good job on the coin! I knew I didn\u2019t make a mistake pestering everyone involved to choose you during the hiring process. I can feel something so different and genuine about your love for conservation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710018
+    m_Localized: "Here\u2019s your next one, a Kris. Aren\u2019t you Indonesian, Nova? Or have Indonesian descent? I hope I remember correctly, because I assigned this one to you because you mentioned how much you love your Indonesian heritage. I hope you enjoy this one!\n -Hannah"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710019
+    m_Localized: Balinese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710020
+    m_Localized: "Hi, Nova! Glad to hear that you loved restoring the Kris. Also glad I remembered correctly that you\u2019re Indonesian! Hahaha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710021
+    m_Localized: "Anyways, here\u2019s an Egyptian artifact for today. Sooo interesting how it\u2019s a super popular funerary amulet. I always liked how vibrant the blue in some Egyptian artifacts are... It\u2019s actually my favorite color!\n\n-Hannah"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710022
     m_Localized: Morning, Nova! Good job on restoring the winged scarab. I love how you brought back how bright and blue it originally is. So, so beautiful!
     m_Metadata:
       m_Items: []
-  - m_Id: 57827971698689
+  - m_Id: 71379482710023
     m_Localized: "Here\u2019s a Korean taepyeongso today. Reminds me of my granddaughter\u2019s music recital on culture day at school! She looked so adorable in Korean attire. I hope you have just as much fun with this one!\n\n-Hannah"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710024
+    m_Localized: Korea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710025
+    m_Localized: Korean
     m_Metadata:
       m_Items: []
   references:

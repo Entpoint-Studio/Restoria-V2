@@ -18,13 +18,32 @@ MonoBehaviour:
     itemDescription: "The characters on this coin exhibit Emperor Huizong\u2019s distinctive calligraphic style, known as \u201Cslender gold\u201D because it resembled finely spun filaments of the precious metal. Huizong made an effort to present himself as a man of cultivated tastes through various means. His writings were often carved in stone or metal, as here, and circulated widely among the public."
     itemIcon: {fileID: 21300000, guid: 832d6354fe4ce904aa36ba6cf9e86327, type: 3}
     exclude: 0
-  stickyNoteTexts:
-  - "Hi Nova! Welcome to The Grand Museum. We are delighted to have such passionate young talents! Love the excitement you showed during our onboarding. Can\u2019t wait to see your work here."
-  - Your first artifact would be this coin from China. A small, valuable artifact. I hope this can ease your way into your journey in this museum, Nova! Please let me know if you need anything :) And please just call me Hannah! Being called by my last name makes me feel old and distant... (Hannah)
+  stickyNotes:
+  - text: "Hi Nova! Welcome to The Grand Museum. We are delighted to have such passionate young talents! Love the excitement you showed during our onboarding. Can\u2019t wait to see your work here."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379478515712
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - text: Your first artifact would be this coin from China. A small, valuable artifact. I hope this can ease your way into your journey in this museum, Nova! Please let me know if you need anything :) And please just call me Hannah! Being called by my last name makes me feel old and distant... (Hannah)
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710016
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   infoSections:
   - artefactInfos:
     - title: 'Period:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: "Northern Song dynasty (960\u20131127)"
       localizedTitle:
         m_TableReference:
@@ -46,6 +65,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Date:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: "1102\u201306"
       localizedTitle:
         m_TableReference:
@@ -67,6 +87,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Culture:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: China
       localizedTitle:
         m_TableReference:
@@ -88,6 +109,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Medium:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Copper alloy
       localizedTitle:
         m_TableReference:
@@ -109,6 +131,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Dimensions:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Diam. 1 3/8 in. (3.5 cm)
       localizedTitle:
         m_TableReference:
@@ -130,6 +153,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Classification:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Coins
       localizedTitle:
         m_TableReference:
@@ -152,6 +176,7 @@ MonoBehaviour:
   - artefactInfos:
     - title: 
       useSharedTitleKey: 0
+      useSharedDescriptionKey: 1
       description: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
       localizedTitle:
         m_TableReference:
@@ -166,7 +191,7 @@ MonoBehaviour:
         m_TableReference:
           m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 1163323117580
+          m_KeyId: 71813647699968
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -185,23 +210,6 @@ MonoBehaviour:
       m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
       m_KeyId: 1163318923264
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  localizedStickyNoteTexts:
-  - m_TableReference:
-      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
-    m_TableEntryReference:
-      m_KeyId: 1163318923265
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
-    m_TableEntryReference:
-      m_KeyId: 1163318923266
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

@@ -10,9 +10,8 @@ public class ArtefactData : ScriptableObject
     public BaseData BaseData => baseData;
 
     [Header("Story / Journal Data")]
-    [TextArea(2, 4)]
-    [SerializeField] private string[] stickyNoteTexts;
-    public string[] StickyNoteTexts => stickyNoteTexts;
+    [SerializeField] private List<ArtefactStickyNote> stickyNotes = new List<ArtefactStickyNote>();
+    public List<ArtefactStickyNote> StickyNotes => stickyNotes;
 
     [Header("Post-Restoration Wall Sections")]
     [SerializeField] private List<ArtefactSectionData> infoSections = new List<ArtefactSectionData>();
@@ -25,23 +24,15 @@ public class ArtefactData : ScriptableObject
     [SerializeField] private LocalizedString localizedItemDescription;
     public LocalizedString LocalizedItemDescription => localizedItemDescription;
 
-    [SerializeField] private LocalizedString[] localizedStickyNoteTexts;
-    public LocalizedString[] LocalizedStickyNoteTexts => localizedStickyNoteTexts;
-
     public string GetNameText() => LocalizationFallbackHelper.GetText(localizedItemName, baseData != null ? baseData.ItemName : string.Empty);
     public string GetDescriptionText() => LocalizationFallbackHelper.GetText(localizedItemDescription, baseData != null ? baseData.ItemDescription : string.Empty);
 
     public string GetStickyNoteText(int index)
     {
-        string fallback = (stickyNoteTexts != null && index >= 0 && index < stickyNoteTexts.Length)
-            ? stickyNoteTexts[index]
-            : string.Empty;
+        if (stickyNotes == null || index < 0 || index >= stickyNotes.Count || stickyNotes[index] == null)
+            return string.Empty;
 
-        LocalizedString loc = (localizedStickyNoteTexts != null && index >= 0 && index < localizedStickyNoteTexts.Length)
-            ? localizedStickyNoteTexts[index]
-            : null;
-
-        return LocalizationFallbackHelper.GetText(loc, fallback);
+        return LocalizationFallbackHelper.GetText(stickyNotes[index].LocalizedText, stickyNotes[index].Text);
     }
 
     [Header("Audio Settings")]
@@ -88,21 +79,19 @@ public class ArtefactData : ScriptableObject
             baseData.SetId(this.name);
     }
 
-    public void EditorSetLocalizedRefs(LocalizedString nameLoc, LocalizedString descLoc, LocalizedString[] notesLoc)
+    public void EditorSetLocalizedRefs(LocalizedString nameLoc, LocalizedString descLoc)
     {
         localizedItemName = nameLoc;
         localizedItemDescription = descLoc;
-        localizedStickyNoteTexts = notesLoc;
     }
 
-    public void EditorSetFallbackTexts(string newName, string newDesc, string[] newNotes)
+    public void EditorSetFallbackTexts(string newName, string newDesc)
     {
         if (baseData == null)
             baseData = new BaseData();
 
         baseData.SetName(newName);
         baseData.SetDescription(newDesc);
-        stickyNoteTexts = newNotes;
     }
 #endif
 }
@@ -143,6 +132,8 @@ public class ArtefactInfo
     [Tooltip("If true, generates a shared localization key based on the title text (e.g. 'InfoLabel_Period') so identical labels share one translation.")]
     [SerializeField] private bool useSharedTitleKey = true;
     public bool UseSharedTitleKey => useSharedTitleKey;
+    [SerializeField] private bool useSharedDescriptionKey;
+    public bool UseSharedDescriptionKey => useSharedDescriptionKey;
 
     [TextArea(1, 4)]
     [SerializeField] private string description;
@@ -167,5 +158,21 @@ public class ArtefactInfo
         title = newTitle;
         description = newDesc;
     }
+#endif
+}
+
+[System.Serializable]
+public class ArtefactStickyNote
+{
+    [TextArea]
+    [SerializeField] private string text;
+    [SerializeField] private LocalizedString localizedText;
+
+    public string Text => text;
+    public LocalizedString LocalizedText => localizedText;
+
+#if UNITY_EDITOR
+    public void EditorSetLocalizedRef(LocalizedString loc) => localizedText = loc;
+    public void EditorSetFallbackText(string fallback) => text = fallback;
 #endif
 }
