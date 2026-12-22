@@ -23,14 +23,6 @@ MonoBehaviour:
     m_Key: Artefact_Coin_Desc
     m_Metadata:
       m_Items: []
-  - m_Id: 1163318923265
-    m_Key: Artefact_Coin_Note_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163318923266
-    m_Key: Artefact_Coin_Note_1
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117568
     m_Key: Artefact_Label_Period
     m_Metadata:
@@ -79,24 +71,12 @@ MonoBehaviour:
     m_Key: Artefact_Coin_Sec_0_Info_5_Desc
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117580
-    m_Key: Artefact_Coin_Sec_1_Info_0_Desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117581
     m_Key: Artefact_Keris_Name
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117582
     m_Key: Artefact_Keris_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117583
-    m_Key: Artefact_Keris_Note_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117584
-    m_Key: Artefact_Keris_Note_1
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117585
@@ -119,24 +99,12 @@ MonoBehaviour:
     m_Key: Artefact_Keris_Sec_0_Info_4_Desc
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117590
-    m_Key: Artefact_Keris_Sec_1_Info_0_Desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117591
     m_Key: Artefact_Scarab_Name
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117592
     m_Key: Artefact_Scarab_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117593
-    m_Key: Artefact_Scarab_Note_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117594
-    m_Key: Artefact_Scarab_Note_1
     m_Metadata:
       m_Items: []
   - m_Id: 1163323117595
@@ -159,14 +127,6 @@ MonoBehaviour:
     m_Key: Artefact_Scarab_Sec_0_Info_4_Desc
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117600
-    m_Key: Artefact_Scarab_Sec_0_Info_5_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163323117601
-    m_Key: Artefact_Scarab_Sec_1_Info_0_Desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117602
     m_Key: Artefact_Taepyeongso_Name
     m_Metadata:
@@ -183,10 +143,6 @@ MonoBehaviour:
     m_Key: Artefact_Taepyeongso_Sec_0_Info_1_Desc
     m_Metadata:
       m_Items: []
-  - m_Id: 1163323117606
-    m_Key: Artefact_Taepyeongso_Sec_0_Info_2_Desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 1163323117607
     m_Key: Artefact_Taepyeongso_Sec_0_Info_3_Desc
     m_Metadata:
@@ -197,10 +153,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1163327311873
     m_Key: Artefact_Taepyeongso_Sec_0_Info_5_Desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1163327311874
-    m_Key: Artefact_Taepyeongso_Sec_1_Info_0_Desc
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281152
@@ -355,12 +307,56 @@ MonoBehaviour:
     m_Key: UI_Taepyeongso_Post_5
     m_Metadata:
       m_Items: []
-  - m_Id: 57827971698688
+  - m_Id: 61893615423488
+    m_Key: Artefact_Label_Geography
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379478515712
+    m_Key: Artefact_Coin_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710016
+    m_Key: Artefact_Coin_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710017
+    m_Key: Artefact_Keris_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710018
+    m_Key: Artefact_Keris_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710019
+    m_Key: Artefact_Keris_Sec_0_Info_2_Desc_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710020
+    m_Key: Artefact_Scarab_Note_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710021
+    m_Key: Artefact_Scarab_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710022
     m_Key: Artefact_Taepyeongso_Note_0
     m_Metadata:
       m_Items: []
-  - m_Id: 57827971698689
+  - m_Id: 71379482710023
     m_Key: Artefact_Taepyeongso_Note_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710024
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_2_Desc_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710025
+    m_Key: Artefact_Taepyeongso_Sec_0_Info_3_Desc_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71813647699968
+    m_Key: Artefact_Desc_Artifact_references_sourced_from_The_Metropolita
     m_Metadata:
       m_Items: []
   m_Metadata:

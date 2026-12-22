@@ -4,6 +4,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine.Localization;
 using System;
+using System.Collections.Generic;
 
 public enum RevealStyle 
 { 
@@ -124,34 +125,47 @@ public class JournalPageAnimator : MonoBehaviour
         }
     }
 
-    public void InjectTexts(LocalizedString[] textsFromSSoT)
+    public void InjectTexts(List<ArtefactStickyNote> notesFromSSoT)
+{
+    if (uiNoteTexts == null || notesFromSSoT == null) return;
+
+    UnsubscribeLocalization();
+
+    currentLocalizedTexts = new LocalizedString[uiNoteTexts.Length];
+    textUpdateActions = new LocalizedString.ChangeHandler[uiNoteTexts.Length];
+
+    for (int i = 0; i < uiNoteTexts.Length; i++)
     {
-        if (uiNoteTexts == null || textsFromSSoT == null) return;
+        if (i >= notesFromSSoT.Count || uiNoteTexts[i] == null || notesFromSSoT[i] == null)
+            continue;
 
-        UnsubscribeLocalization();
+        int index = i;
+        ArtefactStickyNote note = notesFromSSoT[index];
 
-        currentLocalizedTexts = textsFromSSoT;
-        textUpdateActions = new LocalizedString.ChangeHandler[uiNoteTexts.Length];
-
-        for (int i = 0; i < uiNoteTexts.Length; i++)
+        // If localized, subscribe to live language updates
+        if (note.LocalizedText != null && !note.LocalizedText.IsEmpty)
         {
-            if (i < textsFromSSoT.Length && uiNoteTexts[i] != null && textsFromSSoT[i] != null)
+            currentLocalizedTexts[index] = note.LocalizedText;
+            textUpdateActions[index] = (val) =>
             {
-                int index = i;
-                textUpdateActions[index] = (val) =>
+                if (uiNoteTexts[index] != null)
                 {
-                    if (uiNoteTexts[index] != null)
-                    {
-                        uiNoteTexts[index].text = val;
-                        uiNoteTexts[index].ForceMeshUpdate();
-                    }
-                };
+                    uiNoteTexts[index].text = string.IsNullOrEmpty(val) ? note.Text : val;
+                    uiNoteTexts[index].ForceMeshUpdate();
+                }
+            };
 
-                textsFromSSoT[index].StringChanged += textUpdateActions[index];
-                textsFromSSoT[index].RefreshString();
-            }
+            currentLocalizedTexts[index].StringChanged += textUpdateActions[index];
+            currentLocalizedTexts[index].RefreshString();
+        }
+        else
+        {
+            // Otherwise display the fallback text directly
+            uiNoteTexts[index].text = note.Text ?? string.Empty;
+            uiNoteTexts[index].ForceMeshUpdate();
         }
     }
+}
 
     [ContextMenu("Test Play Reveal")]
     public void TestPlayRevealInEditor()

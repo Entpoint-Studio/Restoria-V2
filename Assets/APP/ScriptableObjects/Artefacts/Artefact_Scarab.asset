@@ -18,13 +18,32 @@ MonoBehaviour:
     itemDescription: 'This winged scarab consists of three pieces: an actual scarab beetle and two separately made wings. The wings are not those of a beetle, but those of a bird, as is apparent by their shape and the indication of individual feathers. Each piece features several small holes that were used to fasten the winged scarab to the wrappings of a mummy. Winged scarabs, meant to guarantee the rebirth of the deceased, were very popular funerary amulets.'
     itemIcon: {fileID: 21300000, guid: e9d3de414e2f6174aaf09ec0720bdcbd, type: 3}
     exclude: 0
-  stickyNoteTexts:
-  - "Hi, Nova! Glad to hear that you loved restoring the Kris. Also glad I remembered correctly that you\u2019re Indonesian! Hahaha."
-  - "Anyways, here\u2019s an Egyptian artifact for today. Sooo interesting how it\u2019s a super popular funerary amulet. I always liked how vibrant the blue in some Egyptian artifacts are... It\u2019s actually my favorite color!\n\n-Hannah"
+  stickyNotes:
+  - text: "Hi, Nova! Glad to hear that you loved restoring the Kris. Also glad I remembered correctly that you\u2019re Indonesian! Hahaha."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710020
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - text: "Anyways, here\u2019s an Egyptian artifact for today. Sooo interesting how it\u2019s a super popular funerary amulet. I always liked how vibrant the blue in some Egyptian artifacts are... It\u2019s actually my favorite color!\n\n-Hannah"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710021
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   infoSections:
   - artefactInfos:
     - title: 'Period:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Late Period
       localizedTitle:
         m_TableReference:
@@ -46,6 +65,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Date:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: "664\u2013332 BCE"
       localizedTitle:
         m_TableReference:
@@ -65,14 +85,15 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    - title: 'Culture:'
+    - title: 'Geography:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: From Egypt
       localizedTitle:
         m_TableReference:
           m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 1163323117572
+          m_KeyId: 61893615423488
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -88,6 +109,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Medium:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Faience
       localizedTitle:
         m_TableReference:
@@ -109,6 +131,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Dimensions:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: "Scarab (A): L. 3 \xD7 W. 2.4 \xD7 H. 1.3 cm (1 3/16 \xD7 15/16 \xD7 1/2 in.); Left Wing (B): L. 7.2 \xD7 W. 2 \xD7 Th. 0.6 cm (2 13/16 \xD7 13/16 \xD7 1/4 in.); Right Wing (C): L. 6.9 \xD7 W. 2 \xD7 Th. 0.5 cm (2 11/16 \xD7 13/16 \xD7 3/16 in.)"
       localizedTitle:
         m_TableReference:
@@ -128,30 +151,10 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-    - title: 'Classification:'
-      useSharedTitleKey: 1
-      description: Aerophone-Reed Vibrated-double reed
-      localizedTitle:
-        m_TableReference:
-          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
-        m_TableEntryReference:
-          m_KeyId: 1163323117578
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      localizedDescription:
-        m_TableReference:
-          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
-        m_TableEntryReference:
-          m_KeyId: 1163323117600
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
   - artefactInfos:
     - title: 
       useSharedTitleKey: 0
+      useSharedDescriptionKey: 1
       description: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
       localizedTitle:
         m_TableReference:
@@ -166,7 +169,7 @@ MonoBehaviour:
         m_TableReference:
           m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 1163323117601
+          m_KeyId: 71813647699968
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -185,23 +188,6 @@ MonoBehaviour:
       m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
       m_KeyId: 1163323117592
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  localizedStickyNoteTexts:
-  - m_TableReference:
-      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
-    m_TableEntryReference:
-      m_KeyId: 1163323117593
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
-    m_TableEntryReference:
-      m_KeyId: 1163323117594
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

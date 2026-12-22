@@ -325,44 +325,32 @@ public class ArtefactDatabaseEditor : Editor
 
             LocalizedString oldNameLoc = artefact.LocalizedItemName;
             LocalizedString nameLoc = SyncSingleEntryToTable(
-                table,
-                sharedData,
-                oldNameLoc,
-                $"{id}_Name",
-                fallbackName);
+                table, sharedData, oldNameLoc, $"{id}_Name", fallbackName);
             RecordDroppedKey(oldNameLoc, nameLoc);
 
             LocalizedString oldDescLoc = artefact.LocalizedItemDescription;
             LocalizedString descLoc = SyncSingleEntryToTable(
-                table,
-                sharedData,
-                oldDescLoc,
-                $"{id}_Desc",
-                fallbackDesc);
+                table, sharedData, oldDescLoc, $"{id}_Desc", fallbackDesc);
             RecordDroppedKey(oldDescLoc, descLoc);
 
-            string[] fallbackNotes = artefact.StickyNoteTexts ?? System.Array.Empty<string>();
-            LocalizedString[] existingLocNotes = artefact.LocalizedStickyNoteTexts ?? System.Array.Empty<LocalizedString>();
-            LocalizedString[] newLocNotes = new LocalizedString[fallbackNotes.Length];
+            artefact.EditorSetLocalizedRefs(nameLoc, descLoc);
 
-            for (int i = 0; i < fallbackNotes.Length; i++)
+            // --- Sync Grouped Sticky Notes ---
+            if (artefact.StickyNotes != null)
             {
-                LocalizedString currentLoc = i < existingLocNotes.Length ? existingLocNotes[i] : null;
-                newLocNotes[i] = SyncSingleEntryToTable(
-                    table,
-                    sharedData,
-                    currentLoc,
-                    $"{id}_Note_{i}",
-                    fallbackNotes[i]);
-                RecordDroppedKey(currentLoc, newLocNotes[i]);
-            }
+                for (int i = 0; i < artefact.StickyNotes.Count; i++)
+                {
+                    var note = artefact.StickyNotes[i];
+                    if (note == null) continue;
 
-            for (int i = fallbackNotes.Length; i < existingLocNotes.Length; i++)
-            {
-                RecordDroppedKey(existingLocNotes[i], null);
-            }
+                    LocalizedString oldNoteLoc = note.LocalizedText;
+                    LocalizedString newNoteLoc = SyncSingleEntryToTable(
+                        table, sharedData, oldNoteLoc, $"{id}_Note_{i}", note.Text);
+                    RecordDroppedKey(oldNoteLoc, newNoteLoc);
 
-            artefact.EditorSetLocalizedRefs(nameLoc, descLoc, newLocNotes);
+                    note.EditorSetLocalizedRef(newNoteLoc);
+                }
+            }
 
             // --- Sync InfoSections & ArtefactInfos ---
             if (artefact.InfoSections != null)
@@ -377,7 +365,11 @@ public class ArtefactDatabaseEditor : Editor
                         var info = section.ArtefactInfos[k];
                         if (info == null) continue;
 
-                        string titleKey = GetInfoTitleKey(id, s, k, info);
+                        string titleKey = GetSharedOrDefaultKey(
+                            "Artefact_Label_",
+                            info.Title,
+                            $"{id}_Sec_{s}_Info_{k}_Title",
+                            info.UseSharedTitleKey);
 
                         LocalizedString oldTitleLoc = info.LocalizedTitle;
                         LocalizedString infoTitleLoc = SyncSingleEntryToTable(
@@ -389,13 +381,20 @@ public class ArtefactDatabaseEditor : Editor
                             forceDefaultKey: info.UseSharedTitleKey);
                         RecordDroppedKey(oldTitleLoc, infoTitleLoc);
 
+                        string descKey = GetSharedOrDefaultKey(
+                            "Artefact_Desc_",
+                            info.Description,
+                            $"{id}_Sec_{s}_Info_{k}_Desc",
+                            info.UseSharedDescriptionKey);
+
                         LocalizedString oldInfoDescLoc = info.LocalizedDescription;
                         LocalizedString infoDescLoc = SyncSingleEntryToTable(
                             table,
                             sharedData,
                             oldInfoDescLoc,
-                            $"{id}_Sec_{s}_Info_{k}_Desc",
-                            info.Description);
+                            descKey,
+                            info.Description,
+                            forceDefaultKey: info.UseSharedDescriptionKey);
                         RecordDroppedKey(oldInfoDescLoc, infoDescLoc);
 
                         info.EditorSetLocalizedRefs(infoTitleLoc, infoDescLoc);
@@ -426,13 +425,9 @@ public class ArtefactDatabaseEditor : Editor
 
         EditorUtility.SetDirty(sharedData);
         if (removedKeysCount > 0)
-        {
             MarkAllTablesDirty();
-        }
         else
-        {
             EditorUtility.SetDirty(table);
-        }
 
         AssetDatabase.SaveAssets();
 
@@ -440,19 +435,21 @@ public class ArtefactDatabaseEditor : Editor
     }
 
     private LocalizedString SyncSingleEntryToTable(
-        StringTable table,
-        SharedTableData sharedData,
-        LocalizedString existingRef,
-        string defaultKey,
-        string fallbackValue,
-        bool forceDefaultKey = false)
+    StringTable table,
+    SharedTableData sharedData,
+    LocalizedString existingRef,
+    string defaultKey,
+    string fallbackValue,
+    bool forceDefaultKey = false)
     {
         if (string.IsNullOrWhiteSpace(fallbackValue))
         {
             return new LocalizedString();
         }
 
-        string keyToUse = defaultKey;
+        string keyToUse = null;
+
+        // 1. Preserve existing key when reordering/inserting
         if (!forceDefaultKey && MatchesCollection(existingRef, sharedData))
         {
             var existingSharedEntry = sharedData.GetEntryFromReference(existingRef.TableEntryReference);
@@ -460,6 +457,14 @@ public class ArtefactDatabaseEditor : Editor
             {
                 keyToUse = existingSharedEntry.Key;
             }
+        }
+
+        // 2. Otherwise assign shared key or a collision-free unique key
+        if (string.IsNullOrEmpty(keyToUse))
+        {
+            keyToUse = forceDefaultKey
+                ? defaultKey
+                : GetUniqueKey(sharedData, defaultKey);
         }
 
         var sharedEntry = sharedData.GetEntry(keyToUse) ?? sharedData.AddKey(keyToUse);
@@ -477,6 +482,22 @@ public class ArtefactDatabaseEditor : Editor
         return new LocalizedString(sharedData.TableCollectionNameGuid, sharedEntry.Id);
     }
 
+    private static string GetUniqueKey(SharedTableData sharedData, string baseKey)
+    {
+        if (sharedData.GetEntry(baseKey) == null)
+            return baseKey;
+
+        int suffix = 1;
+        string candidate;
+        do
+        {
+            candidate = $"{baseKey}_{suffix}";
+            suffix++;
+        } while (sharedData.GetEntry(candidate) != null);
+
+        return candidate;
+    }
+
     private void PullTableToFallback(StringTable table)
     {
         SharedTableData sharedData = targetCollection.SharedData;
@@ -487,36 +508,28 @@ public class ArtefactDatabaseEditor : Editor
         {
             if (artefact == null) continue;
 
-            string id = (artefact.BaseData != null && !string.IsNullOrEmpty(artefact.BaseData.Id))
-                ? artefact.BaseData.Id
-                : artefact.name;
-
             string curName = artefact.BaseData != null ? artefact.BaseData.ItemName : string.Empty;
             string curDesc = artefact.BaseData != null ? artefact.BaseData.ItemDescription : string.Empty;
 
             string newName = ReadEntryFromTable(table, sharedData, artefact.LocalizedItemName, curName);
             string newDesc = ReadEntryFromTable(table, sharedData, artefact.LocalizedItemDescription, curDesc);
 
-            int noteCount = Mathf.Max(
-                artefact.StickyNoteTexts != null ? artefact.StickyNoteTexts.Length : 0,
-                artefact.LocalizedStickyNoteTexts != null ? artefact.LocalizedStickyNoteTexts.Length : 0);
-
-            string[] newNotes = new string[noteCount];
-            for (int i = 0; i < noteCount; i++)
-            {
-                string currentFallback = (artefact.StickyNoteTexts != null && i < artefact.StickyNoteTexts.Length)
-                    ? artefact.StickyNoteTexts[i]
-                    : string.Empty;
-
-                LocalizedString currentLoc = (artefact.LocalizedStickyNoteTexts != null && i < artefact.LocalizedStickyNoteTexts.Length)
-                    ? artefact.LocalizedStickyNoteTexts[i]
-                    : null;
-
-                newNotes[i] = ReadEntryFromTable(table, sharedData, currentLoc, currentFallback);
-            }
-
             Undo.RecordObject(artefact, "Pull Localization Table to Fallback");
-            artefact.EditorSetFallbackTexts(newName, newDesc, newNotes);
+            artefact.EditorSetFallbackTexts(newName, newDesc);
+
+            // --- Pull Grouped Sticky Notes ---
+            if (artefact.StickyNotes != null)
+            {
+                for (int i = 0; i < artefact.StickyNotes.Count; i++)
+                {
+                    var note = artefact.StickyNotes[i];
+                    if (note == null) continue;
+
+                    string newNoteText = ReadEntryFromTable(
+                        table, sharedData, note.LocalizedText, note.Text);
+                    note.EditorSetFallbackText(newNoteText);
+                }
+            }
 
             // --- Pull InfoSections & ArtefactInfos ---
             if (artefact.InfoSections != null)
@@ -532,16 +545,10 @@ public class ArtefactDatabaseEditor : Editor
                         if (info == null) continue;
 
                         string newInfoTitle = ReadEntryFromTable(
-                            table,
-                            sharedData,
-                            info.LocalizedTitle,
-                            info.Title);
+                            table, sharedData, info.LocalizedTitle, info.Title);
 
                         string newInfoDesc = ReadEntryFromTable(
-                            table,
-                            sharedData,
-                            info.LocalizedDescription,
-                            info.Description);
+                            table, sharedData, info.LocalizedDescription, info.Description);
 
                         info.EditorSetFallbackTexts(newInfoTitle, newInfoDesc);
                     }
@@ -556,15 +563,23 @@ public class ArtefactDatabaseEditor : Editor
         Debug.Log($"[Localization Sync] Pulled translations from '{table.name}' into fallback strings for {updatedCount} artefacts.");
     }
 
-    private static string GetInfoTitleKey(string artefactId, int secIdx, int infoIdx, ArtefactInfo info)
+    private static string GetSharedOrDefaultKey(
+    string sharedPrefix,
+    string text,
+    string defaultKey,
+    bool useShared,
+    int maxLength = 48)
     {
-        if (info != null && info.UseSharedTitleKey && !string.IsNullOrWhiteSpace(info.Title))
+        if (useShared && !string.IsNullOrWhiteSpace(text))
         {
             var sb = new System.Text.StringBuilder();
             bool lastWasUnderscore = false;
 
-            foreach (char c in info.Title.Trim())
+            foreach (char c in text.Trim())
             {
+                if (sb.Length >= maxLength)
+                    break;
+
                 if (char.IsLetterOrDigit(c))
                 {
                     sb.Append(c);
@@ -583,11 +598,11 @@ public class ArtefactDatabaseEditor : Editor
             string sanitized = sb.ToString().Trim('_');
             if (!string.IsNullOrEmpty(sanitized))
             {
-                return $"Artefact_Label_{sanitized}";
+                return $"{sharedPrefix}{sanitized}";
             }
         }
 
-        return $"{artefactId}_Sec_{secIdx}_Info_{infoIdx}_Title";
+        return defaultKey;
     }
 
     private void CleanOrphanedArtefactKeys()
@@ -614,6 +629,7 @@ public class ArtefactDatabaseEditor : Editor
             if (activeEntryIds.Contains(entry.Id)) continue;
 
             bool isArtefactKey = entry.Key.StartsWith("Artefact_Label_", System.StringComparison.Ordinal) ||
+                                 entry.Key.StartsWith("Artefact_Desc_", System.StringComparison.Ordinal) ||
                                  entry.Key.StartsWith("InfoLabel_", System.StringComparison.Ordinal) ||
                                  artefactPrefixes.Any(prefix => entry.Key.StartsWith(prefix, System.StringComparison.Ordinal));
 
@@ -653,21 +669,6 @@ public class ArtefactDatabaseEditor : Editor
         Debug.Log($"[Localization Sync] Safely removed {keysToRemove.Count} orphaned artefact keys.");
     }
 
-    private static bool MatchesCollection(LocalizedString loc, SharedTableData sharedData)
-    {
-        if (loc == null || loc.IsEmpty || sharedData == null)
-            return false;
-
-        TableReference tableRef = loc.TableReference;
-        if (tableRef.ReferenceType == TableReference.Type.Guid)
-            return tableRef.TableCollectionNameGuid == sharedData.TableCollectionNameGuid;
-
-        if (tableRef.ReferenceType == TableReference.Type.Name)
-            return tableRef.TableCollectionName == sharedData.TableCollectionName;
-
-        return false;
-    }
-
     private static HashSet<long> CollectActiveArtefactEntryIds(List<ArtefactData> artefacts, SharedTableData sharedData)
     {
         var activeEntryIds = new HashSet<long>();
@@ -688,10 +689,12 @@ public class ArtefactDatabaseEditor : Editor
             TrackRef(artefact.LocalizedItemName);
             TrackRef(artefact.LocalizedItemDescription);
 
-            if (artefact.LocalizedStickyNoteTexts != null)
+            if (artefact.StickyNotes != null)
             {
-                foreach (var noteLoc in artefact.LocalizedStickyNoteTexts)
-                    TrackRef(noteLoc);
+                foreach (var note in artefact.StickyNotes)
+                {
+                    if (note != null) TrackRef(note.LocalizedText);
+                }
             }
 
             if (artefact.InfoSections != null)
@@ -711,6 +714,23 @@ public class ArtefactDatabaseEditor : Editor
 
         return activeEntryIds;
     }
+
+    private static bool MatchesCollection(LocalizedString loc, SharedTableData sharedData)
+    {
+        if (loc == null || loc.IsEmpty || sharedData == null)
+            return false;
+
+        TableReference tableRef = loc.TableReference;
+        if (tableRef.ReferenceType == TableReference.Type.Guid)
+            return tableRef.TableCollectionNameGuid == sharedData.TableCollectionNameGuid;
+
+        if (tableRef.ReferenceType == TableReference.Type.Name)
+            return tableRef.TableCollectionName == sharedData.TableCollectionName;
+
+        return false;
+    }
+
+
 
     private void RecordCollectionUndo(SharedTableData sharedData, string undoName)
     {

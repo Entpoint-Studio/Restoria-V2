@@ -21,6 +21,27 @@ MonoBehaviour:
   stickyNoteTexts:
   - "Here\u2019s your next artifact, Nova. Another Indonesian one! Also, thanks for reconnecting me with Tara. I called her yesterday. Glad to hear she\u2019s doing better!"
   - "Do you know when she\u2019ll get out from hospital? We got carried away talking yesterday and I forgot to ask her that.\n\n-Ms. Maya"
+  stickyNotes:
+  - text: "Here\u2019s your next artifact, Nova. Another Indonesian one! Also, thanks for reconnecting me with Tara. I called her yesterday. Glad to hear she\u2019s doing better!"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - text: "Do you know when she\u2019ll get out from hospital? We got carried away talking yesterday and I forgot to ask her that.\n\n-Ms. Maya"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   infoSections: []
   localizedItemName:
     m_TableReference:

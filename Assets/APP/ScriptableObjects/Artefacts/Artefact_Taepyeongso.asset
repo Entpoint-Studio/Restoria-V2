@@ -21,13 +21,32 @@ MonoBehaviour:
       Description: conical wood tube incised with three lines near each end, seven fingerholes, one thumbhole, brass bell, narrow end covered by brass sleeve into which slips a brass staple composed of flat disc topped by stem for reed; hanging separately by a short chain attached to disc is another flat disc with a small hole in the center to fit over stem; a larger chain attaches staple to bell. (J. Kenneth Moore, 1981)'
     itemIcon: {fileID: 21300000, guid: 6b7926869f3dd464d83d9fdd2437e258, type: 3}
     exclude: 0
-  stickyNoteTexts:
-  - Morning, Nova! Good job on restoring the winged scarab. I love how you brought back how bright and blue it originally is. So, so beautiful!
-  - "Here\u2019s a Korean taepyeongso today. Reminds me of my granddaughter\u2019s music recital on culture day at school! She looked so adorable in Korean attire. I hope you have just as much fun with this one!\n\n-Hannah"
+  stickyNotes:
+  - text: Morning, Nova! Good job on restoring the winged scarab. I love how you brought back how bright and blue it originally is. So, so beautiful!
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710022
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - text: "Here\u2019s a Korean taepyeongso today. Reminds me of my granddaughter\u2019s music recital on culture day at school! She looked so adorable in Korean attire. I hope you have just as much fun with this one!\n\n-Hannah"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+      m_TableEntryReference:
+        m_KeyId: 71379482710023
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   infoSections:
   - artefactInfos:
     - title: 'Period:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Joseon dynasty (1392-1910)
       localizedTitle:
         m_TableReference:
@@ -49,6 +68,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Date:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: late 19th century
       localizedTitle:
         m_TableReference:
@@ -68,8 +88,31 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
+    - title: 'Geography:'
+      useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
+      description: Korea
+      localizedTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 61893615423488
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      localizedDescription:
+        m_TableReference:
+          m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
+        m_TableEntryReference:
+          m_KeyId: 71379482710024
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
     - title: 'Culture:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Korean
       localizedTitle:
         m_TableReference:
@@ -84,13 +127,14 @@ MonoBehaviour:
         m_TableReference:
           m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 1163323117606
+          m_KeyId: 71379482710025
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
     - title: 'Medium:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Wood, metal, reed
       localizedTitle:
         m_TableReference:
@@ -112,6 +156,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Dimensions:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: "L. 16 1/2 \xD7 Bell Diam. 4 15/16 in. (41.9 \xD7 12.5 cm)"
       localizedTitle:
         m_TableReference:
@@ -133,6 +178,7 @@ MonoBehaviour:
         m_LocalVariables: []
     - title: 'Classification:'
       useSharedTitleKey: 1
+      useSharedDescriptionKey: 0
       description: Aerophone-Reed Vibrated-double reed
       localizedTitle:
         m_TableReference:
@@ -155,6 +201,7 @@ MonoBehaviour:
   - artefactInfos:
     - title: 
       useSharedTitleKey: 0
+      useSharedDescriptionKey: 1
       description: Artifact references sourced from The Metropolitan Museum of Art, New York, Open Access collection.
       localizedTitle:
         m_TableReference:
@@ -169,7 +216,7 @@ MonoBehaviour:
         m_TableReference:
           m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
         m_TableEntryReference:
-          m_KeyId: 1163327311874
+          m_KeyId: 71813647699968
           m_Key: 
         m_FallbackState: 0
         m_WaitForCompletion: 0
@@ -188,23 +235,6 @@ MonoBehaviour:
       m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
     m_TableEntryReference:
       m_KeyId: 1163323117603
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  localizedStickyNoteTexts:
-  - m_TableReference:
-      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
-    m_TableEntryReference:
-      m_KeyId: 57827971698688
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:cf0aff9c2756f9047aad0e0967031dae
-    m_TableEntryReference:
-      m_KeyId: 57827971698689
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
