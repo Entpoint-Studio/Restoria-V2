@@ -94,7 +94,7 @@ public class ProgressBarUI : MonoBehaviour
         else
             value01 = Mathf.Clamp01(value01);
 
-        currentValue = Mathf.RoundToInt(value01 * maximum);
+        currentValue = Mathf.FloorToInt(value01 * maximum);
         bool justCompleted = currentValue == maximum && lastValue != maximum;
 
         // 1. Gentle lamp swell when passing the clue threshold

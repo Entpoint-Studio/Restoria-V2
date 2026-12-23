@@ -242,23 +242,28 @@ public class GameplayUIManager : MonoBehaviour
     private void CheckOverallProgress()
     {
         float total = 0f;
+        float minProgress = float.MaxValue;
         int count = 0;
         float surfaceProgress = 0;
 
         foreach (var progress in progressBars)
         {
             if (!progress.gameObject.activeSelf) continue;
-            if (progress.ProgressType == ProgressType.Dust) surfaceProgress = progress.GetValue();
-            if (progress) total += progress.GetValue();
+            int value = progress.GetValue();
+            if (progress.ProgressType == ProgressType.Dust) surfaceProgress = value;
+            if (progress)
+            {
+                total += value;
+                if (value < minProgress) minProgress = value;
+            }
             count++;
         }
 
         if (count == 0) return;
-        float overall = total / count;
 
         OnOverallProgressUpdated?.Invoke(surfaceProgress);
-        canWrapUp = overall >= wrapUpThreshold;
-        bool isFullyCompleted = overall >= 99f;
+        canWrapUp = minProgress >= wrapUpThreshold;
+        bool isFullyCompleted = minProgress >= 99f;
 
         bool shouldShowHintToggle = surfaceProgress >= gameplayManager.clueTreshold;
 
