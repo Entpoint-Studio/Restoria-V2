@@ -14,6 +14,7 @@ public class ToolService : IInitializable, IDisposable, ITickable
     private readonly GameplayToolUIManager gameplayToolUIManager;
 
     public bool isCleaning { get; private set; }
+    private bool isPressing = false;
     public bool isFinished { get; set; } = false;
     public bool IsOnToolMode => currentToolObject != null;
 
@@ -127,17 +128,29 @@ public class ToolService : IInitializable, IDisposable, ITickable
     {
         if (isFinished && currentInteract == null) return;
 
+        isPressing = true;
+
         switch (currentInteract)
         {
             case IClean clean when clean.IsCleanable():
                 isCleaning = true;
                 movementTimer = MOVEMENT_TIMEOUT;
+                surfaceDetectionService.DetectSurface(mousePos);
                 ProcessCleaning();
                 break;
             case IClean clean when !clean.IsCleanable():
+                isPressing = false;
                 isCleaning = false;
                 gameplayToolUIManager.ReleaseAllTool();
                 ReturnCurrentTool();
+                break;
+            default:
+                if (currentToolObject != null && surfaceDetectionService.DetectSurface(mousePos))
+                {
+                    isCleaning = true;
+                    movementTimer = MOVEMENT_TIMEOUT;
+                    ProcessCleaning();
+                }
                 break;
         }
     }
@@ -147,9 +160,16 @@ public class ToolService : IInitializable, IDisposable, ITickable
         float delta = Vector2.Distance(mousePos, newMousePos);
         mousePos = newMousePos;
 
-        if (isCleaning && delta > 1.0f)
+        if (isPressing && !isCleaning && delta > 1.0f && currentToolObject is IBrushTool && surfaceDetectionService.DetectSurface(mousePos))
+        {
+            isCleaning = true;
+            movementTimer = MOVEMENT_TIMEOUT;
+            ProcessCleaning();
+        }
+        else if (isCleaning && delta > 1.0f)
         {
             movementTimer = MOVEMENT_TIMEOUT;
+            surfaceDetectionService.DetectSurface(mousePos);
             ProcessCleaning();
         }
     }
@@ -157,6 +177,7 @@ public class ToolService : IInitializable, IDisposable, ITickable
     private void HandlePressEnd()
     {
         if (isFinished) return;
+        isPressing = false;
         isCleaning = false;
         PlayToolSfx(false);
         PlayToolVfx(false);
@@ -183,6 +204,7 @@ public class ToolService : IInitializable, IDisposable, ITickable
     {
         if (currentToolObject == null) return;
 
+        isPressing = false;
         isCleaning = false;
         PlayToolSfx(false);
         PlayToolVfx(false);
@@ -198,7 +220,10 @@ public class ToolService : IInitializable, IDisposable, ITickable
     {
         Vector3 targetPos = surfaceDetectionService.RaycastPos;
         Vector3 targetNormal = surfaceDetectionService.RaycastNormal;
-        Quaternion targetRotation = Quaternion.LookRotation(-targetNormal, Vector3.up);
+        Vector3 upAxis = Mathf.Abs(Vector3.Dot(targetNormal.normalized, Vector3.up)) > 0.98f
+            ? Vector3.forward
+            : Vector3.up;
+        Quaternion targetRotation = Quaternion.LookRotation(-targetNormal, upAxis);
         currentToolObject.StickToSurface(targetPos, targetRotation);
     }
 

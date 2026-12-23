@@ -17,7 +17,7 @@ Shader "Custom/MaskDecalBrushShader"
         _PaintDirection("Paint Direction (Normal)", Vector) = (0, 1, 0, 0) 
         _ToolDirection("Tool Direction", Vector) = (0, 0, 1, 0)
 
-        _AngleTolerance("Angle Tolerance", Range(0, 1)) = 0.5
+        _AngleTolerance("Angle Tolerance", Range(-1, 1)) = 0.15
 
         [Header(Mask Properties)]
         _MaskTexture("Mask Texture", 2D) = "white" {}
@@ -94,25 +94,32 @@ Shader "Custom/MaskDecalBrushShader"
             {
                 float3 offset = worldPos - _BrushPosition;
 
-                float3 tangent = normalize(cross(_PaintDirection, _ToolDirection));
-                float3 bitangent = cross(_PaintDirection, tangent);
+                float3 paintDir = length(_PaintDirection) > 0.0001 ? normalize(_PaintDirection) : float3(0.0, 1.0, 0.0);
+                float3 toolDir = length(_ToolDirection.xyz) > 0.0001 ? normalize(_ToolDirection.xyz) : float3(0.0, 1.0, 0.0);
+                float3 rawCross = cross(paintDir, toolDir);
+                if (dot(rawCross, rawCross) < 1e-5)
+                {
+                    float3 fallbackAxis = abs(paintDir.y) < 0.9 ? float3(0.0, 1.0, 0.0) : float3(1.0, 0.0, 0.0);
+                    rawCross = cross(paintDir, fallbackAxis);
+                }
+                float3 tangent = normalize(rawCross);
+                float3 bitangent = cross(paintDir, tangent);
 
                 float2 planarUV;
                 planarUV.x = dot(offset, tangent);
                 planarUV.y = dot(offset, bitangent);
 
-                planarUV /= _BrushScale;
+                planarUV /= max(_BrushScale, 0.0001);
                 float2 brushUV = planarUV + 0.5;
 
                 float isInsideBrushX = step(0.0, brushUV.x) * step(brushUV.x, 1.0);
                 float isInsideBrushY = step(0.0, brushUV.y) * step(brushUV.y, 1.0);
                 float isInside = isInsideBrushX * isInsideBrushY;
 
-                float depth = abs(dot(offset, _PaintDirection));
-                
-                float depthFade = step(depth, _BrushDepth); 
+                float depth = abs(dot(offset, paintDir));
+                float depthFade = 1.0 - smoothstep(_BrushDepth * 0.6, _BrushDepth, depth);
 
-                half brushAlpha = SAMPLE_TEXTURE2D(_BrushTexture, sampler_BrushTexture, brushUV).r;
+                half brushAlpha = SAMPLE_TEXTURE2D_LOD(_BrushTexture, sampler_BrushTexture, saturate(brushUV), 0).r;
 
                 brushAlpha *= isInside * depthFade * _BrushStrength;
 
@@ -123,13 +130,19 @@ Shader "Custom/MaskDecalBrushShader"
             {
                 half maskValue = SAMPLE_TEXTURE2D(_MaskTexture, sampler_MaskTexture, IN.uv).g;
                 
-                float canPaint = step(0.01, maskValue); 
+                float canPaint = step(0.05, maskValue); 
                 
                 half4 brush = GetBrushUV(IN.worldPos);
-                float d = dot(normalize(IN.normalWS), normalize(_PaintDirection));
-                float facingStrength = d > _AngleTolerance ? 1.0 : 0.0;
-                // return brush * facingStrength;
-                return lerp(0, brush * facingStrength, canPaint);
+                float3 normalWS = dot(IN.normalWS, IN.normalWS) > 1e-6 ? normalize(IN.normalWS) : float3(0.0, 1.0, 0.0);
+                float3 paintDir = length(_PaintDirection) > 0.0001 ? normalize(_PaintDirection) : float3(0.0, 1.0, 0.0);
+                float d = dot(normalWS, paintDir);
+                float facingStrength = smoothstep(_AngleTolerance - 0.2, _AngleTolerance + 0.2, d);
+
+                // Keep visual clean mask (.r) ungated at the 0.05 contour so bilinear filtering
+                // never blends unpaintable black background into active mask edges during hints,
+                // while keeping progress (.g, read by ProgressCalculator.compute) gated by canPaint.
+                half4 painted = brush * facingStrength;
+                return half4(painted.r, painted.g * canPaint, painted.b * canPaint, painted.a * canPaint);
             }
             
             ENDHLSL

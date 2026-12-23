@@ -96,7 +96,10 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
 
         cb.SetRenderTarget(maskMap);
         cb.ClearRenderTarget(true, true, Color.black);
-        cb.DrawMesh(mesh, transform.localToWorldMatrix, maskMaterial, 0, 0);
+        for (int i = 0; i < mesh.subMeshCount; i++)
+        {
+            cb.DrawMesh(mesh, transform.localToWorldMatrix, maskMaterial, i, 0);
+        }
 
         Graphics.ExecuteCommandBuffer(cb);
         cb.Clear();
@@ -114,9 +117,10 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
 
     private RenderTexture CreateRenderTexture(int size)
     {
-        RenderTexture rt = new RenderTexture(size, size, 0, RenderTextureFormat.ARGB32)
+        RenderTexture rt = new RenderTexture(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear)
         {
-            filterMode = FilterMode.Point
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp
         };
         rt.Create();
         return rt;
@@ -159,14 +163,17 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
 
         cb.Clear();
         cb.SetRenderTarget(paintingMap);
-        cb.DrawMesh(mesh, transform.localToWorldMatrix, paintingMaterial, 0, 0);
+        for (int i = 0; i < mesh.subMeshCount; i++)
+        {
+            cb.DrawMesh(mesh, transform.localToWorldMatrix, paintingMaterial, i, 0);
+        }
         Graphics.ExecuteCommandBuffer(cb);
 
         paintedPixel = CalculateTexture(paintingMap);
         isDirtRemoved = paintedPixel > tempPercentage;
 
         float currentProgress = GetCleaningProgress();
-        if (currentProgress > forceClearTreshold)
+        if (currentProgress >= forceClearTreshold)
         {
             ForceClean();
             OnForceClean?.Invoke(this);

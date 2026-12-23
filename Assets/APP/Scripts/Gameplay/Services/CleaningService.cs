@@ -143,6 +143,23 @@ public class CleaningService : IInitializable, IDisposable
         if (cleanSurfaces.Count == 0)
             return 1f;
 
+        long totalMaskPixels = 0;
+        long totalPaintedPixels = 0;
+
+        foreach (var surface in cleanSurfaces)
+        {
+            if (surface is CleaningSurface cleaningSurface && cleaningSurface.maskPixel > 0)
+            {
+                totalMaskPixels += cleaningSurface.maskPixel;
+                totalPaintedPixels += Mathf.Min(cleaningSurface.paintedPixel, cleaningSurface.maskPixel);
+            }
+        }
+
+        if (totalMaskPixels > 0)
+        {
+            return Mathf.Clamp01((float)((double)totalPaintedPixels / totalMaskPixels));
+        }
+
         float total = 0;
 
         foreach (var surface in cleanSurfaces)
@@ -150,7 +167,7 @@ public class CleaningService : IInitializable, IDisposable
             total += surface.GetCleaningProgress();
         }
         float averagePercentage = total / cleanSurfaces.Count;
-        return averagePercentage / 100;
+        return averagePercentage / 100f;
     }
 
     public float GetHardProgress()
