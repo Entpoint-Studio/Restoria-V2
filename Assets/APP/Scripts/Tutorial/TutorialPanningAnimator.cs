@@ -4,14 +4,13 @@ using DG.Tweening;
 public class TutorialPanningAnimator : TutorialAnimatorBase
 {
     [Header("UI Elements")]
-    [SerializeField] private RectTransform shiftKeyIcon;
-    [SerializeField] private RectTransform radiatingLines;
-    [SerializeField] private CanvasGroup radiatingLinesCanvasGroup;
     [SerializeField] private RectTransform mouseIcon;
+    [SerializeField] private RectTransform clickIcon;
+    [SerializeField] private CanvasGroup clickCanvasGroup;
 
     [Header("Panning Settings")]
     [SerializeField] private Vector2 mouseMoveOffset = new Vector2(120f, 60f);
-    [SerializeField] private float moveDuration = 1.0f;
+    [SerializeField] private float moveDuration = 0.8f;
     [SerializeField] private float requiredPanDistance = 250f;
 
     private Sequence hintSequence;
@@ -51,9 +50,8 @@ public class TutorialPanningAnimator : TutorialAnimatorBase
 
     protected override void SetupUIAndPlayAnimation()
     {
-        if (shiftKeyIcon != null) shiftKeyIcon.gameObject.SetActive(true);
-        if (radiatingLines != null) radiatingLines.gameObject.SetActive(true);
         if (mouseIcon != null) mouseIcon.gameObject.SetActive(true);
+        if (clickIcon != null) clickIcon.gameObject.SetActive(true);
 
         if (overlayController != null)
         {
@@ -65,9 +63,8 @@ public class TutorialPanningAnimator : TutorialAnimatorBase
 
     protected override void HideUIElements()
     {
-        if (shiftKeyIcon != null) shiftKeyIcon.gameObject.SetActive(false);
-        if (radiatingLines != null) radiatingLines.gameObject.SetActive(false);
         if (mouseIcon != null) mouseIcon.gameObject.SetActive(false);
+        if (clickIcon != null) clickIcon.gameObject.SetActive(false);
 
         if (overlayController != null) overlayController.HideOverlay();
     }
@@ -81,39 +78,60 @@ public class TutorialPanningAnimator : TutorialAnimatorBase
     {
         KillSequence();
 
-        shiftKeyIcon.localScale = Vector3.one;
-        radiatingLines.localScale = Vector3.one * 0.8f;
-        if (radiatingLinesCanvasGroup != null) radiatingLinesCanvasGroup.alpha = 0f;
-        if (mouseIcon != null) mouseIcon.anchoredPosition = initialMousePos;
+        if (mouseIcon != null)
+        {
+            mouseIcon.anchoredPosition = initialMousePos;
+            mouseIcon.localScale = Vector3.one;
+        }
+
+        if (clickIcon != null) clickIcon.localScale = Vector3.one * 0.6f;
+        if (clickCanvasGroup != null) clickCanvasGroup.alpha = 0f;
 
         hintSequence = DOTween.Sequence();
 
-        hintSequence.AppendInterval(0.5f);
+        hintSequence.AppendInterval(0.4f);
 
-        hintSequence.Append(shiftKeyIcon.DOScale(new Vector3(0.85f, 0.85f, 1f), 0.15f).SetEase(Ease.OutQuad));
-
-        hintSequence.Join(radiatingLines.DOScale(1.1f, 0.15f).SetEase(Ease.OutBack));
-        if (radiatingLinesCanvasGroup != null)
+        if (mouseIcon != null)
         {
-            hintSequence.Join(radiatingLinesCanvasGroup.DOFade(1f, 0.1f));
+            hintSequence.Append(mouseIcon.DOScale(0.92f, 0.15f).SetEase(Ease.OutQuad));
         }
+
+        if (clickIcon != null)
+        {
+            hintSequence.Join(clickIcon.DOScale(1f, 0.15f).SetEase(Ease.OutBack));
+        }
+
+        if (clickCanvasGroup != null)
+        {
+            hintSequence.Join(clickCanvasGroup.DOFade(1f, 0.12f));
+        }
+
+        hintSequence.AppendInterval(0.15f);
 
         if (mouseIcon != null)
         {
             hintSequence.Append(mouseIcon.DOAnchorPos(initialMousePos + mouseMoveOffset, moveDuration).SetEase(Ease.InOutSine));
+            hintSequence.Append(mouseIcon.DOAnchorPos(initialMousePos - mouseMoveOffset, moveDuration * 1.2f).SetEase(Ease.InOutSine));
         }
-
-        hintSequence.Append(shiftKeyIcon.DOScale(Vector3.one, 0.2f).SetEase(Ease.OutBounce));
-
-        if (radiatingLinesCanvasGroup != null)
-        {
-            hintSequence.Join(radiatingLinesCanvasGroup.DOFade(0f, 0.3f));
-        }
-        hintSequence.Join(radiatingLines.DOScale(0.8f, 0.3f));
 
         if (mouseIcon != null)
         {
-            hintSequence.Join(mouseIcon.DOAnchorPos(initialMousePos, 0.3f).SetEase(Ease.InOutQuad));
+            hintSequence.Append(mouseIcon.DOScale(Vector3.one, 0.2f).SetEase(Ease.OutBack));
+        }
+
+        if (clickCanvasGroup != null)
+        {
+            hintSequence.Join(clickCanvasGroup.DOFade(0f, 0.2f));
+        }
+
+        if (clickIcon != null)
+        {
+            hintSequence.Join(clickIcon.DOScale(0.6f, 0.2f).SetEase(Ease.InQuad));
+        }
+
+        if (mouseIcon != null)
+        {
+            hintSequence.Append(mouseIcon.DOAnchorPos(initialMousePos, 0.35f).SetEase(Ease.InOutQuad));
         }
 
         hintSequence.SetLoops(-1).SetUpdate(true);
