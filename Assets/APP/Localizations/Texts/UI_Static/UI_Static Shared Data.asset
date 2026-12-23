@@ -351,6 +351,14 @@ MonoBehaviour:
     m_Key: UI_Hint_PopUp_Desc
     m_Metadata:
       m_Items: []
+  - m_Id: 82971340401795072
+    m_Key: UI_Tutorial_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82971885938139136
+    m_Key: UI_Tutorial_11
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

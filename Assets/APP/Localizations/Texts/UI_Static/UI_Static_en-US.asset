@@ -354,6 +354,14 @@ MonoBehaviour:
     m_Localized: "UV light is ready to help you find hidden dust. hold <sprite=0> \u201CTab\u201D to use. "
     m_Metadata:
       m_Items: []
+  - m_Id: 82971340401795072
+    m_Localized: Hold the scroll wheel and drag to move the artifact around.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82971885938139136
+    m_Localized: Double click the scroll wheel to bring it back to center.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

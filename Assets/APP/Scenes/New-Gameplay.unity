@@ -2560,7 +2560,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
     m_TableEntryReference:
-      m_KeyId: 2027892690116608
+      m_KeyId: 82971885938139136
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -16063,7 +16063,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
     m_TableEntryReference:
-      m_KeyId: 2027892690116608
+      m_KeyId: 82971340401795072
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

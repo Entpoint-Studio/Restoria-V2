@@ -346,6 +346,18 @@ MonoBehaviour:
     m_Localized: 'Tips: Sorot papan klip kalau tidak mengingat kontrolnya.'
     m_Metadata:
       m_Items: []
+  - m_Id: 82971340401795072
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78655312415297536
+    m_Localized: Mode UV Telah Diaktifkan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78655395059863552
+    m_Localized: Lampu UV siap membantu menemukan debu tersembunyi. Tahan <sprite=0> "Tab" untuk menggunakannya.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
