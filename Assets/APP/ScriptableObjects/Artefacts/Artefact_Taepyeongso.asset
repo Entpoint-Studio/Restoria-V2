@@ -250,9 +250,13 @@ MonoBehaviour:
   unlockedByDefault: 0
   unlockRequirements:
   - {fileID: 11400000, guid: a3924d72a67c0455eb511e7925877898, type: 2}
-  allowedToolTypes: 0
-  artefactFragmentDatas: []
-  finalRotation: {x: 0, y: 0, z: 0}
+  allowedToolTypes: 3
+  artefactFragmentDatas:
+  - prefab: {fileID: 0}
+    spawnTransform:
+      rotation: {x: 0, y: 0.8, z: 3}
+      position: {x: 0, y: -90, z: 90}
+  finalRotation: {x: 160, y: 80, z: 90}
   finalScaleMultiplier: 0
   clueTreshold: 0
   zoomValue: 0

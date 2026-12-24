@@ -236,8 +236,8 @@ MonoBehaviour:
       rotation: {x: 0, y: 72.334, z: 0}
       position: {x: -0.91, y: 0.8399999, z: 2.74}
   finalRotation: {x: 345, y: 70, z: 175}
-  finalScaleMultiplier: 0
-  clueTreshold: 80
+  finalScaleMultiplier: 0.85
+  clueTreshold: 85
   zoomValue: 1.28
   references:
     version: 2

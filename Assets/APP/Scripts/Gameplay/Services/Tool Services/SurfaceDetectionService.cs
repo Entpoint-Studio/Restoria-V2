@@ -31,7 +31,7 @@ public class SurfaceDetectionService
 
         Debug.DrawRay(ray.origin, ray.direction * 10f, Color.red, 1f);
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, pieceLayerMask))
+        if (!Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, pieceLayerMask, QueryTriggerInteraction.Ignore))
             return false;
 
         if (hit.collider.TryGetComponent(out IClean cleanable))
