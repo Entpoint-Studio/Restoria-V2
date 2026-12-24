@@ -126,7 +126,7 @@ public class ToolService : IInitializable, IDisposable, ITickable
 
     private void HandlePressStart()
     {
-        if (isFinished && currentInteract == null) return;
+        if (isFinished || currentToolObject == null) return;
 
         isPressing = true;
 
@@ -145,7 +145,7 @@ public class ToolService : IInitializable, IDisposable, ITickable
                 ReturnCurrentTool();
                 break;
             default:
-                if (currentToolObject != null && surfaceDetectionService.DetectSurface(mousePos))
+                if (surfaceDetectionService.DetectSurface(mousePos))
                 {
                     isCleaning = true;
                     movementTimer = MOVEMENT_TIMEOUT;
@@ -259,13 +259,15 @@ public class ToolService : IInitializable, IDisposable, ITickable
     private void CleanChunk()
     {
         if (isFinished || currentInteract == null) return;
+        if (!(currentToolObject is IChiselTool tool)) return;
+
         var chunk = surfaceDetectionService.CleanableChunk;
         if (chunk == null) return;
 
         isCleaning = false;
         PlayToolSfx(true);
 
-        if (currentToolObject is IChiselTool tool) tool?.PlayGouge();
+        tool.PlayGouge();
 
         cleaningService.CleanChunk(chunk);
         PlayToolSfx(false);
@@ -273,13 +275,13 @@ public class ToolService : IInitializable, IDisposable, ITickable
 
     private void ProcessCleaning()
     {
-        if (!surfaceDetectionService.HasHit) return;
+        if (!surfaceDetectionService.HasHit || currentToolObject == null) return;
 
-        if (currentToolObject != null && currentToolObject is IBrushTool brush)
+        if (currentToolObject is IBrushTool brush)
         {
             CleanSurface(brush);
         }
-        else
+        else if (currentToolObject is IChiselTool)
         {
             CleanChunk();
         }

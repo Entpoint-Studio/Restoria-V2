@@ -64,6 +64,7 @@ public class SurfaceDetectionService
         CleanObject = null;
         HardObject = null;
         CleanableSurface = null;
+        CleanableChunk = null;
         RaycastPos = Vector3.positiveInfinity;
     }
 
