@@ -33,7 +33,7 @@ MonoBehaviour:
         - rid: 1115596873114845189
         - rid: 1115596873114845188
         - rid: 1115596873114845190
-        m_RemoveMissingPulledKeys: 1
+        m_RemoveMissingPulledKeys: 0
     - rid: 1115596873114845188
       type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
       data:

@@ -171,7 +171,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 692417103007744
-    m_Localized: ~ Restoration Complete ~
+    m_Localized: Restoration Complete
     m_Metadata:
       m_Items: []
   - m_Id: 693192948584448
@@ -360,6 +360,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 82971885938139136
     m_Localized: Double click the scroll wheel to bring it back to center.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83237113535913984
+    m_Localized: Skip
     m_Metadata:
       m_Items: []
   references:

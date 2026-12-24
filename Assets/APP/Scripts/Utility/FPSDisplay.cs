@@ -1,10 +1,10 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Events;
 
 public class FPSDisplay : MonoBehaviour
 {
     [SerializeField] private TextAnchor position = TextAnchor.LowerRight;
-    [SerializeField] private float updateInterval = 0.5F;
+    [SerializeField] private float updateInterval = 0.5f;
     [Space]
     public FPSUpdateFloatEvent OnUpdateFPSFloat;
     public FPSUpdateStringEvent OnUpdateFPSString;
@@ -12,10 +12,11 @@ public class FPSDisplay : MonoBehaviour
     private int frameCounter;
     private float timeCounter;
     private float fps;
+    private string cachedFpsText = "0.00";
 
     private int w;
     private int h;
-    private GUIStyle style = new GUIStyle();
+    private readonly GUIStyle style = new GUIStyle();
     private Rect rect;
 
     private void Awake()
@@ -39,28 +40,30 @@ public class FPSDisplay : MonoBehaviour
     {
         style.alignment = position;
 
-        if (fps < 10)
+        if (fps < 10f)
             style.normal.textColor = Color.red;
-        else if (fps < 30)
+        else if (fps < 30f)
             style.normal.textColor = Color.yellow;
         else
             style.normal.textColor = Color.green;
 
-        GUI.Label(rect, string.Format("{0:F2}", fps), style);
+        GUI.Label(rect, cachedFpsText, style);
     }
 
     private void Update()
     {
         if (timeCounter < updateInterval)
         {
-            timeCounter += Time.deltaTime;
+            timeCounter += Time.unscaledDeltaTime;
             frameCounter++;
         }
         else
         {
-            fps = frameCounter / timeCounter;
+            fps = timeCounter > 0f ? (frameCounter / timeCounter) : 0f;
+            cachedFpsText = fps.ToString("F2");
+
             OnUpdateFPSFloat?.Invoke(fps);
-            OnUpdateFPSString?.Invoke(fps.ToString("0:F2"));
+            OnUpdateFPSString?.Invoke(cachedFpsText);
 
             frameCounter = 0;
             timeCounter = 0f;
@@ -77,7 +80,6 @@ public class FPSDisplay : MonoBehaviour
         w = Screen.width;
         h = Screen.height;
         rect = new Rect(0, 0, w, h);
-
         style.fontSize = h * 2 / 100;
     }
 }

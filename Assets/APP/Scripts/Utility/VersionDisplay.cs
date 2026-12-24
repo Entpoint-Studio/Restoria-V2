@@ -7,6 +7,10 @@ public class VersionDisplay : MonoBehaviour
 
     private void Awake()
     {
-        textVersion.text = $"Version: {Application.version}";
+        if (textVersion == null) TryGetComponent(out textVersion);
+        if (textVersion != null)
+        {
+            textVersion.text = $"Version: {Application.version}";
+        }
     }
 }

@@ -4,135 +4,208 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using DG.Tweening;
 
-public class ButtonInputInstructionUI : InputInstructionUI, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
+public class ButtonInputInstructionUI : InputInstructionUI,
+    IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler,
+    ISelectHandler, IDeselectHandler, ISubmitHandler
 {
+    [Header("Button")]
     [SerializeField] protected Button button;
     public Button Button => button;
 
     public Action OnClick;
 
-    [Header("Text Animation Settings")]
-    [SerializeField] private RectTransform animatedTextRect; 
-    [SerializeField] private TextColorChanger textDescriptionColorChanger; 
-    [SerializeField] private TextFontChanger textDescriptionFontChanger; 
-    [SerializeField] private SpriteColorChanger spriteInstructionBgColorChanger; 
-    [SerializeField] private TextColorChanger textInstructionColorChanger; 
-    [SerializeField] private TextFontChanger textInstructionFontChanger; 
-
-    [Header("Scale Settings")]
+    [Header("Hover & Press Scale Settings")]
+    [SerializeField] private RectTransform animatedTextRect;
     [SerializeField] private float hoverScale = 1.05f;
     [SerializeField] private float pressScaleModifier = 0.95f;
     [SerializeField] private float tweenDuration = 0.2f;
     [SerializeField] private Ease tweenEase = Ease.OutQuad;
 
-    [Header("Style Settings")]
-    [Tooltip("If enabled, the button will use an alternate visual dark mode/light mode style")]
-    [SerializeField] private bool useAlternateStyle = false;
-    [SerializeField] private bool applyAlternateStyleOnStart = true;
-
-    private Vector3 originalScale;
+    private Vector3 _originalScale = Vector3.one;
+    private bool _isHovered;
 
     protected override void Awake()
     {
+        themeTransitionDuration = tweenDuration;
+
         base.Awake();
-        
+
+        if (button == null) TryGetComponent(out button);
+
         if (button != null)
         {
             button.onClick.AddListener(HandleOnButtonClicked);
         }
 
-        if (animatedTextRect == null && textInfo != null)
+        CacheAnimatedRect();
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+
+        if (_isHovered)
         {
-            animatedTextRect = textInfo.GetComponent<RectTransform>();
+            CursorController.instance?.SetCursorState(CursorState.DefaultRounded);
         }
+
+        _isHovered = false;
 
         if (animatedTextRect != null)
         {
-            originalScale = animatedTextRect.localScale;
-        }
-
-        if (applyAlternateStyleOnStart)
-        {
-            SetAlternateStyle(useAlternateStyle);
+            animatedTextRect.DOKill();
+            animatedTextRect.localScale = _originalScale;
         }
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        
+
         if (button != null) button.onClick.RemoveListener(HandleOnButtonClicked);
-        if (!gameObject.scene.isLoaded) return;
         if (animatedTextRect != null) animatedTextRect.DOKill();
     }
 
-    protected override void OnDisable()
+#if UNITY_EDITOR
+    protected override void OnValidate()
     {
-        base.OnDisable();
-        CursorController.instance?.SetCursorState(CursorState.DefaultRounded);
+        themeTransitionDuration = tweenDuration;
+        base.OnValidate();
+
+        if (Application.isPlaying) return;
+
+        UnityEditor.EditorApplication.delayCall += () =>
+        {
+            if (this == null) return;
+            if (button == null) TryGetComponent(out button);
+            if (animatedTextRect == null && textInfo != null) animatedTextRect = textInfo.rectTransform;
+        };
+    }
+#endif
+
+    private void CacheAnimatedRect()
+    {
+        if (animatedTextRect == null && textInfo != null)
+        {
+            animatedTextRect = textInfo.rectTransform;
+        }
+
+        if (animatedTextRect != null)
+        {
+            _originalScale = animatedTextRect.localScale;
+        }
+    }
+
+    protected override bool CanProcessInput() => IsInteractable();
+
+    protected override void OnHoldInputStateChanged()
+    {
+        UpdateScaleTween();
+    }
+
+    protected override void HandleActionTriggered()
+    {
+        base.HandleActionTriggered();
+        PlayQuickPunchScale();
+        OnClick?.Invoke();
     }
 
     private void HandleOnButtonClicked()
     {
-        if (button != null && !button.interactable) return;
+        if (!IsInteractable() || isHolding) return;
         OnClick?.Invoke();
     }
 
-    public void SetAlternateStyle(bool isAlternate)
-    {
-        useAlternateStyle = isAlternate;
-        ApplyVisualState(false, false); 
-    }
+    private bool IsInteractable() => button == null || button.interactable;
 
-    #region Pointer Events (Hover & Press)
+    #region Pointer & Navigation Events
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (button == null || !button.interactable) return;
-        ApplyVisualState(true, false);
-        CursorController.instance?.SetCursorState(CursorState.Hover); 
+        if (!IsInteractable()) return;
+        _isHovered = true;
+        UpdateScaleTween();
+        CursorController.instance?.SetCursorState(CursorState.Hover);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (button == null || !button.interactable) return;
-        ApplyVisualState(false, false);
-        CursorController.instance?.SetCursorState(CursorState.DefaultRounded); 
+        if (!IsInteractable()) return;
+        _isHovered = false;
+        SetExternalHoldInput(false);
+        UpdateScaleTween();
+        CursorController.instance?.SetCursorState(CursorState.DefaultRounded);
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (button == null || !button.interactable) return;
-        ApplyVisualState(true, true);
+        if (!IsInteractable() || eventData.button != PointerEventData.InputButton.Left) return;
+        SetExternalHoldInput(true);
+        UpdateScaleTween();
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        if (button == null || !button.interactable) return;
-        bool isStillHovering = eventData.pointerCurrentRaycast.gameObject != null && 
-                               (eventData.pointerCurrentRaycast.gameObject == gameObject || 
-                                eventData.pointerCurrentRaycast.gameObject.transform.IsChildOf(transform));
-        ApplyVisualState(isStillHovering, false);
+        if (!IsInteractable() || eventData.button != PointerEventData.InputButton.Left) return;
+
+        GameObject hitObj = eventData.pointerCurrentRaycast.gameObject;
+        _isHovered = hitObj != null && (hitObj == gameObject || hitObj.transform.IsChildOf(transform));
+
+        SetExternalHoldInput(false);
+        UpdateScaleTween();
+    }
+
+    public void OnSelect(BaseEventData eventData)
+    {
+        if (!IsInteractable()) return;
+        _isHovered = true;
+        UpdateScaleTween();
+    }
+
+    public void OnDeselect(BaseEventData eventData)
+    {
+        _isHovered = false;
+        SetExternalHoldInput(false);
+        UpdateScaleTween();
+    }
+
+    public void OnSubmit(BaseEventData eventData)
+    {
+        if (!IsInteractable() || isHolding) return;
+        PlayQuickPunchScale();
     }
     #endregion
 
-    private void ApplyVisualState(bool isHovered, bool isPressed)
+    private void UpdateScaleTween()
     {
         if (animatedTextRect == null) return;
 
-        int stateIndex = useAlternateStyle ? 1 : 0; 
-        
-        if (textDescriptionColorChanger != null) textDescriptionColorChanger.ChangeColorSmooth(stateIndex, tweenDuration);
-        if (textDescriptionFontChanger != null) textDescriptionFontChanger.ChangeFont(stateIndex);
-        
-        if (spriteInstructionBgColorChanger != null) spriteInstructionBgColorChanger.ChangeColorSmooth(stateIndex, tweenDuration);
-        if (textInstructionColorChanger != null) textInstructionColorChanger.ChangeColorSmooth(stateIndex, tweenDuration);
-        if (textInstructionFontChanger != null) textInstructionFontChanger.ChangeFont(stateIndex);
+        bool isPressed = IsCurrentlyHoldingInput;
 
         animatedTextRect.DOKill();
-        Vector3 targetScale = originalScale;
-        if (isHovered) targetScale = originalScale * hoverScale;
+        Vector3 targetScale = _originalScale;
+        if (_isHovered) targetScale *= hoverScale;
         if (isPressed) targetScale *= pressScaleModifier;
 
-        animatedTextRect.DOScale(targetScale, tweenDuration).SetEase(isPressed ? Ease.OutBack : tweenEase);
+        if (!Application.isPlaying)
+        {
+            animatedTextRect.localScale = targetScale;
+            return;
+        }
+
+        animatedTextRect.DOScale(targetScale, tweenDuration)
+            .SetEase(isPressed ? Ease.OutBack : tweenEase)
+            .SetUpdate(ignoreTimeScale);
+    }
+
+    private void PlayQuickPunchScale()
+    {
+        if (animatedTextRect == null || !Application.isPlaying) return;
+
+        animatedTextRect.DOKill();
+        Vector3 baseTarget = _isHovered ? _originalScale * hoverScale : _originalScale;
+        animatedTextRect.localScale = baseTarget * pressScaleModifier;
+        animatedTextRect.DOScale(baseTarget, tweenDuration)
+            .SetEase(Ease.OutBack)
+            .SetUpdate(ignoreTimeScale);
     }
 }

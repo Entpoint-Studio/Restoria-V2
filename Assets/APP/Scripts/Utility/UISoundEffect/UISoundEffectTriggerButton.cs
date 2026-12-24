@@ -6,19 +6,34 @@ using UnityEngine.UI;
 public class UISoundEffectTriggerButton : UISoundEffectTrigger
 {
     [SerializeField] private bool isConfirm = true;
-    private Button button;
+    private Button _button;
+    private ButtonInputInstructionUI _instructionButton;
 
     private void Awake()
     {
-        button = GetComponent<Button>();
-        button.onClick.AddListener(PlaySound);
+        _button = GetComponent<Button>();
+
+        // If paired with ButtonInputInstructionUI, bind to its OnClick so hold-to-confirm only plays SFX at 100%
+        // (and keyboard/gamepad InputAction shortcuts also trigger confirm SFX).
+        if (TryGetComponent(out _instructionButton))
+        {
+            _instructionButton.OnClick += PlaySound;
+        }
+        else if (_button != null)
+        {
+            _button.onClick.AddListener(PlaySound);
+        }
     }
 
     private void OnDestroy()
     {
-        if (button != null)
+        if (_instructionButton != null)
         {
-            button.onClick.RemoveListener(PlaySound);
+            _instructionButton.OnClick -= PlaySound;
+        }
+        if (_button != null)
+        {
+            _button.onClick.RemoveListener(PlaySound);
         }
     }
 

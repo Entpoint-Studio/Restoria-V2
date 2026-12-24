@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 // [CreateAssetMenu(fileName = "GamePad Icon Manager", menuName = "New GamePad Icon Manager")]
@@ -11,50 +10,40 @@ public class GamePadIconManager : ScriptableObject
     [SerializeField] private GamepadIcons nintendo;
     [SerializeField] private GamepadIcons ps4;
 
-    public Sprite GetIcon(string displayString, string deviceLayoutName, string controlPath)
+    public Sprite GetIcon(string controlPathOrDisplay, string deviceLayoutName, string unusedControlPath = null)
     {
-        if (string.IsNullOrEmpty(deviceLayoutName))
+        if (string.IsNullOrEmpty(deviceLayoutName) || string.IsNullOrEmpty(controlPathOrDisplay))
             return null;
 
-        // Handle null or empty display strings
-        if (string.IsNullOrEmpty(displayString))
-            return null;
-
-        // Check if this is a mouse/keyboard device
-        bool isMouseKeyboard = InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "Mouse") || 
-                              InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "Keyboard");
-
-        // Map display names to internal control paths
-        string mappedPath = displayString switch
+        if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "Mouse"))
         {
-            "RS/Up" => "rightStick/up",
-            "RS/Down" => "rightStick/down",
-            "RS/Left" => "rightStick/left",
-            "RS/Right" => "rightStick/right",
-            "LS/Up" => "leftStick/up",
-            "LS/Down" => "leftStick/down",
-            "LS/Left" => "leftStick/left",
-            "LS/Right" => "leftStick/right",
-            // Handle common Vector2 binding variations
-            "rightStick" => "rightStick",
-            "leftStick" => "leftStick",
-            "Right Stick" => "rightStick",
-            "Left Stick" => "leftStick",
-            // Only normalize to lowercase for gamepad inputs, preserve case for mouse/keyboard
-            _ => isMouseKeyboard ? displayString : displayString.ToLower()
-        };
+            return mouseKeyboard.GetSprite(controlPathOrDisplay);
+        }
 
-        Sprite icon = default;
-        if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "DualShockGamepad"))
-            icon = ps4.GetSprite(mappedPath);
-        else if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "SwitchProControllerHID"))
-            icon = nintendo.GetSprite(mappedPath);
-        else if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "XInputController"))
-            icon = xbox.GetSprite(mappedPath);
-        else if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "Mouse"))
-            icon = mouseKeyboard.GetSprite(mappedPath);
+        if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "Keyboard"))
+        {
+            return null;
+        }
 
-        return icon;
+        if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "DualShockGamepad") ||
+            InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "DualSenseGamepadHID"))
+        {
+            return ps4.GetSprite(controlPathOrDisplay);
+        }
+
+        if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "SwitchProControllerHID"))
+        {
+            return nintendo.GetSprite(controlPathOrDisplay);
+        }
+
+        if (InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "XInputController") ||
+            InputSystem.IsFirstLayoutBasedOnSecond(deviceLayoutName, "Gamepad"))
+        {
+            // Also acts as fallback for generic <Gamepad> bindings in Edit Mode & generic controllers
+            return xbox.GetSprite(controlPathOrDisplay);
+        }
+
+        return null;
     }
 
     [Serializable]
@@ -67,14 +56,15 @@ public class GamePadIconManager : ScriptableObject
 
         public Sprite GetSprite(string controlPath)
         {
-            // From the input system, we get the path of the control on device. So we can just
-            // map from that to the sprites we have for gamepads.
+            if (string.IsNullOrEmpty(controlPath)) return null;
+
             switch (controlPath)
             {
                 case "leftButton": return mouseLeftClick;
                 case "rightButton": return mouseRightClick;
                 case "middleButton": return mouseMiddleClick;
-                case "scroll/y": return mouseScoll;
+                case "scroll/y":
+                case "scroll": return mouseScoll;
             }
             return null;
         }
@@ -105,12 +95,12 @@ public class GamePadIconManager : ScriptableObject
 
         public Sprite GetSprite(string controlPath)
         {
-            // From the input system, we get the path of the control on device. So we can just
-            // map from that to the sprites we have for gamepads.
-            // Normalize to lowercase for consistent matching
-            string normalizedPath = controlPath?.ToLower() ?? "";
-            
-            switch (normalizedPath)
+            if (string.IsNullOrEmpty(controlPath)) return null;
+
+            // Fast case-insensitive comparisons avoid allocating a new string when already lowercase
+            string normalized = HasUpperCase(controlPath) ? controlPath.ToLowerInvariant() : controlPath;
+
+            switch (normalized)
             {
                 case "buttonsouth": return buttonSouth;
                 case "buttonnorth": return buttonNorth;
@@ -127,30 +117,42 @@ public class GamePadIconManager : ScriptableObject
                 case "dpad/down": return dpadDown;
                 case "dpad/left": return dpadLeft;
                 case "dpad/right": return dpadRight;
-                // Left stick variations
+                case "leftstick":
+                case "left stick":
                 case "ls/up":
-                case "leftstick/up":
-                case "leftstick": return leftStick;
                 case "ls/down":
-                case "leftstick/down": return leftStick;
                 case "ls/left":
-                case "leftstick/left": return leftStick;
                 case "ls/right":
-                case "leftstick/right": return leftStick;
-                // Right stick variations
+                case "leftstick/up":
+                case "leftstick/down":
+                case "leftstick/left":
+                case "leftstick/right":
+                    return leftStick;
+                case "rightstick":
+                case "right stick":
                 case "rs/up":
-                case "rightstick/up":
                 case "rs/down":
-                case "rightstick/down":
                 case "rs/left":
-                case "rightstick/left":
                 case "rs/right":
+                case "rightstick/up":
+                case "rightstick/down":
+                case "rightstick/left":
                 case "rightstick/right":
-                case "rightstick": return rightStick;
+                    return rightStick;
                 case "leftstickpress": return leftStickPress;
                 case "rightstickpress": return rightStickPress;
             }
             return null;
+        }
+
+        private static bool HasUpperCase(string s)
+        {
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c >= 'A' && c <= 'Z') return true;
+            }
+            return false;
         }
     }
 }

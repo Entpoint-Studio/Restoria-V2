@@ -3,14 +3,23 @@ using TMPro;
 using DG.Tweening;
 
 [RequireComponent(typeof(TMP_Text))]
-public class TextColorChanger : MonoBehaviour
+public class TextColorChanger : MonoBehaviour, IThemeStyleable
 {
     [SerializeField] private TMP_Text tmpText;
-    public Color[] color; 
+    public Color[] color;
+
+    private TMP_Text TargetText
+    {
+        get
+        {
+            if (tmpText == null) TryGetComponent(out tmpText);
+            return tmpText;
+        }
+    }
 
     private void Awake()
     {
-        if (tmpText == null) tmpText = GetComponent<TMP_Text>();
+        _ = TargetText;
     }
 
     private void OnDestroy()
@@ -18,21 +27,45 @@ public class TextColorChanger : MonoBehaviour
         if (tmpText != null) tmpText.DOKill();
     }
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (tmpText == null) TryGetComponent(out tmpText);
+    }
+#endif
+
+    public void ApplyTheme(int styleIndex, float duration)
+    {
+        ChangeColorSmooth(styleIndex, duration);
+    }
+
     public void ChangeColor(int index)
     {
-        if (tmpText != null && index >= 0 && index < color.Length)
-        {
-            tmpText.DOKill();
-            tmpText.color = color[index];
-        }
+        TMP_Text txt = TargetText;
+        if (txt == null || color == null || index < 0 || index >= color.Length) return;
+
+        if (Application.isPlaying) txt.DOKill();
+        if (txt.color == color[index]) return;
+
+        txt.color = color[index];
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying) UnityEditor.EditorUtility.SetDirty(txt);
+#endif
     }
 
     public void ChangeColorSmooth(int index, float duration)
     {
-        if (tmpText != null && index >= 0 && index < color.Length)
+        if (!Application.isPlaying || duration <= 0f)
         {
-            tmpText.DOKill();
-            tmpText.DOColor(color[index], duration).SetUpdate(true);
+            ChangeColor(index);
+            return;
         }
+
+        TMP_Text txt = TargetText;
+        if (txt == null || color == null || index < 0 || index >= color.Length) return;
+
+        txt.DOKill();
+        txt.DOColor(color[index], duration).SetUpdate(true);
     }
 }
