@@ -6153,6 +6153,7 @@ MonoBehaviour:
   viewportPadding: 0.15
   requiredTutorialPanOffset: 0.15
   sphereRenderer: {fileID: 1554462531}
+  minCameraClearance: 0.1
 --- !u!23 &240419236
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8737,6 +8738,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 2594754268444725741, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2596229567394185725, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8799,7 +8804,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2596229567394185725, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 36.015
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 2596229567394185725, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -8819,23 +8824,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 47.03
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -10.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4195976361242146189, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_fontSize
@@ -8900,6 +8909,10 @@ PrefabInstance:
     - target: {fileID: 7174788357869143552, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7484420370953948541, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7533208303671816341, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchorMax.y
@@ -8972,6 +8985,10 @@ PrefabInstance:
     - target: {fileID: 8393793668555293663, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_Layer
       value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8393793668555293663, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10731,7 +10748,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2596229567394185725, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 34.864998
+      value: 93.595
       objectReference: {fileID: 0}
     - target: {fileID: 2596229567394185725, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -10751,11 +10768,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_SizeDelta.x
@@ -10767,11 +10784,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 44.73
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -10.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4195976361242146189, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_text
@@ -11007,7 +11024,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8317633263625475240, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_text
-      value: 
+      value: to rotate artifact
       objectReference: {fileID: 0}
     - target: {fileID: 8317633263625475240, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_fontSize
@@ -14884,7 +14901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2596229567394185725, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 34.864998
+      value: 102.2
       objectReference: {fileID: 0}
     - target: {fileID: 2596229567394185725, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -14904,11 +14921,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_SizeDelta.x
@@ -14920,11 +14937,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 44.73
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -10.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4195976361242146189, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_text
@@ -15160,7 +15177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8317633263625475240, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_text
-      value: 
+      value: to grab & cleaning
       objectReference: {fileID: 0}
     - target: {fileID: 8317633263625475240, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_fontSize
@@ -15787,6 +15804,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 228952981829176169, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 228952981829176169, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_Color.b
       value: 0.019607844
       objectReference: {fileID: 0}
@@ -15840,11 +15861,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1701600106505507516, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_fontSize
-      value: 60
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 1701600106505507516, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_fontSizeBase
-      value: 60
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 4009351290740636880, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_Name
@@ -15948,11 +15969,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6200343798872231526, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6200343798872231526, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6200343798872231526, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_SizeDelta.x
@@ -15960,7 +15981,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6200343798872231526, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -30
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6407055669889038493, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_Pivot.x
@@ -23977,8 +23998,24 @@ PrefabInstance:
       value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 1701600106505507516, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.9843137
+      objectReference: {fileID: 0}
+    - target: {fileID: 1701600106505507516, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.9843137
+      objectReference: {fileID: 0}
+    - target: {fileID: 1701600106505507516, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.9843137
+      objectReference: {fileID: 0}
+    - target: {fileID: 1701600106505507516, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_fontSizeBase
       value: 36
+      objectReference: {fileID: 0}
+    - target: {fileID: 1701600106505507516, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294704123
       objectReference: {fileID: 0}
     - target: {fileID: 4009351290740636880, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_Name
@@ -24074,11 +24111,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6200343798872231526, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6200343798872231526, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6200343798872231526, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_SizeDelta.x
@@ -24086,7 +24123,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6200343798872231526, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -30
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6407055669889038493, guid: 40714cbe1477f9d4f8874cc57df08804, type: 3}
       propertyPath: m_AnchorMax.y
@@ -43671,8 +43708,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb7d193510d692d4b97db2ce5f76fe3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  editorPreviewController: 0
   inputAction: {fileID: 4800630503277024153, guid: 826cab8b04e5f4b9bade691514336b11, type: 3}
-  isHolding: 0
   localizedInfo:
     m_TableReference:
       m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
@@ -43682,7 +43719,48 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  showPrefix: 0
+  textPrefix: {fileID: 0}
+  localizedPrefix:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isHolding: 0
+  holdProgressContainer: {fileID: 0}
+  holdFillImage: {fileID: 0}
+  listenToInputAction: 1
+  holdDuration: 1.2
+  holdDecayRate: 3
+  showHoldPrefixInText: 0
+  ignoreTimeScale: 1
+  hideUntilAnyInput: 0
+  canvasGroup: {fileID: 0}
+  startHiddenOnEnable: 1
+  idleHideDelay: 3
+  fadeDuration: 0.25
+  mouseWakeThreshold: 4
+  requireVisibleToTriggerTap: 1
   textStyle: 1
+  applyTypographyToPrefix: 1
+  useAlternateStyle: 0
+  applyAlternateStyleOnStart: 1
+  themeTransitionDuration: 0.2
+  autoDiscoverChildThemeChangers: 0
+  textPrefixColorChanger: {fileID: 0}
+  textPrefixFontChanger: {fileID: 0}
+  textDescriptionColorChanger: {fileID: 0}
+  textDescriptionFontChanger: {fileID: 0}
+  spriteInstructionBgColorChanger: {fileID: 0}
+  textInstructionColorChanger: {fileID: 0}
+  textInstructionFontChanger: {fileID: 0}
+  holdOutlineColorChanger: {fileID: 0}
+  holdFillColorChanger: {fileID: 0}
+  extraThemeChangers: []
   customText: 0
   hideEverythingIfNotController: 0
   hideEverythingIfController: 0
@@ -43694,11 +43772,6 @@ MonoBehaviour:
   gamePadIconManager: {fileID: 11400000, guid: 1baee3dc73446d64594fb442338fd6b8, type: 2}
   contentSizeFitter: {fileID: 0}
   horizontalLayoutGroup: {fileID: 0}
-  defaultPadding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
   references:
     version: 2
     RefIds: []
@@ -44579,8 +44652,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb7d193510d692d4b97db2ce5f76fe3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  editorPreviewController: 0
   inputAction: {fileID: 0}
-  isHolding: 0
   localizedInfo:
     m_TableReference:
       m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
@@ -44590,7 +44663,48 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  showPrefix: 0
+  textPrefix: {fileID: 0}
+  localizedPrefix:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isHolding: 0
+  holdProgressContainer: {fileID: 0}
+  holdFillImage: {fileID: 0}
+  listenToInputAction: 1
+  holdDuration: 1.2
+  holdDecayRate: 3
+  showHoldPrefixInText: 0
+  ignoreTimeScale: 1
+  hideUntilAnyInput: 0
+  canvasGroup: {fileID: 0}
+  startHiddenOnEnable: 1
+  idleHideDelay: 3
+  fadeDuration: 0.25
+  mouseWakeThreshold: 4
+  requireVisibleToTriggerTap: 1
   textStyle: 4
+  applyTypographyToPrefix: 1
+  useAlternateStyle: 0
+  applyAlternateStyleOnStart: 1
+  themeTransitionDuration: 0.2
+  autoDiscoverChildThemeChangers: 0
+  textPrefixColorChanger: {fileID: 0}
+  textPrefixFontChanger: {fileID: 0}
+  textDescriptionColorChanger: {fileID: 0}
+  textDescriptionFontChanger: {fileID: 0}
+  spriteInstructionBgColorChanger: {fileID: 0}
+  textInstructionColorChanger: {fileID: 0}
+  textInstructionFontChanger: {fileID: 0}
+  holdOutlineColorChanger: {fileID: 0}
+  holdFillColorChanger: {fileID: 0}
+  extraThemeChangers: []
   customText: 0
   hideEverythingIfNotController: 0
   hideEverythingIfController: 0
@@ -44602,11 +44716,6 @@ MonoBehaviour:
   gamePadIconManager: {fileID: 11400000, guid: 1baee3dc73446d64594fb442338fd6b8, type: 2}
   contentSizeFitter: {fileID: 2373799166647545395}
   horizontalLayoutGroup: {fileID: 0}
-  defaultPadding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
   references:
     version: 2
     RefIds: []
@@ -44622,8 +44731,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb7d193510d692d4b97db2ce5f76fe3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  editorPreviewController: 0
   inputAction: {fileID: 0}
-  isHolding: 0
   localizedInfo:
     m_TableReference:
       m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
@@ -44633,7 +44742,48 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  showPrefix: 0
+  textPrefix: {fileID: 0}
+  localizedPrefix:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isHolding: 0
+  holdProgressContainer: {fileID: 0}
+  holdFillImage: {fileID: 0}
+  listenToInputAction: 1
+  holdDuration: 1.2
+  holdDecayRate: 3
+  showHoldPrefixInText: 0
+  ignoreTimeScale: 1
+  hideUntilAnyInput: 0
+  canvasGroup: {fileID: 0}
+  startHiddenOnEnable: 1
+  idleHideDelay: 3
+  fadeDuration: 0.25
+  mouseWakeThreshold: 4
+  requireVisibleToTriggerTap: 1
   textStyle: 4
+  applyTypographyToPrefix: 1
+  useAlternateStyle: 0
+  applyAlternateStyleOnStart: 1
+  themeTransitionDuration: 0.2
+  autoDiscoverChildThemeChangers: 0
+  textPrefixColorChanger: {fileID: 0}
+  textPrefixFontChanger: {fileID: 0}
+  textDescriptionColorChanger: {fileID: 0}
+  textDescriptionFontChanger: {fileID: 0}
+  spriteInstructionBgColorChanger: {fileID: 0}
+  textInstructionColorChanger: {fileID: 0}
+  textInstructionFontChanger: {fileID: 0}
+  holdOutlineColorChanger: {fileID: 0}
+  holdFillColorChanger: {fileID: 0}
+  extraThemeChangers: []
   customText: 0
   hideEverythingIfNotController: 0
   hideEverythingIfController: 0
@@ -44645,11 +44795,6 @@ MonoBehaviour:
   gamePadIconManager: {fileID: 11400000, guid: 1baee3dc73446d64594fb442338fd6b8, type: 2}
   contentSizeFitter: {fileID: 2373799165490215023}
   horizontalLayoutGroup: {fileID: 0}
-  defaultPadding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
   references:
     version: 2
     RefIds: []
@@ -44665,8 +44810,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb7d193510d692d4b97db2ce5f76fe3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  editorPreviewController: 0
   inputAction: {fileID: 0}
-  isHolding: 0
   localizedInfo:
     m_TableReference:
       m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
@@ -44676,7 +44821,48 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  showPrefix: 0
+  textPrefix: {fileID: 0}
+  localizedPrefix:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isHolding: 0
+  holdProgressContainer: {fileID: 0}
+  holdFillImage: {fileID: 0}
+  listenToInputAction: 1
+  holdDuration: 1.2
+  holdDecayRate: 3
+  showHoldPrefixInText: 0
+  ignoreTimeScale: 1
+  hideUntilAnyInput: 0
+  canvasGroup: {fileID: 0}
+  startHiddenOnEnable: 1
+  idleHideDelay: 3
+  fadeDuration: 0.25
+  mouseWakeThreshold: 4
+  requireVisibleToTriggerTap: 1
   textStyle: 4
+  applyTypographyToPrefix: 1
+  useAlternateStyle: 0
+  applyAlternateStyleOnStart: 1
+  themeTransitionDuration: 0.2
+  autoDiscoverChildThemeChangers: 0
+  textPrefixColorChanger: {fileID: 0}
+  textPrefixFontChanger: {fileID: 0}
+  textDescriptionColorChanger: {fileID: 0}
+  textDescriptionFontChanger: {fileID: 0}
+  spriteInstructionBgColorChanger: {fileID: 0}
+  textInstructionColorChanger: {fileID: 0}
+  textInstructionFontChanger: {fileID: 0}
+  holdOutlineColorChanger: {fileID: 0}
+  holdFillColorChanger: {fileID: 0}
+  extraThemeChangers: []
   customText: 0
   hideEverythingIfNotController: 0
   hideEverythingIfController: 0
@@ -44688,11 +44874,6 @@ MonoBehaviour:
   gamePadIconManager: {fileID: 11400000, guid: 1baee3dc73446d64594fb442338fd6b8, type: 2}
   contentSizeFitter: {fileID: 2373799165400803431}
   horizontalLayoutGroup: {fileID: 0}
-  defaultPadding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
   references:
     version: 2
     RefIds: []
@@ -45797,7 +45978,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 38.934998, y: -80.5}
+  m_AnchoredPosition: {x: 155.31, y: -80.5}
   m_SizeDelta: {x: 0, y: 21}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2596229567048785605
@@ -45819,7 +46000,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 38.434998, y: -49.5}
+  m_AnchoredPosition: {x: 60.130005, y: -49.5}
   m_SizeDelta: {x: 0, y: 21}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2596229567911778449
@@ -45841,7 +46022,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40.315002, y: -18.5}
+  m_AnchoredPosition: {x: 121.009995, y: -18.5}
   m_SizeDelta: {x: 0, y: 21}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &2607035730886038246
@@ -46199,8 +46380,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c8718c31e519314c90744afdf32126e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  editorPreviewController: 0
   inputAction: {fileID: 1208208910}
-  isHolding: 0
   localizedInfo:
     m_TableReference:
       m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
@@ -46210,7 +46391,48 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  showPrefix: 0
+  textPrefix: {fileID: 0}
+  localizedPrefix:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isHolding: 0
+  holdProgressContainer: {fileID: 0}
+  holdFillImage: {fileID: 0}
+  listenToInputAction: 1
+  holdDuration: 1.2
+  holdDecayRate: 3
+  showHoldPrefixInText: 0
+  ignoreTimeScale: 1
+  hideUntilAnyInput: 0
+  canvasGroup: {fileID: 0}
+  startHiddenOnEnable: 1
+  idleHideDelay: 3
+  fadeDuration: 0.25
+  mouseWakeThreshold: 4
+  requireVisibleToTriggerTap: 1
   textStyle: 2
+  applyTypographyToPrefix: 1
+  useAlternateStyle: 0
+  applyAlternateStyleOnStart: 0
+  themeTransitionDuration: 0.2
+  autoDiscoverChildThemeChangers: 0
+  textPrefixColorChanger: {fileID: 0}
+  textPrefixFontChanger: {fileID: 0}
+  textDescriptionColorChanger: {fileID: 0}
+  textDescriptionFontChanger: {fileID: 0}
+  spriteInstructionBgColorChanger: {fileID: 0}
+  textInstructionColorChanger: {fileID: 0}
+  textInstructionFontChanger: {fileID: 0}
+  holdOutlineColorChanger: {fileID: 0}
+  holdFillColorChanger: {fileID: 0}
+  extraThemeChangers: []
   customText: 0
   hideEverythingIfNotController: 0
   hideEverythingIfController: 0
@@ -46222,24 +46444,12 @@ MonoBehaviour:
   gamePadIconManager: {fileID: 11400000, guid: 1baee3dc73446d64594fb442338fd6b8, type: 2}
   contentSizeFitter: {fileID: 0}
   horizontalLayoutGroup: {fileID: 0}
-  defaultPadding:
-    m_Left: 20
-    m_Right: 20
-    m_Top: 0
-    m_Bottom: 0
   button: {fileID: 943456346313903947}
   animatedTextRect: {fileID: 2000807083221716193}
-  textDescriptionColorChanger: {fileID: 0}
-  textDescriptionFontChanger: {fileID: 0}
-  spriteInstructionBgColorChanger: {fileID: 0}
-  textInstructionColorChanger: {fileID: 0}
-  textInstructionFontChanger: {fileID: 0}
   hoverScale: 1.1
   pressScaleModifier: 0.95
   tweenDuration: 0.2
   tweenEase: 6
-  useAlternateStyle: 0
-  applyAlternateStyleOnStart: 0
   references:
     version: 2
     RefIds: []
@@ -47942,8 +48152,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32
-  m_fontSizeBase: 32
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -58733,7 +58943,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: to zoom or rotate
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2ed3cb5592c73cc478df7268f8002121, type: 2}
   m_sharedMaterial: {fileID: -828601511121429308, guid: 2ed3cb5592c73cc478df7268f8002121, type: 2}
@@ -58825,7 +59035,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: Drag
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2ed3cb5592c73cc478df7268f8002121, type: 2}
   m_sharedMaterial: {fileID: -828601511121429308, guid: 2ed3cb5592c73cc478df7268f8002121, type: 2}
@@ -58917,7 +59127,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: Artifact to separate pieces
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2ed3cb5592c73cc478df7268f8002121, type: 2}
   m_sharedMaterial: {fileID: -828601511121429308, guid: 2ed3cb5592c73cc478df7268f8002121, type: 2}

@@ -125,7 +125,7 @@ Material:
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _ClueStrength: 0
-    - _Cull: 0
+    - _Cull: 2
     - _Cutoff: 0.5
     - _CycleTime: 2
     - _DetailAlbedoMapScale: 1
@@ -166,7 +166,6 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BackColor: {r: 0.16, g: 0.11, b: 0.08, a: 1}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _BlackoutColor: {r: 1, g: 1, b: 1, a: 1}
     - _ClueColor: {r: 2.9960785, g: 2.7523494, b: 0.40984103, a: 1}

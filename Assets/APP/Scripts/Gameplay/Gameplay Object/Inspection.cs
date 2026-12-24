@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using VContainer;
@@ -34,6 +35,11 @@ public class Inspection : MonoBehaviour
     [SerializeField] private float viewportPadding = 0.15f;
     [SerializeField] private float requiredTutorialPanOffset = 0.15f;
     [SerializeField] private Renderer sphereRenderer;
+
+    [Header("Camera Clearance")]
+    [SerializeField] private float minCameraClearance = 0.1f;
+
+    private readonly List<Renderer> _cachedRenderers = new();
 
     private bool _isWaitingPanTutorial;
     private Tween _panTutorialTween;
@@ -106,20 +112,35 @@ public class Inspection : MonoBehaviour
 
     void Update()
     {
-        // if (isDragging) return;
-        // transform.position = Vector3.SmoothDamp(
-        //     transform.position,
-        //     _targetPosition,
-        //     ref _zoomVelocity,
-        //     config.inspectionSmoothTime
-        // );
-        transform.position = Vector3.SmoothDamp(
+        bool canClamp = isContain && !isGameFinished && !isAssembling && _mainCamera != null;
+        if (canClamp)
+        {
+            Vector3 clampedTarget = ClampPositionToCameraClearance(_targetPosition, out bool targetWasClamped);
+            if (targetWasClamped)
+            {
+                _targetPosition = clampedTarget;
+                planeReference?.SetReferencePosition(_targetPosition);
+            }
+        }
+
+        Vector3 nextPosition = Vector3.SmoothDamp(
             transform.position,
             _targetPosition,
             ref _zoomVelocity,
             config.inspectionSmoothTime,
             config.inspectionZoomSpeed // Parameter batas kecepatan masuk di sini
         );
+
+        if (canClamp)
+        {
+            nextPosition = ClampPositionToCameraClearance(nextPosition, out bool actualWasClamped);
+            if (actualWasClamped)
+            {
+                _zoomVelocity = Vector3.zero;
+            }
+        }
+
+        transform.position = nextPosition;
     }
 
     public Transform GetAssemblyRoot() => assemblyRoot;
@@ -144,7 +165,7 @@ public class Inspection : MonoBehaviour
         viewportPos.x = Mathf.Clamp(viewportPos.x, viewportPadding, 1f - viewportPadding);
         viewportPos.y = Mathf.Clamp(viewportPos.y, viewportPadding, 1f - viewportPadding);
 
-        _targetPosition = _mainCamera.ViewportToWorldPoint(viewportPos);
+        _targetPosition = ClampPositionToCameraClearance(_mainCamera.ViewportToWorldPoint(viewportPos), out _);
 
         planeReference.SetReferencePosition(_targetPosition);
 
@@ -171,7 +192,7 @@ public class Inspection : MonoBehaviour
         currentViewport.x = initialViewport.x;
         currentViewport.y = initialViewport.y;
 
-        _targetPosition = _mainCamera.ViewportToWorldPoint(currentViewport);
+        _targetPosition = ClampPositionToCameraClearance(_mainCamera.ViewportToWorldPoint(currentViewport), out _);
         planeReference.SetReferencePosition(_targetPosition);
 
         if (gameplayManager.isTutorialAvailable && tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 2 && !_isWaitingResetPanTutorial)
@@ -205,6 +226,12 @@ public class Inspection : MonoBehaviour
         // Rotate vertical (up down)
         transform.Rotate(cameraRight, rotateX, Space.World);
 
+        _targetPosition = ClampPositionToCameraClearance(_targetPosition, out bool rotatedClamped);
+        if (rotatedClamped)
+        {
+            planeReference?.SetReferencePosition(_targetPosition);
+        }
+
         //rotate tutorial
         if (!tutorialService.IsProcessing && tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 2)
         {
@@ -233,7 +260,7 @@ public class Inspection : MonoBehaviour
 
         targetDistance = Mathf.Clamp(targetDistance, gameplayManager.zoomValue, _initialDistance);
 
-        _targetPosition = _mainCamera.transform.position + direction * targetDistance;
+        _targetPosition = ClampPositionToCameraClearance(_mainCamera.transform.position + direction * targetDistance, out _);
 
         planeReference.SetReferencePosition(_targetPosition);
 
@@ -287,5 +314,84 @@ public class Inspection : MonoBehaviour
     public void SetInspectionUsage(bool status) => isContain = status;
     private void HandleAssemblePerformed() => isAssembling = true;
     private void HandleAssembleFinished() => isAssembling = false;
+
+    private Vector3 ClampPositionToCameraClearance(Vector3 candidatePosition, out bool wasClamped)
+    {
+        wasClamped = false;
+        if (_mainCamera == null || assemblyRoot == null) return candidatePosition;
+
+        Transform camTf = _mainCamera.transform;
+        Vector3 camPos = camTf.position;
+        Vector3 camForward = camTf.forward;
+
+        float maxReach = ComputeForwardReachTowardCamera();
+        float minPivotDepth = _mainCamera.nearClipPlane + minCameraClearance + maxReach;
+
+        Vector3 offset = candidatePosition - camPos;
+        float currentDepth = Vector3.Dot(offset, camForward);
+        if (currentDepth >= minPivotDepth) return candidatePosition;
+
+        wasClamped = true;
+
+        float sqrDist = offset.sqrMagnitude;
+        if (sqrDist > 1e-6f)
+        {
+            Vector3 rayDir = offset / Mathf.Sqrt(sqrDist);
+            float cosTheta = Vector3.Dot(rayDir, camForward);
+            if (cosTheta > 0.15f)
+            {
+                return camPos + rayDir * (minPivotDepth / cosTheta);
+            }
+        }
+
+        return candidatePosition + camForward * (minPivotDepth - currentDepth);
+    }
+
+    private float ComputeForwardReachTowardCamera()
+    {
+        Vector3 camForward = _mainCamera.transform.forward;
+        Vector3 pivotPos = transform.position;
+        float maxReach = 0f;
+
+        assemblyRoot.GetComponentsInChildren(false, _cachedRenderers);
+        for (int i = 0; i < _cachedRenderers.Count; i++)
+        {
+            Renderer r = _cachedRenderers[i];
+            if (r == null || !r.enabled) continue;
+            if (!(r is MeshRenderer) && !(r is SkinnedMeshRenderer)) continue;
+
+            float reach;
+            if (r is MeshRenderer && r.TryGetComponent(out MeshFilter mf) && mf.sharedMesh != null)
+            {
+                Bounds localBounds = mf.sharedMesh.bounds;
+                Transform rt = r.transform;
+                Vector3 centerOffset = rt.TransformPoint(localBounds.center) - pivotPos;
+                Vector3 ext = localBounds.extents;
+                float halfExtentAlongForward =
+                    Mathf.Abs(Vector3.Dot(camForward, rt.TransformVector(ext.x, 0f, 0f))) +
+                    Mathf.Abs(Vector3.Dot(camForward, rt.TransformVector(0f, ext.y, 0f))) +
+                    Mathf.Abs(Vector3.Dot(camForward, rt.TransformVector(0f, 0f, ext.z)));
+                reach = Vector3.Dot(-camForward, centerOffset) + halfExtentAlongForward;
+            }
+            else
+            {
+                Bounds worldBounds = r.bounds;
+                Vector3 centerOffset = worldBounds.center - pivotPos;
+                Vector3 ext = worldBounds.extents;
+                float halfExtentAlongForward =
+                    Mathf.Abs(camForward.x) * ext.x +
+                    Mathf.Abs(camForward.y) * ext.y +
+                    Mathf.Abs(camForward.z) * ext.z;
+                reach = Vector3.Dot(-camForward, centerOffset) + halfExtentAlongForward;
+            }
+
+            if (reach > maxReach)
+            {
+                maxReach = reach;
+            }
+        }
+
+        return maxReach;
+    }
 
 }
