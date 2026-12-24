@@ -152,7 +152,7 @@ public class ObjectDetectionService : IInitializable, IDisposable, ITickable
         if (!IsValidPosition(screenPos)) return false;
 
         Ray ray = camera.ScreenPointToRay(screenPos);
-        return Physics.Raycast(ray, out hit);
+        return Physics.Raycast(ray, out hit, Mathf.Infinity, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
     }
 
     public void CacheDragDepth(IInteractObject target)
