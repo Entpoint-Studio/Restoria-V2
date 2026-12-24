@@ -6695,8 +6695,10 @@ MonoBehaviour:
   creditsContent: {fileID: 1693343145350098311}
   normalScrollSpeed: 150
   fastScrollSpeed: 450
+  autoCloseAtEnd: 0
   startingPositionY: -4441.5
   endPositionY: 4441.5
+  skipInstructionUI: {fileID: 1650946646571736597}
   buttonBackToMenu: {fileID: 4706174024801262067}
   buttonDiscord: {fileID: 7463928649514339713}
   buttonInstagram: {fileID: 5396306603811507282}
@@ -9111,7 +9113,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &9029618879669771404
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9631,7 +9633,7 @@ PrefabInstance:
       objectReference: {fileID: -7457673393360996379, guid: 826cab8b04e5f4b9bade691514336b11, type: 3}
     - target: {fileID: 1751934936279411221, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: holdDuration
-      value: 2
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 1751934936279411221, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: hideUntilAnyInput
@@ -9760,6 +9762,18 @@ PrefabInstance:
     - target: {fileID: 3674775667344066674, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695427013267438312, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+      propertyPath: m_Color.b
+      value: 0.019607844
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695427013267438312, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+      propertyPath: m_Color.g
+      value: 0.09411765
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695427013267438312, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+      propertyPath: m_Color.r
+      value: 0.13725491
       objectReference: {fileID: 0}
     - target: {fileID: 4152606960947179313, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
       propertyPath: color.Array.data[0].b
@@ -9962,6 +9976,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+--- !u!114 &1650946646571736597 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1751934936279411221, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}
+  m_PrefabInstance: {fileID: 1060959110230455296}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb7d193510d692d4b97db2ce5f76fe3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &3080147382963647997 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2596229567394185725, guid: 12eee09b7721826499c95c9d4acebff0, type: 3}

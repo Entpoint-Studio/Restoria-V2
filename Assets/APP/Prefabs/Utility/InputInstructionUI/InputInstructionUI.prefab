@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 7533208303671816341}
   - component: {fileID: 6967026074668555200}
   - component: {fileID: 7174788357869143552}
+  - component: {fileID: 756020401577211680}
+  - component: {fileID: 8544004607152748172}
   m_Layer: 5
   m_Name: Prefix
   m_TagString: Untagged
@@ -34,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 51.63, y: -46.5}
-  m_SizeDelta: {x: 103.26, y: 63}
+  m_AnchoredPosition: {x: 51.63, y: -39}
+  m_SizeDelta: {x: 103.26, y: 28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6967026074668555200
 CanvasRenderer:
@@ -137,6 +139,36 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &756020401577211680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769732837037985928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adf4171d9fde0964094bec8b6cca78ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextColorChanger
+  tmpText: {fileID: 7174788357869143552}
+  color:
+  - {r: 0.13725491, g: 0.09411765, b: 0.019607844, a: 1}
+  - {r: 0.9843137, g: 0.9843137, b: 0.9843137, a: 1}
+--- !u!114 &8544004607152748172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769732837037985928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5914f52502389a342997501606e101a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextFontChanger
+  availableFonts: []
+  targetText: {fileID: 7174788357869143552}
 --- !u!1 &1060252735967076025
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,7 +281,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 63}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6386395760122544673
 CanvasRenderer:
@@ -593,7 +625,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 56}
+  m_SizeDelta: {x: 0, y: 93}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2671835270815352097
 CanvasRenderer:
@@ -688,8 +720,8 @@ MonoBehaviour:
   applyAlternateStyleOnStart: 1
   themeTransitionDuration: 0.2
   autoDiscoverChildThemeChangers: 1
-  textPrefixColorChanger: {fileID: 0}
-  textPrefixFontChanger: {fileID: 0}
+  textPrefixColorChanger: {fileID: 756020401577211680}
+  textPrefixFontChanger: {fileID: 8544004607152748172}
   textDescriptionColorChanger: {fileID: 8186578663033623374}
   textDescriptionFontChanger: {fileID: 4890542537774050998}
   spriteInstructionBgColorChanger: {fileID: 5433868324012641272}
@@ -804,7 +836,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 40}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &3101559066054301958
 CanvasRenderer:

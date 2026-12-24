@@ -188,11 +188,13 @@ public class InputInstructionUI : MonoBehaviour
         if (localizedInfo != null && !localizedInfo.IsEmpty)
         {
             localizedInfo.StringChanged += OnLocalizedStringChanged;
+            localizedInfo.RefreshString();
         }
 
         if (localizedPrefix != null && !localizedPrefix.IsEmpty)
         {
             localizedPrefix.StringChanged += OnLocalizedPrefixChanged;
+            localizedPrefix.RefreshString();
         }
 
         ResetHoldState();
@@ -454,22 +456,33 @@ public class InputInstructionUI : MonoBehaviour
     {
         if (textPrefix == null) return;
 
-        if (!customText && localizedPrefix != null && !localizedPrefix.IsEmpty && Application.isPlaying)
+        if (!customText && localizedPrefix != null && !localizedPrefix.IsEmpty)
         {
-            string resolved = !string.IsNullOrEmpty(_currentTranslatedPrefix)
-                ? _currentTranslatedPrefix
-                : LocalizationFallbackHelper.GetText(localizedPrefix, textPrefix.text);
-
-            if (_lastAppliedPrefixText != resolved)
+            if (Application.isPlaying)
             {
-                _lastAppliedPrefixText = resolved;
-                textPrefix.text = resolved;
+                string resolved = !string.IsNullOrEmpty(_currentTranslatedPrefix)
+                    ? _currentTranslatedPrefix
+                    : LocalizationFallbackHelper.GetText(localizedPrefix, textPrefix.text);
+
+                if (_lastAppliedPrefixText != resolved)
+                {
+                    _lastAppliedPrefixText = resolved;
+                    textPrefix.text = resolved;
+                    textPrefix.ForceMeshUpdate();
+                }
+            }
+#if UNITY_EDITOR
+            else
+            {
+                string preview = ResolveEditorPreviewText(localizedPrefix);
+                if (!string.IsNullOrEmpty(preview) && textPrefix.text != preview)
+                {
+                    textPrefix.text = preview;
+                    UnityEditor.EditorUtility.SetDirty(textPrefix);
+                }
                 textPrefix.ForceMeshUpdate();
             }
-        }
-        else if (!Application.isPlaying)
-        {
-            textPrefix.ForceMeshUpdate();
+#endif
         }
 
         if (triggerLayoutRefresh)
@@ -492,6 +505,11 @@ public class InputInstructionUI : MonoBehaviour
             _holdController.ReleaseLatch();
         }
         OnHoldInputStateChanged();
+    }
+
+    public void SetExternalHold(bool holding)
+    {
+        SetExternalHoldInput(holding);
     }
 
     private void UpdateInputActionState(bool wasAwakeBeforeFrame)
@@ -642,8 +660,10 @@ public class InputInstructionUI : MonoBehaviour
     {
         if (inputAction == null || inputAction.action == null)
         {
+            UpdateTextDisplay(triggerLayoutRefresh: false);
             RefreshPrefixVisibility();
             RefreshHoldBarVisibility();
+            RefreshLayout();
             return;
         }
 
@@ -776,20 +796,37 @@ public class InputInstructionUI : MonoBehaviour
         {
             if (Application.isPlaying)
             {
-                bool prependHold = isHolding && showHoldPrefixInText;
-                string targetText = prependHold ? $"(Hold) {_currentTranslatedInfo}" : _currentTranslatedInfo;
-
-                if (_lastAppliedInfoText != targetText)
+                // Don't overwrite existing Inspector text with "" during Awake() before StringChanged fires
+                if (!string.IsNullOrEmpty(_currentTranslatedInfo) || localizedInfo == null || localizedInfo.IsEmpty)
                 {
-                    _lastAppliedInfoText = targetText;
-                    textInfo.text = targetText;
-                    textInfo.ForceMeshUpdate();
+                    bool prependHold = isHolding && showHoldPrefixInText;
+                    string targetText = prependHold ? $"(Hold) {_currentTranslatedInfo}" : _currentTranslatedInfo;
+
+                    if (_lastAppliedInfoText != targetText)
+                    {
+                        _lastAppliedInfoText = targetText;
+                        textInfo.text = targetText;
+                        textInfo.ForceMeshUpdate();
+                    }
                 }
             }
+#if UNITY_EDITOR
             else
             {
+                string preview = ResolveEditorPreviewText(localizedInfo);
+                if (!string.IsNullOrEmpty(preview))
+                {
+                    bool prependHold = isHolding && showHoldPrefixInText;
+                    string targetPreview = prependHold ? $"(Hold) {preview}" : preview;
+                    if (textInfo.text != targetPreview)
+                    {
+                        textInfo.text = targetPreview;
+                        UnityEditor.EditorUtility.SetDirty(textInfo);
+                    }
+                }
                 textInfo.ForceMeshUpdate();
             }
+#endif
         }
 
         if (triggerLayoutRefresh)
@@ -818,4 +855,31 @@ public class InputInstructionUI : MonoBehaviour
     {
     }
     #endregion
+
+    #if UNITY_EDITOR
+    private static string ResolveEditorPreviewText(LocalizedString locString)
+    {
+        if (locString == null || locString.IsEmpty) return null;
+
+        var collection = UnityEditor.Localization.LocalizationEditorSettings.GetStringTableCollection(locString.TableReference);
+        if (collection == null) return null;
+
+        UnityEngine.Localization.Tables.StringTable table = null;
+        foreach (var t in collection.StringTables)
+        {
+            if (t == null) continue;
+            table = t;
+            if (t.LocaleIdentifier.Code.StartsWith("en", StringComparison.OrdinalIgnoreCase))
+                break;
+        }
+
+        if (table == null) return null;
+
+        var entry = locString.TableEntryReference.ReferenceType == UnityEngine.Localization.Tables.TableEntryReference.Type.Id
+            ? table.GetEntry(locString.TableEntryReference.KeyId)
+            : table.GetEntry(locString.TableEntryReference.Key);
+
+        return entry?.LocalizedValue;
+    }
+#endif
 }

@@ -34,39 +34,39 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281156
-    m_Localized: 
+    m_Localized: Sebuah keris! Siapa sangka aku mendapat artefak Indonesia secepat itu di pekerjaan ini. Senang sekali Bu Hannah ingat padaku saat memberikan pekerjaan ini. Ukiran-ukirannya yang rumit indah sekali. Seolah-olah aku terhipnotis. Menarik bahwa sesuatu yang begitu indah bisa menyakiti seseorang dengan begitu besarnya...
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281157
-    m_Localized: 
+    m_Localized: Amulet kumbang bersayap! Warnanya begitu hidup, birunya cerah sekali... Amulet ini melambangkan kelahiran kembali, tetapi tetap saja, ini adalah amulet untuk pemakaman. Sebenarnya aku tidak ingin membahas diriku lagi, tapi aku sungguh mengira rasa seperti ditusuk-tusuk di dalam diriku akan perlahan berkurang setiap kali orang tuaku melakukan hal seperti ini. Ternyata, rasanya masih sama menyakitkannya sampai hari ini...
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281162
-    m_Localized: 
+    m_Localized: Ngomong-ngomong soal sesuatu yang indah tapi menyakitkan... aku sebenarnya enggan mengakuinya, tapi belakangan ini Stella terus saja memenuhi pikiranku. Apalagi setelah Ibu menelepon kemarin dan sebagian besar percakapan kami justru membahas tentang penghargaan yang diterima Stella minggu lalu.
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281163
-    m_Localized: 
+    m_Localized: Aku mengerti, bahkan aku pun bangga padanya. Dia sangat hebat dalam bidangnya. Tapi, apakah salah kalau aku berharap Ibu juga bisa merasa bangga karena aku diterima bekerja di The Grand Museum? Ibu tahu bahwa ini adalah museum terbesar di negara ini. Ibu tahu sudah sejak lama aku bermimpi untuk bisa bekerja di sini.
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281164
-    m_Localized: 
+    m_Localized: Di minggu saat aku mulai bekerja di museum impianku, Ibu hanya bisa membahas hal itu selama 5 menit sebelum kembali membicarakan bagaimana para direktur memberikan ucapan selamat secara pribadi kepada Stella, mentraktir semua orang makan malam, memberikan bonus besar, serta mengirimkan sejumlah besar uang kepada orang tua saya...
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281165
-    m_Localized: 
+    m_Localized: Sekali lagi, aku juga bangga dan kagum pada Kakak, tapi... tidak bisakah Ibu bangga padaku juga...? Aku juga sudah berjuang keras demi mengejar impianku...
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281167
-    m_Localized: 
+    m_Localized: Aku masih belum bisa melupakan percakapanku dengan Ibu. Kupikir setidaknya dia akan merasa sedikit lebih bangga padaku karena aku berhasil masuk ke museum besar ini... Sepertinya memang tidak ada yang berubah sejak dulu.
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281168
-    m_Localized: 
+    m_Localized: "Aku benar-benar tertampar saat seorang teman lama bertanya kenapa aku bekerja begitu keras di sekolah, di bangku kuliah, atau dalam setiap hal kecil yang aku lakukan. Dia menyebut aku sebagai seseorang yang \u201Cberusaha terlalu keras\u201D, tapi dengan cara yang sangat lembut dan penuh perhatian. Saat itu, aku tidak punya jawabannya."
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281169
-    m_Localized: 
+    m_Localized: Kurasa aku belum pernah benar-benar memikirkan ini, tapi setelah obrolan itu, aku belum bisa berhenti memikirkannya. Makin dipikir, aku makin sadar kalau sepertinya aku berusaha menutupi perasaan kalau aku kecil dan tidak berarti karena terus-menerus dibanding-bandingkan dengan Stella.
     m_Metadata:
       m_Items: []
   - m_Id: 3214111281170
@@ -127,6 +127,251 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3214111281184
     m_Localized: Semoga akan ada lebih banyak lagi perayaan ulang tahun (dan banyak hal lainnya) bersama Mama!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163239231488
+    m_Localized: "Koin bertuliskan \u201CChong Ning Tong Bao\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163318923264
+    m_Localized: Karakter-karakter pada koin ini menampilkan gaya kaligrafi khas Kaisar Huizong, yang dikenal sebagai gaya "emas ramping" karena menyerupai untaian halus logam mulia tersebut. Kaisar Huizong berupaya menampilkan dirinya sebagai sosok yang memiliki selera tinggi melalui berbagai cara. Tulisan-tulisannya sering kali dipahat pada batu atau logam, seperti yang terlihat di sini, dan disebarluaskan secara luas di masyarakat umum.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117568
+    m_Localized: 'Periode:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117569
+    m_Localized: "Dinasti Song Utara (960\u20131127)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117570
+    m_Localized: 'Tanggal:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117571
+    m_Localized: "1102\u201306"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117572
+    m_Localized: 'Budaya:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117573
+    m_Localized: Cina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117574
+    m_Localized: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117575
+    m_Localized: Paduan tembaga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117576
+    m_Localized: 'Dimensi:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117577
+    m_Localized: Diam. 1 3/8 in. (3.5 cm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117578
+    m_Localized: Klasifikasi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117579
+    m_Localized: Koin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117581
+    m_Localized: Keris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117582
+    m_Localized: "Keris, dengan bilahnya yang berliku-liku seperti ular, merupakan senjata paling khas Indonesia. Sejak dulu, keris dianggap memiliki kekuatan spiritual yang besar dan hingga kini masih menjadi bagian penting dari budaya Indonesia.\n\nGagang keris bergambar khususnya diasosiasikan dengan Bali, dimana tradisi seni Hindu terus berlanjut meskipun ada pengaruh Islam, dan dengan wilayah sekitar Jawa bagian timur.\n\nMeskipun identitas beberapa tokoh gagangnya tidak pasti, banyak yang tampaknya terinspirasi oleh karakter dan episode dari M\u0101h\u0101bharata dan R\u0101m\u0101yana. Dampak mendalam dari epos-epos sastra besar ini terhadap kehidupan masyarakat Indonesia, sejak awal abad ke-10 hingga saat ini, tidak dapat dianggap remeh.\n\nGagang kayu yang diukir halus pada keris ini dianggap melambangkan Kresna, dewa Hindu yang sangat populer dan tokoh kunci dalam M\u0101h\u0101bharata. Akan tetapi, tampaknya lebih mungkin bahwa gambar tersebut menggambarkan sahabat Kresna, Arjuna, pangeran dari keluarga P\u0101ndawa dan tokoh epik paling terkenal di Indonesia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117585
+    m_Localized: Abad ke-18 sampai ke-19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117586
+    m_Localized: Bali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117587
+    m_Localized: Baja, perak, kayu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117588
+    m_Localized: P. 17 5/8 inci (44,7 cm); L. 3 1/2 inci (8,9 cm); Bb. 6,7 ons (189,9 g)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117589
+    m_Localized: Keris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117591
+    m_Localized: Amulet Kumbang Bersayap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117592
+    m_Localized: 'Amulet kumbang bersayap ini terdiri dari tiga bagian: seekor kumbang dan dua sayap yang dibuat secara terpisah. Sayap-sayap tersebut bukanlah sayap kumbang, melainkan sayap burung; hal ini terlihat jelas dari bentuknya serta adanya detail yang menunjukkan helai-helai bulu. Pada setiap bagian terdapat beberapa lubang kecil yang digunakan untuk memasang amulet ini pada kain pembungkus mumi. Amulet kumbang bersayap, yang dimaksudkan untuk menjamin kelahiran kembali bagi mendiang, merupakan jimat pemakaman yang sangat populer.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117595
+    m_Localized: Periode Akhir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117596
+    m_Localized: "664\u2013332 SM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117597
+    m_Localized: Dari Mesir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117598
+    m_Localized: Tembikar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117599
+    m_Localized: "Kumbang (A): P. 3 \xD7 L. 2,4 \xD7 T. 1,3 cm (1 3/16 \xD7 15/16 \xD7 1/2 inci); Sayap Kiri (B): P. 7,2 \xD7 L. 2 \xD7 Tebal 0,6 cm (2 13/16 \xD7 13/16 \xD7 1/4 inci); Sayap Kanan (C): P. 6,9 \xD7 L. 2 \xD7 Tebal 0,5 cm (2 11/16 \xD7 13/16 \xD7 3/16 inci)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117602
+    m_Localized: "Taepyeongso (\uD0DC\uD3C9\uC18C)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117603
+    m_Localized: "Taepyeongso, sebuah instrumen musik berlidah ganda (double-reed), memiliki badan kayu berbentuk kerucut dan corong logam berbentuk cangkir. Instrumen ini berakar dari alat musik tiup yang berasal dari Tiongkok dan Timur Tengah. Taepyeongso diperkenalkan ke Korea pada abad ke-14, di masa Dinasti Goryeo (918\u20131392). Suaranya yang melengking sering mengiringi musik rakyat maupun musik prosesi di lingkungan istana.\n\nDeskripsi: tabung kayu berbentuk kerucut dengan ukiran tiga garis di dekat kedua ujungnya, dilengkapi tujuh lubang jari dan satu lubang ibu jari, corong dari kuningan, ujung yang lebih sempit dilapisi selongsong kuningan, ke dalam selongsong ini dimasukkan sebuah penyangga (staple) kuningan yang terdiri dari cakram datar dengan batang di bagian atasnya sebagai tempat menaruh lidah suara (reed); sebuah cakram datar lain, yang memiliki lubang kecil di tengah agar dapat dipasang pada batang tersebut, digantung secara terpisah menggunakan rantai pendek yang terhubung ke cakram pertama; sebuah rantai yang lebih panjang menghubungkan penyangga (staple) tersebut ke bagian corong. (J. Kenneth Moore, 1981)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117604
+    m_Localized: Dinasti Joseon (1392-1910)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117605
+    m_Localized: akhir abad ke-19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163323117607
+    m_Localized: Kayu, logam, buluh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163327311872
+    m_Localized: "P. 16 1/2 \xD7 Diam. Corong 4 15/16 inci (41,9 \xD7 12,5 cm)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163327311873
+    m_Localized: Aerofon-bergetar melalui lidah getar-lidah getar ganda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281152
+    m_Localized: 'Hari ini, aku merestorasi artefak pertamaku di The Grand Museum. Hari pertamaku di sini! Ternyata mimpi bisa benar-benar terwujud, ya... setidaknya, kadang-kadang bisa begitu.
+
+
+      Artefak ini memang kecil, tapi jangan remehkan usaha keras di balik koin ini. Bagaimanapun, Kaisar Huizong dikenal ''berupaya menampilkan dirinya sebagai sosok dengan selera tinggi melalui berbagai cara.'' Hmm... menampilkan dirinya sebagai sosok dengan selera tinggi... apakah buruk jika hal ini mengingatkanku pada kakakku?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281158
+    m_Localized: Maksudku, bukan bermaksud menjelekkan Stella, ya. Dia mungkin kakak terbaik yang bisa dimiliki siapa pun. Dia sangat baik. Keren sekali. Bisa membuat kue paling enak sedunia. Bekerja di perusahaan besar. Hebat! Sempurna! Saking sempurnanya, sampai-sampai orang bertanya-tanya bagaimana mungkin aku bisa punya hubungan darah dengannya.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281159
+    m_Localized: Tapi, kalau seseorang terlihat terlalu sempurna, aku jadi bertanya-tanya seberapa nyata semuanya itu. Atau jangan-jangan ada yang dipaksakan, atau mungkin ada yang palsu? Tidak ada orang yang bisa sesempurna itu, kan? Apa dia tidak lelah terus-menerus jadi sosok yang sempurna dalam segala hal?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281160
+    m_Localized: Semua orang dalam hidup kami benar-benar menyukai Kakak. Orang tua kami, keluarga besar, para siswa dan guru di sekolah... Kalau aku dapat satu dolar setiap kali ada orang yang dengan terkejut bertanya, "Oh, kamu adiknya Stella?" lalu dengan nada kecewa berkomentar, "Kamu beda banget sama dia," mungkin aku sudah jadi orang terkaya di kota ini.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214111281161
+    m_Localized: Maksudku, bagaimana mungkin mereka tidak menyukai Kakak? Walau terus-menerus dibandingkan, aku pun tidak bisa tidak menyenangi Kakak. Dia selalu jadi sosok yang paling hangat dan paling ceria di ruangan mana pun. Tapi, aku tak bisa menepis perasaan bahwa ada sesuatu dari kesempurnaannya yang terasa... palsu. Atau jangan-jangan aku hanya iri? Apakah itu tadi sekadar rasa iriku yang bicara?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47377938780160
+    m_Localized: Yang aku dengar dari teman-temanku yang lain, sih, keluarga lain banyak yang lebih mementingkan akademik dibanding kesenian. Kurasa keluargaku tidak seperti itu. Ibu dan Ayah kelihatannya lebih menyukai keceriaan dan kehangatan Kak Stella dibanding nilai-nilai bagusku di sekolah...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50662817009664
+    m_Localized: Taepyeongso! Dulu aku pernah belajar alat musik Korea di Pusat Kebudayaan Korea di kotaku waktu aku... tujuh tahun mungkin? Sahabat Kak Stella orang Korea dan sahabatnya terus menerus mengajak Kakak untuk ikut kelas musik yang juga dia ikuti. Aku, tentu saja, mau ikut ke manapun Kak Stella pergi. Stella sepertinya langsung jago (seperti biasanya). Aku, sih, mainnya sangat buruk, tapi aku tetap merasa itu seru!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50686774874112
+    m_Localized: Tapi, ini agak mengingatkanku pada apa yang mungkin adalah kejadian dibandingkan-dengan-Kak Stella paling awal yang kuingat. Keluarga besarku biasanya membuat acara kumpul keluarga di sekitaran tahun baru. Tiap tahun, aku dan Kak Stella membuat suatu pertunjukan bernama Pertunjukan Super dari SuperStella & SuperNova.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50714352422912
+    m_Localized: Sebagai seorang adik, tentu saja aku merasa apapun yang dia lakukan adalah hal paling keren sedunia dan aku akan ikut menampilkan tarian, lagu, atau drama apapun yang dia inginkan. Kami akan latihan dan dia melatih aku dengan sangat lembut dan sabar. Menurutku ini salah satu memori yang sangat manis.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50743779659776
+    m_Localized: Tapi, di tahun kami belajar alat musik ini, aku mau melakukan sesuatu yang berbeda untuk pertama kalinya. Aku baru saja melakukan kunjungan museum dengan sekolahku dan aku benar-benar terpukau. Aku jadi ingin membuat pameranku sendiri dan menunjukkan ke semua orang bahwa koleksi dinosaurusku keren sekali!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50768744157184
+    m_Localized: Jadi aku menghabiskan seluruh hari Sabtu itu untuk mengatur pameran kecilku yang menampilkan semua koleksi dinosaurus yangaku punya. Waktu hanya dua orang yang datang ke pameranku, aku sedih sekali. Terutama setelah aku melihat seberapa kerasnya orang bertepuk tangan untuk pertunjukan Kak Stella. Nova kecil cuma bisa berpikir, "Kenapa mereka tidak bisa segembira itu untuk sesuatu yang aku sukai?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61893615423488
+    m_Localized: 'Geografi:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379478515712
+    m_Localized: Hai Nova! Selamat datang di The Grand Museum. Kami senang sekali memiliki talenta muda yang begitu penuh semangat! Kami sangat menyukai antusiasme yang kamu tunjukkan selama proses orientasi. Saya tidak sabar untuk melihat hasil kerjamu di sini.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710016
+    m_Localized: Artefak pertamamu adalah koin dari Tiongkok ini. Sebuah artefak kecil yang berharga. Semoga ini bisa mempermudah langkahmu dalam menjelajahi museum ini, Nova! Beri tahu saya kalau kamu butuh sesuatu, ya :) Oh iya, saya biasa dipanggil Bu Hannah! Kita bisa ngobrol santai saja ya, saya juga tidak mau kita terlalu formal dan kaku di sini... - Hannah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710017
+    m_Localized: Selamat pagi, Nova. Kerja bagus di koinnya! Saya tahu saya tidak salah langkah waktu terus mendesak semua pihak yang terlibat untuk memilih Nova dalam proses perekrutan. Saya bisa merasakan sesuatu yang begitu berbeda dan tulus dalam kecintaan Nova terhadap konservasi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710018
+    m_Localized: "Ini artefak berikutnya, sebuah keris. Bukankah kamu orang Indonesia, Nova? Atau memiliki darah keturunan Indonesia? Semoga ingatanku tidak keliru, saya memberikan pekerjaan artefak ini kepadamu karena kamu pernah bercerita betapa kamu mencintai warisan budayamu sebagai orang Indonesia. Semoga kamu menyukainya!\n -Hannah"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710019
+    m_Localized: Bali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710020
+    m_Localized: Hai, Nova! Senang sekali mendengar kalau kamu menikmati proses restorasi keris itu. Untunglah ingatan saya tepat bahwa kamu orang Indonesia! Hahaha.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710021
+    m_Localized: 'Ngomong-ngomong, ini ada artefak Mesir untuk hari ini. Menarik sekali, ternyata benda ini merupakan amulet pemakaman yang sangat populer. Saya selalu suka betapa cerahnya warna biru pada beberapa artefak Mesir... Warna favorit saya!
+
+
+      -Hannah'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710022
+    m_Localized: Selamat pagi, Nova! Kerja bagus dalam merestorasi kumbang bersayap itu. Aku suka sekali bagaimana kamu berhasil mengembalikan warna biru cerah aslinya. Indah sekali!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710023
+    m_Localized: 'Ini dia taepyeongso dari Korea untuk hari ini. Saya jadi teringat saat cucu saya tampil dalam pertunjukan musik di acara hari budaya di sekolahnya! Dia tampak sangat menggemaskan saat memakai busana Korea. Semoga kamu juga bisa menikmati alat musik ini juga!
+
+
+      -Hannah'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710024
+    m_Localized: Korea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71379482710025
+    m_Localized: Korea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71813647699968
+    m_Localized: Referensi artefak bersumber dari The Metropolitan Museum of Art, New York, koleksi Akses Terbuka (Open Access).
     m_Metadata:
       m_Items: []
   references:

@@ -538,6 +538,11 @@ public class InputInstructionUIEditor : Editor
                 {
                     AssignIfNull(so, "holdProgressContainer", holdContainerChild.gameObject);
                 }
+                Transform descChild = ui.transform.Find("TextDescription");
+                if (descChild != null)
+                {
+                    AssignIfNull(so, "textInfo", descChild.GetComponent<TMP_Text>());
+                }
 
                 so.ApplyModifiedProperties();
                 EditorUtility.SetDirty(ui);
