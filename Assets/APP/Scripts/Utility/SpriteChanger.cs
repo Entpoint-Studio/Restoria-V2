@@ -2,35 +2,56 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Image))]
-public class SpriteChanger : MonoBehaviour
+public class SpriteChanger : MonoBehaviour, IThemeStyleable
 {
     [SerializeField] private Image image;
     [SerializeField] private Sprite[] sprites;
 
-    public Image ImageComponent => image;
+    public Image ImageComponent => TargetImage;
+
+    private Image TargetImage
+    {
+        get
+        {
+            if (image == null) TryGetComponent(out image);
+            return image;
+        }
+    }
 
     private void Awake()
     {
-        if (image == null)
-            image = GetComponent<Image>();
+        _ = TargetImage;
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (image == null) TryGetComponent(out image);
+    }
+#endif
+
+    public void ApplyTheme(int styleIndex, float duration)
+    {
+        ChangeSprite(styleIndex);
     }
 
     public void ChangeSprite(int index)
     {
-        if (index < 0 || index >= sprites.Length)
+        if (sprites == null || index < 0 || index >= sprites.Length)
             return;
 
-        if (image != null)
-        {
-            image.sprite = sprites[index];
-        }
+        ChangeSprite(sprites[index]);
     }
 
     public void ChangeSprite(Sprite sprite)
     {
-        if (image != null)
-        {
-            image.sprite = sprite;
-        }
+        Image img = TargetImage;
+        if (img == null || img.sprite == sprite) return;
+
+        img.sprite = sprite;
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying) UnityEditor.EditorUtility.SetDirty(img);
+#endif
     }
 }

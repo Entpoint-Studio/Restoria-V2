@@ -14,23 +14,24 @@ public class PaginationUI : MonoBehaviour
         Toggle toggle = Instantiate(dotIndicatorPrefab, paginationContainer);
         toggle.group = dotIndicatorToggleGroup;
         toggle.transform.localScale = Vector3.one;
-        
         toggle.name = $"Dot_{paginationContainer.childCount - 1}";
     }
 
     public void RemoveIndicator(int index)
     {
-        if (paginationContainer.childCount > index)
-        {
-            Destroy(paginationContainer.GetChild(index).gameObject);
-        }
+        if (paginationContainer == null || index < 0 || index >= paginationContainer.childCount)
+            return;
+
+        Destroy(paginationContainer.GetChild(index).gameObject);
     }
 
     public void ClearAll()
     {
-        foreach (Transform child in paginationContainer)
+        if (paginationContainer == null) return;
+
+        for (int i = paginationContainer.childCount - 1; i >= 0; i--)
         {
-            Destroy(child.gameObject);
+            Destroy(paginationContainer.GetChild(i).gameObject);
         }
     }
 }

@@ -359,6 +359,10 @@ MonoBehaviour:
     m_Key: UI_Tutorial_11
     m_Metadata:
       m_Items: []
+  - m_Id: 83237113535913984
+    m_Key: UI_Skip_Button
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

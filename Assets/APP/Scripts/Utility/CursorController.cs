@@ -54,11 +54,14 @@ public class CursorController : MonoBehaviour
     [SerializeField] private List<CursorConfig> cursorConfigs = new List<CursorConfig>();
     [SerializeField] private bool hideOnController = true;
 
+    private readonly Dictionary<CursorState, CursorConfig> _configMap = new Dictionary<CursorState, CursorConfig>();
     private PlayerInput playerInput;
     private bool usingController;
     private bool cursorVisible = true;
 
     private CursorState currentState = CursorState.DefaultRounded;
+    private CursorState _lastAppliedVisualState;
+    private bool _hasAppliedCursorOnce;
     private bool isCursorLocked = false;
 
     private bool hasOverride = false;
@@ -83,12 +86,12 @@ public class CursorController : MonoBehaviour
             return;
         }
 
+        RebuildConfigLookup();
         InputUser.onChange += HandleOnInputChanged;
     }
 
     private void Start()
     {
-        // Skip setup on mobile
 #if !UNITY_EDITOR && (UNITY_IOS || UNITY_ANDROID)
         return;
 #endif
@@ -99,6 +102,26 @@ public class CursorController : MonoBehaviour
     private void OnDestroy()
     {
         InputUser.onChange -= HandleOnInputChanged;
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        RebuildConfigLookup();
+        _hasAppliedCursorOnce = false;
+    }
+#endif
+
+    private void RebuildConfigLookup()
+    {
+        _configMap.Clear();
+        if (cursorConfigs == null) return;
+
+        for (int i = 0; i < cursorConfigs.Count; i++)
+        {
+            CursorConfig cfg = cursorConfigs[i];
+            _configMap[cfg.state] = cfg;
+        }
     }
 
     public void SetCursorState(CursorState newState)
@@ -139,11 +162,22 @@ public class CursorController : MonoBehaviour
     {
         CursorState stateToShow = hasOverride ? overrideState : currentState;
 
-        int index = cursorConfigs.FindIndex(c => c.state == stateToShow);
-
-        if (index >= 0)
+        // Avoid redundant native Cursor.SetCursor hardware rebinds if state hasn't changed
+        if (_hasAppliedCursorOnce && _lastAppliedVisualState == stateToShow)
         {
-            CursorConfig config = cursorConfigs[index];
+            return;
+        }
+
+        if (_configMap.Count == 0 && cursorConfigs.Count > 0)
+        {
+            RebuildConfigLookup();
+        }
+
+        if (_configMap.TryGetValue(stateToShow, out CursorConfig config))
+        {
+            _hasAppliedCursorOnce = true;
+            _lastAppliedVisualState = stateToShow;
+
             if (config.texture != null)
             {
                 Cursor.SetCursor(config.texture, config.GetHotspot(), CursorMode.Auto);
@@ -158,6 +192,7 @@ public class CursorController : MonoBehaviour
     private void HandleOnInputChanged(InputUser user, InputUserChange change, InputDevice device)
     {
         if (change == InputUserChange.ControlSchemeChanged ||
+            change == InputUserChange.ControlsChanged ||
             change == InputUserChange.DevicePaired ||
             change == InputUserChange.DeviceUnpaired)
         {
@@ -167,36 +202,10 @@ public class CursorController : MonoBehaviour
 
     private void UpdateControllerStatus()
     {
-        if (playerInput == null)
-        {
-            if (PlayerInput.all.Count > 0) playerInput = PlayerInput.all[0];
-            else return;
-        }
+        playerInput = UIPlatformUtility.ResolvePrimaryPlayerInput(playerInput);
+        if (playerInput == null) return;
 
-        usingController = false;
-
-        if (!string.IsNullOrEmpty(playerInput.currentControlScheme))
-        {
-            string scheme = playerInput.currentControlScheme;
-            if (scheme.IndexOf("gamepad", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                scheme.IndexOf("controller", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                usingController = true;
-            }
-        }
-
-        if (!usingController)
-        {
-            for (int i = 0; i < playerInput.devices.Count; i++)
-            {
-                if (playerInput.devices[i] is Gamepad)
-                {
-                    usingController = true;
-                    break;
-                }
-            }
-        }
-
+        usingController = UIPlatformUtility.IsUsingController(playerInput);
         UpdateCursorVisibility();
     }
 

@@ -69,7 +69,7 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
             input.OnUIKeycodeSpaceCanceled -= HandleSpaceCanceled;
         }
     }
-
+    
     public override void SetActive(bool isActive)
     {
         base.SetActive(isActive);

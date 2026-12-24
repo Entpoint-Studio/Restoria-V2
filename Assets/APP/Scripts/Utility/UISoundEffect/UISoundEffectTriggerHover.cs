@@ -1,9 +1,22 @@
 using Modules.SoundSystems;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class UISoundEffectTriggerHover : UISoundEffectTrigger, ISelectHandler, IPointerEnterHandler
 {
+    private Selectable _selectable;
+
+    private void Awake()
+    {
+        TryGetComponent(out _selectable);
+    }
+
+    private bool IsInteractable()
+    {
+        return _selectable == null || _selectable.IsInteractable();
+    }
+
     protected override void PlaySound()
     {
         base.PlaySound();
@@ -19,19 +32,13 @@ public class UISoundEffectTriggerHover : UISoundEffectTrigger, ISelectHandler, I
 
     void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
     {
-        bool isMobile = Application.isMobilePlatform;
-#if UNITY_EDITOR && (UNITY_IOS || UNITY_ANDROID)
-        isMobile = true;
-#endif
-        if (isMobile) return;
-
+        if (UIPlatformUtility.IsMobilePlatform() || !IsInteractable()) return;
         PlaySound();
     }
 
     void ISelectHandler.OnSelect(BaseEventData eventData)
     {
-        if (eventData is PointerEventData) return;
-
+        if (eventData is PointerEventData || !IsInteractable()) return;
         PlaySound();
     }
 }
