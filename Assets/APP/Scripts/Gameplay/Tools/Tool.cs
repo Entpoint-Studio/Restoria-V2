@@ -23,6 +23,7 @@ public abstract class Tool : MonoBehaviour, IInteractObject, IToolObject, IPress
     protected Sequence returnSequence;
     protected bool isReturning;
     protected bool isUsed;
+    private bool hasInitializedTransform;
     private int currentAudioId = -1;
 
     [Header("Audio settings")]
@@ -36,21 +37,35 @@ public abstract class Tool : MonoBehaviour, IInteractObject, IToolObject, IPress
     {
         initialPosition = transform.position;
         initialRotation = transform.rotation;
+        hasInitializedTransform = true;
         col = GetComponent<Collider>();
         if (animator != null) animator.enabled = false;
     }
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         TutorialService.OnTutorialHighlightOn += HandleTutorialHighlightOn;
         TutorialService.OnTutorialHighlightOff += HandleTutorialHighlightOff;
-
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         TutorialService.OnTutorialHighlightOn -= HandleTutorialHighlightOn;
         TutorialService.OnTutorialHighlightOff -= HandleTutorialHighlightOff;
+
+        returnSequence?.Kill();
+        returnSequence = null;
+        transform.DOKill();
+        isReturning = false;
+        isUsed = false;
+        if (animator != null) animator.enabled = false;
+        PlaySfx(false);
+        PlayVfx(false);
+
+        if (hasInitializedTransform)
+        {
+            transform.SetPositionAndRotation(initialPosition, initialRotation);
+        }
     }
 
     private void HandleTutorialHighlightOn(ToolType toolType)
@@ -87,7 +102,10 @@ public abstract class Tool : MonoBehaviour, IInteractObject, IToolObject, IPress
     {
         // origin.SetColliderEnable(true);
         returnSequence?.Kill();
-        col.enabled = false;
+        returnSequence = null;
+        transform.DOKill();
+        isReturning = false;
+        if (col != null) col.enabled = false;
         isUsed = true;
         if (animator != null) animator.enabled = true;
     }
@@ -95,14 +113,28 @@ public abstract class Tool : MonoBehaviour, IInteractObject, IToolObject, IPress
     public void Return()
     {
         transform.DOKill();
+        returnSequence?.Kill();
+        returnSequence = null;
 
         if (col != null) col.enabled = false;
 
-        isReturning = true;
         isUsed = false;
         if (animator != null) animator.enabled = false;
+        PlaySfx(false);
+        PlayVfx(false);
 
-        returnSequence?.Kill();
+        if (!gameObject.activeInHierarchy)
+        {
+            isReturning = false;
+            if (hasInitializedTransform)
+            {
+                transform.SetPositionAndRotation(initialPosition, initialRotation);
+            }
+            if (col != null) col.enabled = true;
+            return;
+        }
+
+        isReturning = true;
         returnSequence = DOTween.Sequence();
 
         returnSequence.Join(transform.DOMove(initialPosition, returnAnimDuration).SetEase(Ease.OutBack).SetUpdate(true));
@@ -110,6 +142,7 @@ public abstract class Tool : MonoBehaviour, IInteractObject, IToolObject, IPress
 
         returnSequence.OnComplete(() =>
         {
+            returnSequence = null;
             isReturning = false;
             if (col != null) col.enabled = true;
         });
