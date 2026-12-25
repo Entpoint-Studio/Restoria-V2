@@ -114,7 +114,12 @@ public class ToolService : IInitializable, IDisposable, ITickable
 
         if (toolObj != null && toolObj.TryGetComponent(out IToolObject tool))
         {
-            if (gameplayManager.isTutorialAvailable && !tutorialService.CanUseTool(tool.ToolId)) return;
+            if (gameplayManager.isTutorialAvailable && !tutorialService.CanUseTool(tool.ToolId))
+            {
+                ReturnCurrentTool();
+                gameplayToolUIManager.ReleaseAllTool();
+                return;
+            }
             EquipTool(tool);
         }
     }

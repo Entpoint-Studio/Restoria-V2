@@ -28,8 +28,36 @@ public class ToolBrush : Tool, IBrushTool
     protected override void Awake()
     {
         base.Awake();
+        DisableVfxPlayOnAwake(smokeVFX);
+        DisableVfxPlayOnAwake(dustVFX);
         SetVfxState(false, true);
         lastPosition = transform.position;
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        DisableVfxPlayOnAwake(smokeVFX);
+        DisableVfxPlayOnAwake(dustVFX);
+        SetVfxState(false, true);
+        currentMoveX = 0f;
+        currentMoveY = 0f;
+        targetMoveX = 0f;
+        targetMoveY = 0f;
+        lastPosition = transform.position;
+    }
+
+    protected override void OnDisable()
+    {
+        SetVfxState(false, true);
+        base.OnDisable();
+    }
+
+    private static void DisableVfxPlayOnAwake(ParticleSystem vfx)
+    {
+        if (vfx == null) return;
+        var main = vfx.main;
+        main.playOnAwake = false;
     }
 
     private void Update()
