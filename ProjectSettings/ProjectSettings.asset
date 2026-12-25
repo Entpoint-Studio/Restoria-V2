@@ -974,11 +974,11 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: f180147c-1e75-44d3-beef-dba2892ad6b8
+  cloudProjectId: d3469112-0c4f-41b3-968d-825de2abf874
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Restore Project
-  organizationId: patehilih
+  projectName: Restoria
+  organizationId: unity_4eb35eb00d8de3377e0c
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}

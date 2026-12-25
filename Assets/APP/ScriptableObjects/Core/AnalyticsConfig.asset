@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 581a256a38859144680a887e45d52d70, type: 3}
+  m_Name: AnalyticsConfig
+  m_EditorClassIdentifier: AppModuleAnalyticsSystem::Modules.AnalyticsSystems.AnalyticsConfig
+  developmentEnvironment: development
+  productionEnvironment: production
+  useDevelopmentInEditorAndDebugBuilds: 1
+  autoGrantConsentOnStartup: 1
+  logEventsToConsoleInDev: 1
+  gameplayIdleTimeoutSeconds: 60
+  readingIdleTimeoutSeconds: 120
+  minRecordedDurationSeconds: 1
+  enableScreenHeatmap: 1
+  heatmapUserSampleRate: 1
+  minHeatmapIntervalSeconds: 0.4
+  maxHeatmapEventsPerSession: 200
+  dragThresholdPixels: 30

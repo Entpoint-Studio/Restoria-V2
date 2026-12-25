@@ -62,13 +62,13 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
     [SerializeField] private CanvasGroup pagesCanvasGroup;
     [SerializeField] private Transform leftPageContainer;
     [SerializeField] private Transform rightPageContainer;
-    [SerializeField] private float pageFadeDuration = 0.3f; 
-    [SerializeField] private float pageHideFadeDuration = 0.1f; 
+    [SerializeField] private float pageFadeDuration = 0.3f;
+    [SerializeField] private float pageHideFadeDuration = 0.1f;
 
     [Header("Buttons & Interactions")]
     [SerializeField] private ButtonInputInstructionUI buttonAction;
     [SerializeField] private BookPanelInteractable bookInteractable;
-    
+
     [Header("Pagination Controls")]
     [SerializeField] private Button buttonNextPage;
     [SerializeField] private Button buttonPrevPage;
@@ -122,8 +122,9 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
 
     private void OnDestroy()
     {
+        StopJournalAnalytics();
         buttonAction.OnClick -= OnButtonActionClicked;
-        
+
         if (buttonNextPage != null) buttonNextPage.onClick.RemoveListener(NextPage);
         if (buttonPrevPage != null) buttonPrevPage.onClick.RemoveListener(PrevPage);
 
@@ -144,7 +145,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
 
     public void SetInputSystemService(InputSystemService input)
     {
-        if (this.input != null) 
+        if (this.input != null)
         {
             this.input.OnUIKeycodeEnterPerformed -= OnUIKeycodeEnterPerformed;
             this.input.OnUIKeycodeArrowRightPerformed -= OnUIKeycodeArrowRightPerformed;
@@ -152,7 +153,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
         }
 
         this.input = input;
-        
+
         if (this.input != null)
         {
             this.input.OnUIKeycodeEnterPerformed += OnUIKeycodeEnterPerformed;
@@ -181,6 +182,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
 
     public void SetBookHiddenInstant()
     {
+        StopJournalAnalytics();
         TryRevertPostRestorationBGM();
 
         CurrentState = JournalState.Hidden;
@@ -221,7 +223,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
         else
         {
             JournalSpread spread0 = new JournalSpread();
-            
+
             if (currentData.PreRestorationPagePrefab != null)
             {
                 JournalPageAnimator prePage = Instantiate(currentData.PreRestorationPagePrefab, leftPageContainer);
@@ -236,24 +238,24 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
                 for (int i = 0; i < currentData.PostRestorationPagePrefabs.Length; i++)
                 {
                     JournalPageAnimator prefab = currentData.PostRestorationPagePrefabs[i];
-                    
-                    if (i == 0) 
+
+                    if (i == 0)
                     {
                         JournalPageAnimator page = Instantiate(prefab, rightPageContainer);
                         spread0.rightPage = page;
                     }
                     else
                     {
-                        int spreadIndex = (i + 1) / 2; 
+                        int spreadIndex = (i + 1) / 2;
 
                         if (spreads.Count <= spreadIndex) spreads.Add(new JournalSpread());
 
-                        if (i % 2 != 0) 
+                        if (i % 2 != 0)
                         {
                             JournalPageAnimator page = Instantiate(prefab, leftPageContainer);
                             spreads[spreadIndex].leftPage = page;
                         }
-                        else 
+                        else
                         {
                             JournalPageAnimator page = Instantiate(prefab, rightPageContainer);
                             spreads[spreadIndex].rightPage = page;
@@ -322,6 +324,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
     {
         JournalState prevState = CurrentState;
         CurrentState = JournalState.Opened;
+        StartJournalAnalytics();
         buttonAction.gameObject.SetActive(false);
         IsAnimating = true;
         isRevealingSpread = false;
@@ -357,7 +360,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
 
         if (!isContentRevealed)
         {
-            foreach (var spread in spreads) 
+            foreach (var spread in spreads)
             {
                 if (!spread.hasBeenRevealed) spread.PrepareForReveal();
             }
@@ -389,7 +392,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
                 return;
             }
 
-            RevealCurrentSpread(() => 
+            RevealCurrentSpread(() =>
             {
                 Action cb = currentSpreadCompleteCallback;
                 currentSpreadCompleteCallback = null;
@@ -445,7 +448,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
                 if (currentSpread.leftPage != null) currentSpread.leftPage.ShowInstant();
                 if (currentSpread.rightPage != null)
                 {
-                    currentSpread.rightPage.PlayRevealAnimation(() => 
+                    currentSpread.rightPage.PlayRevealAnimation(() =>
                     {
                         currentSpread.hasBeenRevealed = true;
                         onComplete?.Invoke();
@@ -462,12 +465,12 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
             {
                 if (currentSpread.leftPage != null && currentSpread.rightPage != null)
                 {
-                    currentSpread.leftPage.PlayRevealAnimation(() => 
+                    currentSpread.leftPage.PlayRevealAnimation(() =>
                     {
                         // Guard in case the spread was skipped while leftPage was finishing
                         if (currentSpread.hasBeenRevealed) return;
 
-                        currentSpread.rightPage.PlayRevealAnimation(() => 
+                        currentSpread.rightPage.PlayRevealAnimation(() =>
                         {
                             currentSpread.hasBeenRevealed = true;
                             onComplete?.Invoke();
@@ -476,7 +479,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
                 }
                 else if (currentSpread.leftPage != null)
                 {
-                    currentSpread.leftPage.PlayRevealAnimation(() => 
+                    currentSpread.leftPage.PlayRevealAnimation(() =>
                     {
                         currentSpread.hasBeenRevealed = true;
                         onComplete?.Invoke();
@@ -484,7 +487,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
                 }
                 else if (currentSpread.rightPage != null)
                 {
-                    currentSpread.rightPage.PlayRevealAnimation(() => 
+                    currentSpread.rightPage.PlayRevealAnimation(() =>
                     {
                         currentSpread.hasBeenRevealed = true;
                         onComplete?.Invoke();
@@ -548,7 +551,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
             UpdatePaginationUI(lockInteractions: false);
         };
 
-        RevealCurrentSpread(() => 
+        RevealCurrentSpread(() =>
         {
             Action cb = currentSpreadCompleteCallback;
             currentSpreadCompleteCallback = null;
@@ -575,13 +578,13 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
         bool hasNext = currentPageIndex < spreads.Count - 1;
         bool showAction = !lockInteractions && (currentPageIndex == spreads.Count - 1);
 
-        if (buttonPrevPage != null) 
+        if (buttonPrevPage != null)
         {
             buttonPrevPage.gameObject.SetActive(true);
             buttonPrevPage.interactable = !lockInteractions && hasPrev;
         }
-        
-        if (buttonNextPage != null) 
+
+        if (buttonNextPage != null)
         {
             buttonNextPage.gameObject.SetActive(hasNext);
             buttonNextPage.interactable = !lockInteractions && hasNext;
@@ -602,6 +605,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
 
     public void HideBookToPeek()
     {
+        StopJournalAnalytics();
         TryRevertPostRestorationBGM();
 
         CurrentState = JournalState.Peeking;
@@ -617,6 +621,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
 
     public void HideBookCompletely()
     {
+        StopJournalAnalytics();
         TryRevertPostRestorationBGM();
 
         CurrentState = JournalState.Hidden;
@@ -670,6 +675,7 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
             return;
         }
 
+        StopJournalAnalytics();
         TryRevertPostRestorationBGM();
         currentActionCallback?.Invoke();
     }
@@ -753,4 +759,22 @@ public class JournalController : MonoBehaviour, IPointerClickHandler
             PrevPage();
         }
     }
+
+    #region Analytics
+    private void StartJournalAnalytics()
+    {
+        AnalyticsEvents.TriggerScreenOpened("Journal");
+        if (currentData != null && !string.IsNullOrEmpty(currentData.BaseData.Id))
+        {
+            string source = isPostRestoration ? "Journal_PostRestore" : "Journal_PreRestore";
+            AnalyticsEvents.TriggerStoryReadStarted(currentData.BaseData.Id, source);
+        }
+    }
+
+    private void StopJournalAnalytics()
+    {
+        AnalyticsEvents.TriggerScreenClosed("Journal");
+        AnalyticsEvents.TriggerStoryReadStopped("Journal");
+    }
+    #endregion
 }

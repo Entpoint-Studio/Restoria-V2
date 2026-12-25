@@ -10,6 +10,7 @@
   <Project Path="VContainer.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="DOTween.Modules.csproj" />
+  <Project Path="AppModuleAnalyticsSystem.csproj" />
   <Project Path="MoreMountains.InventoryEngine.Editor.csproj" />
   <Project Path="AppModuleSoundSystem.Editor.csproj" />
   <Project Path="AppModuleSavingSystem.csproj" />
@@ -18,4 +19,5 @@
   <Project Path="AppModuleSoundSystem.csproj" />
   <Project Path="SimpleJSON.csproj" />
   <Project Path="MoreMountains.Interface.Editor.csproj" />
+  <Project Path="AppModuleAnalyticsSystem.Editor.csproj" />
 </Solution>

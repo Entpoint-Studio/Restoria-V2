@@ -146,6 +146,7 @@ public class MainMenuManager : MonoBehaviour
         else
         {
             AppLogger.Log("[MainMenuManager] New player starting -> Level Selection");
+            AnalyticsEvents.TriggerFunnelStep("new_game_started");
             playerProgressionData.MarkAsPlayed();
             activeArtefactData.ResetData();
             projectSavingSystem.SaveAll();

@@ -1,0 +1,19 @@
+{
+    "name": "AppModuleAnalyticsSystem.Editor",
+    "rootNamespace": "Modules.AnalyticsSystems",
+    "references": [
+        "Unity.InputSystem",
+        "Unity.Services.Core",
+        "Unity.Services.Core.Environments",
+        "Unity.Services.Analytics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

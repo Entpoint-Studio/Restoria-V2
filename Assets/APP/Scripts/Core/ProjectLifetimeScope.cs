@@ -2,6 +2,7 @@ using VContainer;
 using VContainer.Unity;
 using UnityEngine;
 using Modules.SoundSystems;
+using Modules.AnalyticsSystems;
 
 public class ProjectLifetimeScope : LifetimeScope
 {
@@ -10,6 +11,7 @@ public class ProjectLifetimeScope : LifetimeScope
     [SerializeField] private ProjectSettingsData defaultSettingsData;
     [SerializeField] private ArtefactDatabase artefactDatabase;
     [SerializeField] private GameConfigData gameConfigData;
+    [SerializeField] private AnalyticsConfig analyticsConfig;
 
     protected override void Configure(IContainerBuilder builder)
     {
@@ -41,5 +43,25 @@ public class ProjectLifetimeScope : LifetimeScope
         // Saving System
         builder.RegisterEntryPoint<ProjectSavingSystem>(Lifetime.Singleton).AsSelf();
 
+        // Analytics System
+        AnalyticsConfig resolvedAnalyticsConfig = analyticsConfig != null
+            ? analyticsConfig
+            : ScriptableObject.CreateInstance<AnalyticsConfig>();
+
+        bool logToConsole = resolvedAnalyticsConfig.logEventsToConsoleInDev &&
+                            (Application.isEditor || Debug.isDebugBuild);
+
+        IAnalyticsProvider analyticsProvider = logToConsole
+            ? new CompositeAnalyticsProvider(new ConsoleAnalyticsProvider(), new UnityAnalyticsProvider())
+            : new UnityAnalyticsProvider();
+
+        builder.RegisterInstance(resolvedAnalyticsConfig);
+        builder.RegisterInstance(analyticsProvider).As<IAnalyticsProvider>();
+        builder.Register<AnalyticsRuntime>(Lifetime.Singleton).AsImplementedInterfaces().AsSelf();
+        builder.Register<ScreenContextTracker>(Lifetime.Singleton).AsImplementedInterfaces();
+        builder.Register<ProjectInputActivitySource>(Lifetime.Singleton).AsImplementedInterfaces();
+        builder.Register<TimedSessionTracker>(Lifetime.Singleton).AsImplementedInterfaces();
+        builder.Register<ScreenHeatmapTracker>(Lifetime.Singleton).AsSelf();
+        builder.RegisterEntryPoint<ProjectAnalyticsService>(Lifetime.Singleton).AsSelf();
     }
 }

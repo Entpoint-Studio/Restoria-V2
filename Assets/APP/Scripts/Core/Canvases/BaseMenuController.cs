@@ -33,6 +33,8 @@ public abstract class BaseMenuController : MonoBehaviour
 
     protected virtual void OnDestroy()
     {
+        if (isActive) NotifyAnalyticsScreenState(false);
+
         if (showMenuFeedback != null) showMenuFeedback.Events.OnComplete.RemoveListener(OnShowComplete);
         if (hideMenuFeedback != null) hideMenuFeedback.Events.OnComplete.RemoveListener(OnHideComplete);
     }
@@ -47,6 +49,7 @@ public abstract class BaseMenuController : MonoBehaviour
         {
             this.isActive = isActive;
             root.SetActive(isActive);
+            NotifyAnalyticsScreenState(isActive);
             return;
         }
 
@@ -55,6 +58,7 @@ public abstract class BaseMenuController : MonoBehaviour
         if (hideMenuFeedback != null) hideMenuFeedback.StopFeedbacks();
 
         this.isActive = isActive;
+        NotifyAnalyticsScreenState(isActive);
 
         if (isActive)
         {
@@ -114,5 +118,33 @@ public abstract class BaseMenuController : MonoBehaviour
             root.SetActive(false);
         }
     }
+
+    #region Analytics
+    protected virtual string GetAnalyticsScreenName()
+    {
+        return GetType().Name switch
+        {
+            "BackgroundController" => null,
+            "MenuController" => "MainMenu",
+            "SettingsController" => "Settings",
+            "QuitController" => "QuitPopup",
+            "PopUpConfirmationController" => "ConfirmNewGamePopup",
+            "CreditsController" => "Credits",
+            "PauseController" => "PauseMenu",
+            "EndgameUIController" => "EndgameUI",
+            "LevelSelectionController" => "LevelSelection",
+            _ => GetType().Name
+        };
+    }
+
+    private void NotifyAnalyticsScreenState(bool active)
+    {
+        string screenName = GetAnalyticsScreenName();
+        if (string.IsNullOrEmpty(screenName)) return;
+
+        if (active) AnalyticsEvents.TriggerScreenOpened(screenName);
+        else AnalyticsEvents.TriggerScreenClosed(screenName);
+    }
+    #endregion
 }
 

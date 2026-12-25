@@ -22,9 +22,9 @@ public class GameplayManager : IInitializable, IDisposable
     private readonly TutorialService tutorialService;
     private readonly List<Light> firstDirectionalLight;
 
-
     private readonly GameplayToolUIManager gameplayToolUIManager;
     private readonly ObjectPanningService objectPanningService;
+    private readonly IGameAnalytics gameAnalytics;
 
     private ArtefactData artefactData;
     public bool isTutorialAvailable;
@@ -38,16 +38,18 @@ public class GameplayManager : IInitializable, IDisposable
     public CurrentTutorial currentTutorial = CurrentTutorial.None;
 
     [Inject]
-    public GameplayManager(PlayerProgressionData playerProgressionData,
-    ActiveArtefactData activeArtefactData,
-    SceneLoader sceneLoader,
-    InputSystemService inputSystemService,
-    string targetScene,
-    TutorialService tutorialService,
-     List<Light> firstDirectionalLight,
-    GameConfigData config,
-    GameplayToolUIManager gameplayToolUIManager,
-    ObjectPanningService objectPanningService)
+    public GameplayManager(
+        PlayerProgressionData playerProgressionData,
+        ActiveArtefactData activeArtefactData,
+        SceneLoader sceneLoader,
+        InputSystemService inputSystemService,
+        string targetScene,
+        TutorialService tutorialService,
+        List<Light> firstDirectionalLight,
+        GameConfigData config,
+        GameplayToolUIManager gameplayToolUIManager,
+        ObjectPanningService objectPanningService,
+        IGameAnalytics gameAnalytics)
     {
         this.playerProgressionData = playerProgressionData;
         this.activeArtefactData = activeArtefactData;
@@ -59,6 +61,7 @@ public class GameplayManager : IInitializable, IDisposable
         this.firstDirectionalLight = firstDirectionalLight;
         this.gameplayToolUIManager = gameplayToolUIManager;
         this.objectPanningService = objectPanningService;
+        this.gameAnalytics = gameAnalytics;
 
         InitializeSession();
     }
@@ -70,17 +73,24 @@ public class GameplayManager : IInitializable, IDisposable
         LoadingEvents.OnLoadingFinished += HandleLoadingFinished;
         InteractionEvents.OnTabPerformed += HandleTabPerformed;
         InteractionEvents.OnTabCanceled += HandleTabCanceled;
+        AssembleEvents.OnAssembleFinished += HandleAssembleFinished;
+        AnalyticsEvents.TriggerFunnelStep("gameplay_entered", playerProgressionData?.CurrentActiveArtefactId);
 
         GameplayUIManager.OnOverallProgressUpdated += HandleOveralProgressUpdated;
+
+        gameAnalytics?.StartArtefactAttempt(playerProgressionData?.CurrentActiveArtefactId);
     }
 
     public void Dispose()
     {
+        gameAnalytics?.CancelArtefactAttempt();
+
         GameplayUIManager.OnGameFinished -= HandleGameFinished;
         GameplayUIManager.OnGameWrapped -= HandleGameWrapped;
         LoadingEvents.OnLoadingFinished -= HandleLoadingFinished;
         InteractionEvents.OnTabPerformed -= HandleTabPerformed;
         InteractionEvents.OnTabCanceled -= HandleTabCanceled;
+        AssembleEvents.OnAssembleFinished -= HandleAssembleFinished;
 
         GameplayUIManager.OnOverallProgressUpdated -= HandleOveralProgressUpdated;
     }
@@ -94,6 +104,7 @@ public class GameplayManager : IInitializable, IDisposable
     {
         if (overallProgress >= clueTreshold)
         {
+            AnalyticsEvents.TriggerFunnelStep("tab_clue_used", playerProgressionData?.CurrentActiveArtefactId);
             foreach (var light in firstDirectionalLight)
             {
                 light.enabled = false;
@@ -116,9 +127,18 @@ public class GameplayManager : IInitializable, IDisposable
         }
     }
 
+    private void HandleAssembleFinished()
+    {
+        AnalyticsEvents.TriggerFunnelStep("assemble_finished", playerProgressionData?.CurrentActiveArtefactId);
+    }
 
     private void HandleGameFinished(bool isCompleted)
     {
+        if (!isCompleted)
+        {
+            gameAnalytics?.CancelArtefactAttempt();
+        }
+
         string loadingText = isCompleted
             ? config.displayArtefactString.GetLocalizedString()
             : config.returnToMenuString.GetLocalizedString();
@@ -128,6 +148,7 @@ public class GameplayManager : IInitializable, IDisposable
 
     private void HandleGameWrapped()
     {
+        AnalyticsEvents.TriggerFunnelStep("restoration_wrapped", playerProgressionData?.CurrentActiveArtefactId);
         foreach (var light in firstDirectionalLight)
         {
             if (light.enabled) continue;
@@ -145,6 +166,8 @@ public class GameplayManager : IInitializable, IDisposable
 
     private void HandleLoadingFinished()
     {
+        gameAnalytics?.ResetArtefactAttemptTimer();
+
         if (artefactData != null)
         {
             AudioEvents.TriggerPlayBGMGameplay(artefactData.CustomGameplayBGM);
@@ -159,7 +182,9 @@ public class GameplayManager : IInitializable, IDisposable
 
         if (!string.IsNullOrEmpty(currentArtefactId))
         {
+            bool isFirstTimeCompletion = !activeArtefactData.IsArtefactCompleted(currentArtefactId);
             activeArtefactData.CompleteArtefact(currentArtefactId);
+            gameAnalytics?.CompleteArtefactAttempt(currentArtefactId, activeArtefactData.CompletedArtefactCount, isFirstTimeCompletion);
         }
     }
 

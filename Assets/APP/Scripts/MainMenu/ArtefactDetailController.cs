@@ -103,6 +103,7 @@ public class ArtefactDetailController : MonoBehaviour
 
     private void OnDestroy()
     {
+        StopDetailAnalytics();
         buttonBack.OnClick -= OnBackClicked;
         buttonReplay.onClick.RemoveListener(OnReplayClicked);
         buttonContinueStory.onClick.RemoveListener(OnContinueStoryClicked);
@@ -216,9 +217,11 @@ public class ArtefactDetailController : MonoBehaviour
 
     public void OpenDetail(ArtefactData artefactData, ActiveArtefactData activeData, Artefact3DItem item3D, bool forceShowBook = false)
     {
+        AnalyticsEvents.TriggerStoryReadStopped("ArtefactDetail_WallText");
         UnsubscribeArtefactData();
         isClosing = false;
         currentArtefactData = artefactData;
+        AnalyticsEvents.TriggerScreenOpened("ArtefactDetail");
         activeArtefactData = activeData;
         current3DItem = item3D;
 
@@ -274,6 +277,7 @@ public class ArtefactDetailController : MonoBehaviour
 
                 wallTextGroup.gameObject.SetActive(true);
                 RefreshWallTexts();
+                StartWallStoryAnalytics();
 
                 if (wallTextRevealFeedback != null) wallTextRevealFeedback.PlayFeedbacks();
                 else wallTextGroup.DOFade(1, wallTextFadeDuration);
@@ -322,6 +326,7 @@ public class ArtefactDetailController : MonoBehaviour
         }
         else
         {
+            AnalyticsEvents.TriggerFunnelStep("sticky_notes_peeled", currentArtefactData.BaseData.Id);
             current3DItem.SetDetailMode(true, false);
             activeArtefactData.MarkStoryRead(currentArtefactData.BaseData.Id);
             instructionText.gameObject.SetActive(false);
@@ -343,6 +348,7 @@ public class ArtefactDetailController : MonoBehaviour
 
     private void OnJournalRestoreClicked()
     {
+        StopDetailAnalytics();
         MainMenuEvents.TriggerArtefactPlay(currentArtefactData);
     }
 
@@ -352,6 +358,7 @@ public class ArtefactDetailController : MonoBehaviour
         if (activeArtefactData.AreAllArtefactsCompleted() && !playerProgressionData.HasFinishedGame)
         {
             playerProgressionData.MarkGameFinished();
+            AnalyticsEvents.TriggerFunnelStep("game_finished", currentArtefactData?.BaseData.Id);
             projectSavingSystem.SaveAll();
 
             isWaitingForPostCompletionCredits = true;
@@ -399,6 +406,7 @@ public class ArtefactDetailController : MonoBehaviour
         wallTextGroup.alpha = 0f;
         wallTextGroup.gameObject.SetActive(true);
         RefreshWallTexts();
+        StartWallStoryAnalytics();
 
         if (wallTextRevealFeedback != null) wallTextRevealFeedback.PlayFeedbacks();
         else wallTextGroup.DOFade(1f, wallTextFadeDuration);
@@ -417,6 +425,7 @@ public class ArtefactDetailController : MonoBehaviour
             {
                 wallTextGroup.gameObject.SetActive(true);
                 RefreshWallTexts();
+                StartWallStoryAnalytics();
                 wallTextGroup.DOFade(1, wallTextFadeDuration);
             }
             else
@@ -447,6 +456,7 @@ public class ArtefactDetailController : MonoBehaviour
 
     private void OnReplayClicked()
     {
+        StopDetailAnalytics();
         MainMenuEvents.TriggerArtefactPlay(currentArtefactData);
     }
 
@@ -468,6 +478,7 @@ public class ArtefactDetailController : MonoBehaviour
 
     public void CloseDetail()
     {
+        StopDetailAnalytics();
         canvasGroupRoot.DOKill();
         canvasGroupRoot.DOFade(0f, closeMenuDuration).OnComplete(() =>
         {
@@ -512,4 +523,20 @@ public class ArtefactDetailController : MonoBehaviour
             OnContinueStoryClicked();
         }
     }
+
+    #region Analytics
+    private void StartWallStoryAnalytics()
+    {
+        if (currentArtefactData != null && !string.IsNullOrEmpty(currentArtefactData.BaseData.Id))
+        {
+            AnalyticsEvents.TriggerStoryReadStarted(currentArtefactData.BaseData.Id, "ArtefactDetail_WallText");
+        }
+    }
+
+    private void StopDetailAnalytics()
+    {
+        AnalyticsEvents.TriggerStoryReadStopped("ArtefactDetail_WallText");
+        AnalyticsEvents.TriggerScreenClosed("ArtefactDetail");
+    }
+    #endregion
 }

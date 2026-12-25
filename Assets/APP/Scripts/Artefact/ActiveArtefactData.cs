@@ -13,6 +13,7 @@ public class ActiveArtefactData : ISaveable
     private HashSet<string> unlockedArtefactIds = new HashSet<string>();
     private HashSet<string> completedArtefactIds = new HashSet<string>();
     private Dictionary<string, ArtefactData> artefactDataCache = new Dictionary<string, ArtefactData>();
+    public int CompletedArtefactCount => completedArtefactIds.Count;
 
     private readonly ArtefactDatabase artefactDatabase;
 

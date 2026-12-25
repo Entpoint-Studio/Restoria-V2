@@ -94,18 +94,22 @@ public class LevelSelectionController : BaseMenuController
         MainMenuEvents.OnCloseArtefactDetail -= OnCloseArtefactDetail;
         MainMenuEvents.OnCameraMoveFinished -= OnCameraMoveFinished;
         backButtonItemUI.OnClick -= OnBackButtonClick;
+
+        if (input != null)
+        {
+            input.OnUIKeycodeEscapePerformed -= OnUIKeycodeEscapePerformed;
+        }
     }
 
     public override void SetActive(bool isActive)
     {
         base.SetActive(isActive);
+        if (input == null) return;
+
+        input.OnUIKeycodeEscapePerformed -= OnUIKeycodeEscapePerformed;
         if (isActive)
         {
             input.OnUIKeycodeEscapePerformed += OnUIKeycodeEscapePerformed;
-        }
-        else
-        {
-            input.OnUIKeycodeEscapePerformed -= OnUIKeycodeEscapePerformed;
         }
     }
 
@@ -119,6 +123,11 @@ public class LevelSelectionController : BaseMenuController
 
     public void CloseLevelSelection()
     {
+        StopAllCoroutines();
+        restoreRoomCoroutine = null;
+        isPlayingSequence = false;
+        isCameraMoving = false;
+
         SetActive(false);
         SetArtefactsInteractable(false);
     }
@@ -141,6 +150,9 @@ public class LevelSelectionController : BaseMenuController
         RefreshUI();
         SetActive(true);
         SetArtefactsInteractable(false);
+
+        isPlayingSequence = true;
+        if (backButtonItemUI != null) backButtonItemUI.gameObject.SetActive(false);
 
         StartCoroutine(PlayReplayReturnSequence(artefactId));
     }
@@ -173,11 +185,13 @@ public class LevelSelectionController : BaseMenuController
 
             MainMenuEvents.TriggerShowBackground(true);
             OpenArtefactDetailAutomatically(aData, false);
+            isPlayingSequence = false;
         }
         else
         {
             MainMenuEvents.TriggerCameraToLevelSelection();
             SetArtefactsInteractable(true);
+            isPlayingSequence = false;
             if (backButtonItemUI != null) backButtonItemUI.gameObject.SetActive(true);
         }
     }
@@ -428,11 +442,9 @@ public class LevelSelectionController : BaseMenuController
                     AppLogger.Log($"[Unlock Flow] Auto-opening detail for {lastUnlockedData.artefactId}");
 
                     RefreshUI();
-                    isPlayingSequence = false;
-
                     MainMenuEvents.TriggerShowBackground(true);
-
                     OpenArtefactDetailAutomatically(aData, false);
+                    isPlayingSequence = false;
 
                     yield break;
                 }
@@ -452,7 +464,7 @@ public class LevelSelectionController : BaseMenuController
 
     private void OnBackButtonClick()
     {
-        if (isPlayingSequence) return;
+        if (isPlayingSequence || isCameraMoving || restoreRoomCoroutine != null) return;
 
         CloseLevelSelection();
         MainMenuEvents.TriggerCloseLevelSelection();
@@ -461,7 +473,8 @@ public class LevelSelectionController : BaseMenuController
 
     private void OnUIKeycodeEscapePerformed()
     {
-        if (isPlayingSequence) return;
+        if (!IsActive) return;
+        if (isPlayingSequence || isCameraMoving || restoreRoomCoroutine != null) return;
 
         if (artefactDetailController != null && artefactDetailController.IsOpen)
         {
