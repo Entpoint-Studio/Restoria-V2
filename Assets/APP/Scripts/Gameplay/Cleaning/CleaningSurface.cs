@@ -10,6 +10,7 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
     [SerializeField] private Shader maskShader;
     [SerializeField] private bool isFullShader = false;
     private RenderTexture paintingMap;
+    private RenderTexture visualSubMaskMap;
     private RenderTexture maskMap;
     private Material paintingMaterial;
     private Material maskMaterial;
@@ -25,7 +26,8 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
     [SerializeField] private ComputeShader progressShader;
     private ComputeBuffer cBuffer;
     private int[] analysisResult;
-    private int kernelMain, kernelInit;
+    private int kernelMain, kernelInit, kernelDilate;
+    private bool canDilateSubMask;
     public int maskPixel = 0;
     public int paintedPixel = 0;
     public float progress = 0;
@@ -79,8 +81,18 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
         maskMaterial = new Material(maskShader);
         paintableMaterial = rend.material;
 
+        canDilateSubMask = SystemInfo.supportsComputeShaders && progressShader != null && progressShader.HasKernel("CSDilateSubMask");
+        if (canDilateSubMask)
+        {
+            kernelDilate = progressShader.FindKernel("CSDilateSubMask");
+        }
+
         paintingMap = CreateRenderTexture(2048);
         maskMap = CreateRenderTexture(2048);
+        if (canDilateSubMask)
+        {
+            visualSubMaskMap = CreateRenderTexture(2048, enableRandomWrite: true);
+        }
 
         if (!isFullShader)
         {
@@ -94,6 +106,12 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
         cb.SetRenderTarget(paintingMap);
         cb.ClearRenderTarget(true, true, Color.black);
 
+        if (visualSubMaskMap != null)
+        {
+            cb.SetRenderTarget(visualSubMaskMap);
+            cb.ClearRenderTarget(true, true, Color.black);
+        }
+
         cb.SetRenderTarget(maskMap);
         cb.ClearRenderTarget(true, true, Color.black);
         for (int i = 0; i < mesh.subMeshCount; i++)
@@ -104,10 +122,11 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
         Graphics.ExecuteCommandBuffer(cb);
         cb.Clear();
 
-        paintableMaterial.SetTexture(maskTexturePropertyName, paintingMap);
+        paintableMaterial.SetTexture(maskTexturePropertyName, visualSubMaskMap != null ? visualSubMaskMap : paintingMap);
         if (isFullShader)
         {
-            paintableMaterial.SetTexture("_Mask", maskMap);
+            // Entire mesh is cleanable: keep _Mask white so bilinear UV seam lookups never blend black gutter
+            paintableMaterial.SetTexture("_Mask", Texture2D.whiteTexture);
             paintingMaterial.SetTexture("_MaskTexture", maskMap);
         }
 
@@ -115,15 +134,30 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
         paintableMaterial.SetFloat(ShineActiveId, 0);
     }
 
-    private RenderTexture CreateRenderTexture(int size)
+    private RenderTexture CreateRenderTexture(int size, bool enableRandomWrite = false)
     {
         RenderTexture rt = new RenderTexture(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear)
         {
             filterMode = FilterMode.Bilinear,
-            wrapMode = TextureWrapMode.Clamp
+            wrapMode = TextureWrapMode.Clamp,
+            enableRandomWrite = enableRandomWrite
         };
         rt.Create();
         return rt;
+    }
+
+    private void DilateSubMask()
+    {
+        if (!canDilateSubMask || visualSubMaskMap == null) return;
+
+        progressShader.SetInt("_TexSize", paintingMap.width);
+        progressShader.SetTexture(kernelDilate, "InputImage", paintingMap);
+        progressShader.SetTexture(kernelDilate, "MaskImage", maskMap);
+        progressShader.SetTexture(kernelDilate, "DilatedOutput", visualSubMaskMap);
+
+        int groupsX = Mathf.CeilToInt(paintingMap.width / 8f);
+        int groupsY = Mathf.CeilToInt(paintingMap.height / 8f);
+        progressShader.Dispatch(kernelDilate, groupsX, groupsY, 1);
     }
 
     int CalculateTexture(RenderTexture rt)
@@ -169,6 +203,7 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
         }
         Graphics.ExecuteCommandBuffer(cb);
 
+        DilateSubMask();
         paintedPixel = CalculateTexture(paintingMap);
         isDirtRemoved = paintedPixel > tempPercentage;
 
@@ -202,6 +237,7 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
     private void OnDestroy()
     {
         if (paintingMap != null) paintingMap.Release();
+        if (visualSubMaskMap != null) visualSubMaskMap.Release();
         if (maskMap != null) maskMap.Release();
         if (paintingMaterial != null) Destroy(paintingMaterial);
         if (maskMaterial != null) Destroy(maskMaterial);
@@ -215,6 +251,11 @@ public class CleaningSurface : MonoBehaviour, ICleanSurface, IInteractObject, ID
             cb.Clear();
             cb.SetRenderTarget(paintingMap);
             cb.ClearRenderTarget(true, true, paintingColor);
+            if (visualSubMaskMap != null)
+            {
+                cb.SetRenderTarget(visualSubMaskMap);
+                cb.ClearRenderTarget(true, true, paintingColor);
+            }
             Graphics.ExecuteCommandBuffer(cb);
             paintableMaterial.SetFloat("_DirtStrength", 0f);
 
