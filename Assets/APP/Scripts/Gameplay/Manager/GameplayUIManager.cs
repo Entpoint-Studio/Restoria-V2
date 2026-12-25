@@ -65,6 +65,7 @@ public class GameplayUIManager : MonoBehaviour
 
         fragmentService.OnProgressUpdate += HandleProgressUpdate;
         cleaningService.OnHardCleaningUpdate += HandleHardCleaningUpdate;
+        cleaningService.OnHardCleaningTutorialFinished += HandleHardCleaningTutorialFinished;
         cleaningService.OnSurfaceCleaningUpdate += HandleSurfaceCleaningUpdate;
         tutorialService.OnTutorialStateChanged += UpdateUIVisibility;
 
@@ -143,8 +144,6 @@ public class GameplayUIManager : MonoBehaviour
     private void OnDestroy()
     {
         fragmentService.OnProgressUpdate -= HandleProgressUpdate;
-        cleaningService.OnHardCleaningUpdate -= HandleHardCleaningUpdate;
-        cleaningService.OnSurfaceCleaningUpdate -= HandleSurfaceCleaningUpdate;
 
         input.OnPlayerKeycodeEscapePerformed -= OnPlayerKeycodeEscapePerformed;
         input.OnUIKeycodeEscapePerformed -= OnUIKeycodeEscapePerformed;
@@ -164,6 +163,7 @@ public class GameplayUIManager : MonoBehaviour
 
         fragmentService.OnProgressUpdate -= HandleProgressUpdate;
         cleaningService.OnHardCleaningUpdate -= HandleHardCleaningUpdate;
+        cleaningService.OnHardCleaningTutorialFinished -= HandleHardCleaningTutorialFinished;
         cleaningService.OnSurfaceCleaningUpdate -= HandleSurfaceCleaningUpdate;
         tutorialService.OnTutorialStateChanged -= UpdateUIVisibility;
     }
@@ -352,7 +352,20 @@ public class GameplayUIManager : MonoBehaviour
 
         // Wait until progress > 0 (meaning at least 1 chunk is fully destroyed)
         // Change to "progress >= 1f" if you want them to destroy ALL chunks before the brush tutorial!
-        if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 3 && progress > 0f)
+        //         if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 3 && progress > 0f)
+        //         {
+        //             //TUTORIAL [CHISEL]
+        //             tutorialService.CompleteAndAdvance(true);
+        // #if UNITY_EDITOR || UNITY_IOS || UNITY_ANDROID
+        //             tutorialService.TriggerHighlight(false, ToolType.Chisel);
+        // #endif
+        //             tutorialService.TriggerHighlight(true, ToolType.Brush);
+        //         }
+    }
+
+    private void HandleHardCleaningTutorialFinished()
+    {
+        if (tutorialService.CurrentStage == 0 && tutorialService.CurrentModule == 3)
         {
             //TUTORIAL [CHISEL]
             tutorialService.CompleteAndAdvance(true);
