@@ -6,7 +6,7 @@ Shader "Custom/MaskDecalBrushShader"
         [NoScaleOffset] _BrushTexture("Brush Texture", 2D) = "white" {}
         _BrushScale("Brush Scale", Range(0, 1)) = 0.5
         
-        _BrushDepth("Brush Depth", Range(0.01, 1)) = 0.3
+        _BrushDepth("Brush Depth", Range(0.01, 1)) = 0.05
         
         _BrushStrength("Brush Strength", Range(0, 1)) = 0.5
 
@@ -17,7 +17,7 @@ Shader "Custom/MaskDecalBrushShader"
         _PaintDirection("Paint Direction (Normal)", Vector) = (0, 1, 0, 0) 
         _ToolDirection("Tool Direction", Vector) = (0, 0, 1, 0)
 
-        _AngleTolerance("Angle Tolerance", Range(-1, 1)) = 0.15
+        _AngleTolerance("Angle Tolerance", Range(-1, 1)) = 0.12
 
         [Header(Mask Properties)]
         _MaskTexture("Mask Texture", 2D) = "white" {}
@@ -128,7 +128,7 @@ Shader "Custom/MaskDecalBrushShader"
             
             half4 frag(Varyings IN) : SV_Target
             {
-                half maskValue = SAMPLE_TEXTURE2D(_MaskTexture, sampler_MaskTexture, IN.uv).g;
+                half maskValue = SAMPLE_TEXTURE2D_LOD(_MaskTexture, sampler_MaskTexture, IN.uv, 0).g;
                 
                 float canPaint = step(0.05, maskValue); 
                 
@@ -136,7 +136,8 @@ Shader "Custom/MaskDecalBrushShader"
                 float3 normalWS = dot(IN.normalWS, IN.normalWS) > 1e-6 ? normalize(IN.normalWS) : float3(0.0, 1.0, 0.0);
                 float3 paintDir = length(_PaintDirection) > 0.0001 ? normalize(_PaintDirection) : float3(0.0, 1.0, 0.0);
                 float d = dot(normalWS, paintDir);
-                float facingStrength = smoothstep(_AngleTolerance - 0.2, _AngleTolerance + 0.2, d);
+                // Keep 90-degree / perpendicular faces (d <= 0.02) at 0 so brushing steep edges never projects down flat faces.
+                float facingStrength = smoothstep(_AngleTolerance - 0.10, _AngleTolerance + 0.12, d);
 
                 // Keep visual clean mask (.r) ungated at the 0.05 contour so bilinear filtering
                 // never blends unpaintable black background into active mask edges during hints,

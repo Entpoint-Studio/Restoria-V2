@@ -73,7 +73,8 @@ Shader "Custom/MaskShader"
                 
                 maskValue = step(0.05, maskValue); 
                 
-                return half4(1.0, 1.0, 1.0, 1.0) * maskValue;
+                // .r encodes full UV triangle coverage for gutter dilation; .g keeps cleanable mask for progress.
+                return half4(1.0, maskValue, maskValue, 1.0);
             }
             ENDHLSL
         }

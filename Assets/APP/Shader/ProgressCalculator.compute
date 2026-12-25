@@ -1,7 +1,12 @@
 #pragma kernel CSMain
 #pragma kernel CSInit
+#pragma kernel CSDilateSubMask
 
 Texture2D<float4> InputImage;
+Texture2D<float4> MaskImage;
+RWTexture2D<float4> DilatedOutput;
+
+int _TexSize;
 
 RWStructuredBuffer<int> ResultBuffer;
 
@@ -22,4 +27,74 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     {
         InterlockedAdd(ResultBuffer[0], pixelCleanValue);
     }
+}
+
+[numthreads(8, 8, 1)]
+void CSDilateSubMask(uint3 id : SV_DispatchThreadID)
+{
+    if ((int)id.x >= _TexSize || (int)id.y >= _TexSize)
+        return;
+
+    int2 coord = int2(id.xy);
+    float4 centerPaint = InputImage[coord];
+    float centerCov = MaskImage[coord].r;
+
+    if (centerCov > 0.5)
+    {
+        DilatedOutput[coord] = centerPaint;
+        return;
+    }
+
+    // Pad only empty UV gutter (.r only) using nearest covered UV texel so bilinear
+    // filtering never blends black gutter into _SubMask while .g progress stays untouched.
+    float bestR = 0.0;
+    int bestDistSq = 999999;
+
+    [unroll]
+    for (int dy = -1; dy <= 1; dy++)
+    {
+        [unroll]
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            if (dx == 0 && dy == 0) continue;
+            int2 nCoord = clamp(coord + int2(dx, dy), int2(0, 0), int2(_TexSize - 1, _TexSize - 1));
+            if (MaskImage[nCoord].r > 0.5)
+            {
+                int d2 = dx * dx + dy * dy;
+                float nr = InputImage[nCoord].r;
+                if (d2 < bestDistSq || (d2 == bestDistSq && nr > bestR))
+                {
+                    bestDistSq = d2;
+                    bestR = nr;
+                }
+            }
+        }
+    }
+
+    if (bestDistSq == 999999)
+    {
+        [unroll]
+        for (int dy2 = -2; dy2 <= 2; dy2++)
+        {
+            [unroll]
+            for (int dx2 = -2; dx2 <= 2; dx2++)
+            {
+                if (abs(dx2) <= 1 && abs(dy2) <= 1) continue;
+                int2 nCoord = clamp(coord + int2(dx2, dy2), int2(0, 0), int2(_TexSize - 1, _TexSize - 1));
+                if (MaskImage[nCoord].r > 0.5)
+                {
+                    int d2 = dx2 * dx2 + dy2 * dy2;
+                    float nr = InputImage[nCoord].r;
+                    if (d2 < bestDistSq || (d2 == bestDistSq && nr > bestR))
+                    {
+                        bestDistSq = d2;
+                        bestR = nr;
+                    }
+                }
+            }
+        }
+    }
+
+    float outR = bestDistSq < 999999 ? bestR : centerPaint.r;
+    DilatedOutput[coord] = float4(outR, centerPaint.g, centerPaint.b, centerPaint.a);
 }
