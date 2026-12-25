@@ -15646,6 +15646,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2124682866104068029, guid: 7d1ba3050b6a10a42a67dd9e6d1d32ea, type: 3}
+      propertyPath: managedReferences[8894653746628788317].AnimateScaleTarget
+      value: 
+      objectReference: {fileID: 1121380578}
+    - target: {fileID: 2871004849356710844, guid: 7d1ba3050b6a10a42a67dd9e6d1d32ea, type: 3}
+      propertyPath: managedReferences[8894653746628788318].AnimateScaleTarget
+      value: 
+      objectReference: {fileID: 1667199198}
     - target: {fileID: 4547527221681488247, guid: 7d1ba3050b6a10a42a67dd9e6d1d32ea, type: 3}
       propertyPath: m_Name
       value: 4_Artefact3DItemTaepyeongso
