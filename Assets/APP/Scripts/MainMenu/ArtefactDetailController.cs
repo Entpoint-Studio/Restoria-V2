@@ -54,13 +54,14 @@ public class ArtefactDetailController : MonoBehaviour
     private InputSystemService input;
     private PlayerProgressionData playerProgressionData;
     private ProjectSavingSystem projectSavingSystem;
+    private bool isWaitingForPostCompletionCredits = false;
+    private int creditsClosedFrame = -1;
 
     // Localization handlers
     private LocalizedString.ChangeHandler titleChangeHandler;
     private LocalizedString.ChangeHandler descChangeHandler;
     private LocalizedString.ChangeHandler openBoxChangeHandler;
     private LocalizedString.ChangeHandler peelNoteChangeHandler;
-
     public bool IsOpen => root != null && root.activeSelf;
 
     private void Awake()
@@ -68,6 +69,7 @@ public class ArtefactDetailController : MonoBehaviour
         buttonBack.OnClick += OnBackClicked;
         buttonReplay.onClick.AddListener(OnReplayClicked);
         buttonContinueStory.onClick.AddListener(OnContinueStoryClicked);
+        MainMenuEvents.OnCloseCredits += HandleCreditsClosed;
 
         root.SetActive(false);
         StickyNote3DItem.OnNotePeeled += HandleNotePeeled;
@@ -104,6 +106,7 @@ public class ArtefactDetailController : MonoBehaviour
         buttonBack.OnClick -= OnBackClicked;
         buttonReplay.onClick.RemoveListener(OnReplayClicked);
         buttonContinueStory.onClick.RemoveListener(OnContinueStoryClicked);
+        MainMenuEvents.OnCloseCredits -= HandleCreditsClosed;
         StickyNote3DItem.OnNotePeeled -= HandleNotePeeled;
 
         if (journalController != null)
@@ -234,10 +237,13 @@ public class ArtefactDetailController : MonoBehaviour
         bool hasNotesRemaining = !isCompleted && !isStoryRead;
         if (current3DItem != null) current3DItem.SetDetailMode(true, hasNotesRemaining);
 
-        wallTextGroup.alpha = 0;
+        wallTextGroup.DOKill();
+        wallTextGroup.alpha = 0f;
         wallTextGroup.gameObject.SetActive(false);
+
+        canvasGroupRoot.DOKill();
         root.SetActive(true);
-        canvasGroupRoot.alpha = 1;
+        canvasGroupRoot.alpha = 1f;
 
         journalController.SetBookHiddenInstant();
 
@@ -342,41 +348,60 @@ public class ArtefactDetailController : MonoBehaviour
 
     private void OnJournalContinueClicked()
     {
-        // --- 1. CHECK FOR FIRST-TIME GAME COMPLETION ---
-        // If all artefacts are done AND we haven't rolled the credits yet...
+        // --- 1. FIRST-TIME GAME COMPLETION -> ROLL CREDITS FIRST, THEN SHOW WALL DETAIL ---
         if (activeArtefactData.AreAllArtefactsCompleted() && !playerProgressionData.HasFinishedGame)
         {
-            if (isClosing) return;
-            isClosing = true;
-
             playerProgressionData.MarkGameFinished();
-
             projectSavingSystem.SaveAll();
 
-            if (current3DItem != null)
-            {
-                current3DItem.SetDetailMode(false, false);
-                current3DItem.Initialize(activeArtefactData);
-            }
-            CloseDetail();
-            MainMenuEvents.TriggerCloseArtefactDetail();
-            journalController.HideBookCompletely();
+            isWaitingForPostCompletionCredits = true;
 
-            // Roll the credits!
+            // Tuck the journal into peek state and temporarily hide Detail UI while Credits play
+            journalController.HideBookToPeek();
+            canvasGroupRoot.DOKill();
+            canvasGroupRoot.alpha = 0f;
+            canvasGroupRoot.interactable = false;
+            canvasGroupRoot.blocksRaycasts = false;
+
+            // Roll the credits! (Detail stays open underneath; camera stays focused on the artefact)
             MainMenuEvents.TriggerOpenCredits();
             return;
         }
-        // -----------------------------------------------
 
         // --- 2. NORMAL BEHAVIOR (Or Replaying the Last Level) ---
-        journalController.HideBookToPeek();
-        if (buttonBack != null) buttonBack.SetAlternateStyle(true);
+        RevealPostRestorationWallText();
+    }
 
+    private void HandleCreditsClosed()
+    {
+        if (!isWaitingForPostCompletionCredits) return;
+        isWaitingForPostCompletionCredits = false;
+        creditsClosedFrame = Time.frameCount; // Ignore input events on this exact frame
+
+        canvasGroupRoot.DOKill();
+        canvasGroupRoot.alpha = 1f;
+        canvasGroupRoot.interactable = true;
+        canvasGroupRoot.blocksRaycasts = true;
+
+        RevealPostRestorationWallText();
+    }
+
+    private void RevealPostRestorationWallText()
+    {
+        journalController.HideBookToPeek();
+        if (buttonBack != null)
+        {
+            buttonBack.Button.interactable = true;
+            buttonBack.SetAlternateStyle(true);
+        }
+
+        wallTextGroup.DOKill();
+        wallTextGroup.alpha = 0f;
         wallTextGroup.gameObject.SetActive(true);
         RefreshWallTexts();
 
         if (wallTextRevealFeedback != null) wallTextRevealFeedback.PlayFeedbacks();
-        else wallTextGroup.DOFade(1, wallTextFadeDuration);
+        else wallTextGroup.DOFade(1f, wallTextFadeDuration);
     }
 
     private void OnBackClicked()
@@ -443,11 +468,16 @@ public class ArtefactDetailController : MonoBehaviour
 
     public void CloseDetail()
     {
-        canvasGroupRoot.DOFade(0f, closeMenuDuration).OnComplete(() => root.SetActive(false));
+        canvasGroupRoot.DOKill();
+        canvasGroupRoot.DOFade(0f, closeMenuDuration).OnComplete(() =>
+        {
+            if (isClosing) root.SetActive(false);
+        });
     }
 
     private void OnUIKeycodeEscapePerformed()
     {
+        if (isWaitingForPostCompletionCredits || Time.frameCount == creditsClosedFrame) return;
         if (!IsOpen) return;
         if (journalController != null && journalController.IsAnimating) return;
 
@@ -459,6 +489,7 @@ public class ArtefactDetailController : MonoBehaviour
 
     private void OnUIKeycodeRPerformed()
     {
+        if (isWaitingForPostCompletionCredits || Time.frameCount == creditsClosedFrame) return;
         if (!IsOpen) return;
         if (journalController != null && journalController.CurrentState == JournalState.Opened) return;
 
@@ -471,6 +502,7 @@ public class ArtefactDetailController : MonoBehaviour
 
     private void OnUIKeycodeEnterPerformed()
     {
+        if (isWaitingForPostCompletionCredits || Time.frameCount == creditsClosedFrame) return;
         if (!IsOpen) return;
         if (journalController != null && journalController.CurrentState == JournalState.Opened) return;
 

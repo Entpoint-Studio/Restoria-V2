@@ -30,19 +30,12 @@ public class Artefact3DItem : MonoBehaviour
     [SerializeField] private MMF_Player unlockFeedback;
     [SerializeField] private MMF_Player completionFeedback;
 
-    [Header("Animation Settings")]
-    [SerializeField] private float slideDownDistance = 3f;
-
     private ArtefactData artefactData;
     private bool isInteractable = false;
     private bool isInDetailMode = false;
     private bool hasUnpeeledNotes = false;
     private bool isSelectionModeActive = false;
     private bool isCompleted = false;
-
-    private Vector3 originalPosition;
-    private Vector3 originalScale;
-    private bool isPosInitialized = false;
 
     public string ArtefactId => artefactId;
     public bool IsInDetailMode => isInDetailMode;
@@ -110,16 +103,6 @@ public class Artefact3DItem : MonoBehaviour
                     }
                 }
             }
-        }
-    }
-
-    private void InitPositionIfNeeded()
-    {
-        if (!isPosInitialized)
-        {
-            originalPosition = transform.localPosition;
-            originalScale = transform.localScale;
-            isPosInitialized = true;
         }
     }
 
@@ -226,40 +209,16 @@ public class Artefact3DItem : MonoBehaviour
 
     public void AnimateItem(bool show, float duration = 0.5f)
     {
-        InitPositionIfNeeded();
-
-        if (show) gameObject.SetActive(true);
-
         if (assignedPedestal != null)
         {
-            PedestalAnimator animator = assignedPedestal.GetComponent<PedestalAnimator>();
-            if (animator != null)
+            if (assignedPedestal.TryGetComponent(out PedestalAnimator animator))
             {
                 animator.AnimatePedestal(show, duration);
             }
-        }
-
-        float targetAlpha = show ? 1f : 0f;
-        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
-        foreach (Renderer r in renderers)
-        {
-            if (r.material == null) continue;
-
-            r.material.DOKill();
-            if (r.material.HasProperty("_BaseColor")) r.material.DOFade(targetAlpha, "_BaseColor", duration);
-            else if (r.material.HasProperty("_Color")) r.material.DOFade(targetAlpha, "_Color", duration);
-        }
-
-        transform.DOKill();
-
-        Vector3 targetPos = show ? originalPosition : originalPosition + (Vector3.down * slideDownDistance);
-        Vector3 targetScale = show ? originalScale : Vector3.zero;
-
-        transform.DOLocalMove(targetPos, duration).SetEase(show ? Ease.OutBack : Ease.InBack);
-        transform.DOScale(targetScale, duration).SetEase(show ? Ease.OutBack : Ease.InBack)
-            .OnComplete(() =>
+            else
             {
-                if (!show) gameObject.SetActive(false);
-            });
+                assignedPedestal.SetActive(show);
+            }
+        }
     }
 }

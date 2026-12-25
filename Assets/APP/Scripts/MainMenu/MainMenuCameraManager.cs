@@ -10,12 +10,14 @@ public class MainMenuCameraManager : MonoBehaviour
     [Header("Cinemachine Cameras")]
     [Tooltip("Camera when in the initial Main Menu")]
     [SerializeField] private CinemachineCamera vcamMainMenu;
-    
+
     [Tooltip("Overview camera when selecting level/artefact")]
     [SerializeField] private CinemachineCamera vcamLevelSelection;
-    
+
     [Tooltip("Detail camera that will zoom to a specific artefact")]
     [SerializeField] private CinemachineCamera vcamArtefactDetail;
+
+    private Coroutine activeBlendCoroutine;
 
     private void Awake()
     {
@@ -71,18 +73,24 @@ public class MainMenuCameraManager : MonoBehaviour
 
     private void MoveToTargetCamera()
     {
-        StartCoroutine(WaitUntilBlendFinished());
+        if (activeBlendCoroutine != null)
+        {
+            StopCoroutine(activeBlendCoroutine);
+        }
+        activeBlendCoroutine = StartCoroutine(WaitUntilBlendFinished());
     }
 
     private IEnumerator WaitUntilBlendFinished()
     {
+        yield return null;
         yield return new WaitForSeconds(0.1f);
 
-        while (brain.IsBlending)
+        while (brain != null && brain.IsBlending)
         {
             yield return null;
         }
 
+        activeBlendCoroutine = null;
         MainMenuEvents.TriggerCameraMoveFinished();
     }
 }

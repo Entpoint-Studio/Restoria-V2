@@ -34,13 +34,18 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
     private bool isPointerDown = false;
     private bool isSpaceHeldFromService = false;
     private bool isInputSubscribed = false;
+    private bool isClosing = false;
 
     [Inject]
     public void Construct(InputSystemService input, GameConfigData configData)
     {
         this.input = input;
         this.configData = configData;
-        TrySubscribeInputService();
+
+        if (IsActive)
+        {
+            TrySubscribeInputService();
+        }
     }
 
     protected override void Awake()
@@ -55,8 +60,6 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
         {
             skipInstructionUI.OnTriggered += HandleSkipHoldCompleted;
         }
-
-        TrySubscribeInputService();
     }
 
     protected override void OnDestroy()
@@ -99,8 +102,12 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
 
         if (isActive)
         {
+            isClosing = false;
             isPointerDown = false;
             isSpaceHeldFromService = false;
+
+            EventSystem.current?.SetSelectedGameObject(null);
+            TrySubscribeInputService();
 
             if (creditsContent != null)
             {
@@ -118,6 +125,8 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
             isPointerDown = false;
             isSpaceHeldFromService = false;
 
+            UnsubscribeInputService();
+
             if (skipInstructionUI != null)
             {
                 skipInstructionUI.ResetHoldState();
@@ -127,10 +136,12 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
 
     private void HandleSpaceStarted()
     {
+        if (!IsActive || isClosing) return;
+
         isSpaceHeldFromService = true;
         if (skipInstructionUI != null) skipInstructionUI.SetExternalHold(true);
     }
-    
+
     private void HandleSpaceCanceled()
     {
         isSpaceHeldFromService = false;
@@ -139,13 +150,13 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
 
     private void HandleSkipHoldCompleted()
     {
-        if (!IsActive) return;
+        if (!IsActive || isClosing) return;
         CloseCredits();
     }
 
     private void Update()
     {
-        if (!IsActive || creditsContent == null) return;
+        if (!IsActive || isClosing || creditsContent == null) return;
 
         if (creditsContent.anchoredPosition.y >= endPositionY)
         {
@@ -190,7 +201,11 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
 
     private void CloseCredits()
     {
-        if (!IsActive) return;
+        if (!IsActive || isClosing) return;
+
+        isClosing = true;
+        EventSystem.current?.SetSelectedGameObject(null);
+
         SetActive(false);
         MainMenuEvents.TriggerCloseCredits();
     }

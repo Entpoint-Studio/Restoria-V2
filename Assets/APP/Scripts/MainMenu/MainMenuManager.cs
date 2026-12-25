@@ -23,11 +23,12 @@ public class MainMenuManager : MonoBehaviour
     private InputSystemService input;
 
     private static bool isFirstSessionLoad = true;
+    private bool openedCreditsFromDetail = false;
 
     [Inject]
     public void Construct(
-        PlayerProgressionData playerProgressionData, 
-        ActiveArtefactData activeArtefactData, 
+        PlayerProgressionData playerProgressionData,
+        ActiveArtefactData activeArtefactData,
         SceneLoader sceneLoader,
         ProjectSavingSystem projectSavingSystem,
         IObjectResolver container,
@@ -50,8 +51,9 @@ public class MainMenuManager : MonoBehaviour
 
     private void Awake()
     {
+        DG.Tweening.DOTween.SetTweensCapacity(500, 100);
         Time.timeScale = 1f;
-        
+
         CursorController.instance?.UnlockCursorState();
         CursorController.instance?.ClearOverrideCursor();
         CursorController.instance?.SetCursorState(CursorState.DefaultRounded);
@@ -69,8 +71,8 @@ public class MainMenuManager : MonoBehaviour
 
         popUpConfirmationController.OnConfirm += OnConfirmNewGame;
         popUpConfirmationController.OnCancel += OnCancelNewGame;
-        
-        settingsController.OnSettingsClosed += OnSettingsClosed; 
+
+        settingsController.OnSettingsClosed += OnSettingsClosed;
         quitController.OnQuitCancelled += OnQuitCancelled;
 
         LoadingEvents.OnLoadingFinished += HandleLoadingFinished;
@@ -78,15 +80,15 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
-        bool hasPendingAnimations = 
-            activeArtefactData.GetPendingCompletionAnimations().Count > 0 || 
+        bool hasPendingAnimations =
+            activeArtefactData.GetPendingCompletionAnimations().Count > 0 ||
             activeArtefactData.GetPendingUnlockAnimations().Count > 0;
 
         if (isFirstSessionLoad)
         {
             isFirstSessionLoad = false;
             AppLogger.Log("[MainMenuManager] App just started. Entering normal Main Menu.");
-            
+
             menuController.SetActive(true);
         }
         else if (hasPendingAnimations)
@@ -113,8 +115,8 @@ public class MainMenuManager : MonoBehaviour
     private void OnDestroy()
     {
         MainMenuEvents.OnNewGame -= OnRequestNewGameGame;
-        MainMenuEvents.OnContinueGame -= OnRequestContinueGame;   
-        MainMenuEvents.OnCloseLevelSelection -= OnRequestCloseLevelSelection;   
+        MainMenuEvents.OnContinueGame -= OnRequestContinueGame;
+        MainMenuEvents.OnCloseLevelSelection -= OnRequestCloseLevelSelection;
         MainMenuEvents.OnOpenArtefactDetail -= OnRequestOpenArtefactDetail;
         MainMenuEvents.OnCloseArtefactDetail -= OnRequestCloseArtefactDetail;
         MainMenuEvents.OnOpenSettings -= OnRequestOpenSettings;
@@ -125,8 +127,8 @@ public class MainMenuManager : MonoBehaviour
 
         popUpConfirmationController.OnConfirm -= OnConfirmNewGame;
         popUpConfirmationController.OnCancel -= OnCancelNewGame;
-        
-        settingsController.OnSettingsClosed -= OnSettingsClosed; 
+
+        settingsController.OnSettingsClosed -= OnSettingsClosed;
         quitController.OnQuitCancelled -= OnQuitCancelled;
 
         LoadingEvents.OnLoadingFinished -= HandleLoadingFinished;
@@ -145,7 +147,7 @@ public class MainMenuManager : MonoBehaviour
         {
             AppLogger.Log("[MainMenuManager] New player starting -> Level Selection");
             playerProgressionData.MarkAsPlayed();
-            activeArtefactData.ResetData(); 
+            activeArtefactData.ResetData();
             projectSavingSystem.SaveAll();
 
             menuController.SetActive(false);
@@ -157,9 +159,9 @@ public class MainMenuManager : MonoBehaviour
     private void OnRequestContinueGame()
     {
         menuController.SetActive(false);
-        
-        bool hasPendingAnimations = 
-            activeArtefactData.GetPendingCompletionAnimations().Count > 0 || 
+
+        bool hasPendingAnimations =
+            activeArtefactData.GetPendingCompletionAnimations().Count > 0 ||
             activeArtefactData.GetPendingUnlockAnimations().Count > 0;
 
         if (hasPendingAnimations)
@@ -208,8 +210,15 @@ public class MainMenuManager : MonoBehaviour
 
     private void OnRequestOpenCredits()
     {
+        openedCreditsFromDetail = levelSelectionController != null && levelSelectionController.IsArtefactDetailOpen;
+
         menuController.SetActive(false);
-        levelSelectionController.CloseLevelSelection();
+
+        if (!openedCreditsFromDetail)
+        {
+            levelSelectionController.CloseLevelSelection();
+        }
+
         backgroundController.SetActive(true);
         creditsController.SetActive(true);
 
@@ -218,19 +227,27 @@ public class MainMenuManager : MonoBehaviour
 
     private void OnRequestCloseCredits()
     {
+        AudioEvents.TriggerPlayBGMMainMenu();
+
+        if (openedCreditsFromDetail)
+        {
+            openedCreditsFromDetail = false;
+            backgroundController.SetActive(true);
+            return;
+        }
+
         backgroundController.SetActive(false);
+        MainMenuEvents.TriggerCameraToMainMenu();
         menuController.SetActive(true);
         menuController.RefreshButtonVisibility();
-
-        AudioEvents.TriggerPlayBGMMainMenu();
     }
 
     private void OnConfirmNewGame()
     {
         AppLogger.Log("[MainMenuManager] Veteran player resetting game -> Reload Splash");
         playerProgressionData.ClearData();
-        activeArtefactData.ResetData(); 
-        
+        activeArtefactData.ResetData();
+
         projectSavingSystem.SaveAll();
 
         isFirstSessionLoad = true;

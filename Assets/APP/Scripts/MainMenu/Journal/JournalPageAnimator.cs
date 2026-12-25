@@ -28,15 +28,17 @@ public class PageElement
 public class JournalPageAnimator : MonoBehaviour
 {
     [Header("Animation Sequence")]
-    [SerializeField] private float initialDelay = 0.5f;
+    [SerializeField] private float initialDelay = 0.25f;
     [SerializeField] private PageElement[] sequenceElements;
-    [SerializeField] private float delayBetweenElements = 0.5f;
-    [SerializeField] private float fadeDuration = 0.4f;
+    [SerializeField] private float delayBetweenElements = 0.3f;
+    [SerializeField] private float fadeDuration = 0.3f;
     [SerializeField] private bool ignoreTimeScale = true;
 
     [Header("Handwriting Settings")]
-    [SerializeField] private float charactersPerSecond = 35f;
-    [SerializeField] private float characterFadeDuration = 0.12f;
+    [SerializeField] private float charactersPerSecond = 65f;
+    [Tooltip("Caps long paragraphs so handwriting stays snappy even on existing prefabs.")]
+    [SerializeField] private float maxWritingDuration = 2.2f;
+    [SerializeField] private float characterFadeDuration = 0.1f;
     [SerializeField] private Vector2 penStrokeOffset = new Vector2(-3f, 2f);
 
     [Header("Localization")]
@@ -46,6 +48,9 @@ public class JournalPageAnimator : MonoBehaviour
     private LocalizedString.ChangeHandler[] textUpdateActions;
     private Sequence activeSequence;
     private bool isAnimating;
+    private Action pendingOnComplete;
+
+    public bool IsAnimating => isAnimating;
 
     private void OnDestroy()
     {
@@ -56,6 +61,8 @@ public class JournalPageAnimator : MonoBehaviour
     private void KillActiveSequence()
     {
         isAnimating = false;
+        pendingOnComplete = null;
+
         if (activeSequence != null)
         {
             activeSequence.Kill();
@@ -126,46 +133,46 @@ public class JournalPageAnimator : MonoBehaviour
     }
 
     public void InjectTexts(List<ArtefactStickyNote> notesFromSSoT)
-{
-    if (uiNoteTexts == null || notesFromSSoT == null) return;
-
-    UnsubscribeLocalization();
-
-    currentLocalizedTexts = new LocalizedString[uiNoteTexts.Length];
-    textUpdateActions = new LocalizedString.ChangeHandler[uiNoteTexts.Length];
-
-    for (int i = 0; i < uiNoteTexts.Length; i++)
     {
-        if (i >= notesFromSSoT.Count || uiNoteTexts[i] == null || notesFromSSoT[i] == null)
-            continue;
+        if (uiNoteTexts == null || notesFromSSoT == null) return;
 
-        int index = i;
-        ArtefactStickyNote note = notesFromSSoT[index];
+        UnsubscribeLocalization();
 
-        // If localized, subscribe to live language updates
-        if (note.LocalizedText != null && !note.LocalizedText.IsEmpty)
+        currentLocalizedTexts = new LocalizedString[uiNoteTexts.Length];
+        textUpdateActions = new LocalizedString.ChangeHandler[uiNoteTexts.Length];
+
+        for (int i = 0; i < uiNoteTexts.Length; i++)
         {
-            currentLocalizedTexts[index] = note.LocalizedText;
-            textUpdateActions[index] = (val) =>
+            if (i >= notesFromSSoT.Count || uiNoteTexts[i] == null || notesFromSSoT[i] == null)
+                continue;
+
+            int index = i;
+            ArtefactStickyNote note = notesFromSSoT[index];
+
+            // If localized, subscribe to live language updates
+            if (note.LocalizedText != null && !note.LocalizedText.IsEmpty)
             {
-                if (uiNoteTexts[index] != null)
+                currentLocalizedTexts[index] = note.LocalizedText;
+                textUpdateActions[index] = (val) =>
                 {
-                    uiNoteTexts[index].text = string.IsNullOrEmpty(val) ? note.Text : val;
-                    uiNoteTexts[index].ForceMeshUpdate();
-                }
-            };
+                    if (uiNoteTexts[index] != null)
+                    {
+                        uiNoteTexts[index].text = string.IsNullOrEmpty(val) ? note.Text : val;
+                        uiNoteTexts[index].ForceMeshUpdate();
+                    }
+                };
 
-            currentLocalizedTexts[index].StringChanged += textUpdateActions[index];
-            currentLocalizedTexts[index].RefreshString();
-        }
-        else
-        {
-            // Otherwise display the fallback text directly
-            uiNoteTexts[index].text = note.Text ?? string.Empty;
-            uiNoteTexts[index].ForceMeshUpdate();
+                currentLocalizedTexts[index].StringChanged += textUpdateActions[index];
+                currentLocalizedTexts[index].RefreshString();
+            }
+            else
+            {
+                // Otherwise display the fallback text directly
+                uiNoteTexts[index].text = note.Text ?? string.Empty;
+                uiNoteTexts[index].ForceMeshUpdate();
+            }
         }
     }
-}
 
     [ContextMenu("Test Play Reveal")]
     public void TestPlayRevealInEditor()
@@ -178,6 +185,7 @@ public class JournalPageAnimator : MonoBehaviour
         KillActiveSequence();
         ResetElementsInternal();
 
+        pendingOnComplete = onComplete;
         isAnimating = true;
         activeSequence = DOTween.Sequence()
             .SetUpdate(ignoreTimeScale)
@@ -260,15 +268,30 @@ public class JournalPageAnimator : MonoBehaviour
         {
             isAnimating = false;
             activeSequence = null;
-            onComplete?.Invoke();
+            Action callback = pendingOnComplete;
+            pendingOnComplete = null;
+            callback?.Invoke();
         });
+    }
+
+    public void SkipReveal()
+    {
+        if (!isAnimating && pendingOnComplete == null) return;
+
+        Action callback = pendingOnComplete;
+        pendingOnComplete = null;
+
+        ShowInstant();
+        callback?.Invoke();
     }
 
     private float GetWritingDuration(TMP_Text textComp)
     {
         textComp.ForceMeshUpdate();
         int count = Mathf.Max(textComp.textInfo.characterCount, textComp.text != null ? textComp.text.Length : 10);
-        return Mathf.Max(0.35f, count / Mathf.Max(1f, charactersPerSecond));
+        float rawDuration = count / Mathf.Max(1f, charactersPerSecond);
+        float cap = maxWritingDuration > 0.3f ? maxWritingDuration : 2.2f;
+        return Mathf.Clamp(rawDuration, 0.3f, cap);
     }
 
     private Tween CreateHandwritingTween(TMP_Text textComp)

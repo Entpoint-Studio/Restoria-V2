@@ -527,7 +527,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4229f3e50f8b3ab44b35be3cb132d7b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JournalPageAnimator
-  initialDelay: 0.5
+  initialDelay: 0.2
   sequenceElements:
   - canvasGroup: {fileID: 162837248326907011}
     revealStyle: 3
@@ -541,11 +541,11 @@ MonoBehaviour:
     revealStyle: 3
     textComponent: {fileID: 8042692374065653162}
     imageComponent: {fileID: 0}
-  delayBetweenElements: 1
+  delayBetweenElements: 0.25
   fadeDuration: 0.5
+  ignoreTimeScale: 1
   charactersPerSecond: 35
+  maxWritingDuration: 2.2
   characterFadeDuration: 0.12
   penStrokeOffset: {x: -3, y: 2}
-  punctuationPause: 0.15
-  waitForWritingToFinish: 1
   uiNoteTexts: []

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 
@@ -10,13 +11,31 @@ public class PedestalAnimator : MonoBehaviour
     private Vector3 originalPosition;
     private bool isInitialized = false;
 
+    private readonly Dictionary<Renderer, float> originalAlphas = new Dictionary<Renderer, float>();
+
     private void InitializeIfNeeded()
     {
-        if (!isInitialized)
+        if (isInitialized) return;
+
+        originalPosition = transform.localPosition;
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
         {
-            originalPosition = transform.localPosition;
-            isInitialized = true;
+            Renderer r = renderers[i];
+            if (r == null || r.sharedMaterial == null) continue;
+
+            if (r.sharedMaterial.HasProperty("_BaseColor"))
+            {
+                originalAlphas[r] = r.sharedMaterial.GetColor("_BaseColor").a;
+            }
+            else if (r.sharedMaterial.HasProperty("_Color"))
+            {
+                originalAlphas[r] = r.sharedMaterial.GetColor("_Color").a;
+            }
         }
+
+        isInitialized = true;
     }
 
     private void Awake()
@@ -28,12 +47,12 @@ public class PedestalAnimator : MonoBehaviour
     {
         transform.DOKill();
 
-        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
-        for (int i = 0; i < renderers.Length; i++)
+        foreach (var kvp in originalAlphas)
         {
-            Renderer r = renderers[i];
-            if (r != null && r.material != null)
+            Renderer r = kvp.Key;
+            if (r != null && r.sharedMaterial != null)
             {
+                // Only kill if a material instance was created
                 r.material.DOKill();
             }
         }
@@ -43,33 +62,30 @@ public class PedestalAnimator : MonoBehaviour
     {
         InitializeIfNeeded();
         float animDuration = duration > 0 ? duration : defaultDuration;
-        
+
         transform.DOKill();
 
         if (show) gameObject.SetActive(true);
 
         Vector3 targetPos = show ? originalPosition : originalPosition + (Vector3.down * slideDownDistance);
-        
+
         transform.DOLocalMove(targetPos, animDuration)
             .SetEase(show ? Ease.OutBack : Ease.InBack)
-            .OnComplete(() => 
+            .OnComplete(() =>
             {
                 if (!show) gameObject.SetActive(false);
             });
 
-        float targetAlpha = show ? 1f : 0f;
-        
         Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
 
         for (int i = 0; i < renderers.Length; i++)
         {
             Renderer r = renderers[i];
-            if (r.material == null) continue;
+            if (r == null || r.sharedMaterial == null) continue;
 
-            if (r.TryGetComponent(out ArtefactSensor sensor))
-            {
-                continue;
-            }
+            // Ignore Quick Outline's dynamically injected outline child/materials if any
+            float restoredAlpha = originalAlphas.TryGetValue(r, out float savedAlpha) ? savedAlpha : 1f;
+            float targetAlpha = show ? restoredAlpha : 0f;
 
             r.material.DOKill();
 
