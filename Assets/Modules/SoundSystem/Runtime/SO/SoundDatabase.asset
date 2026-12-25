@@ -47,6 +47,10 @@ MonoBehaviour:
       value: {fileID: 8300000, guid: c882f0a1069259943aed8200363647f6, type: 3}
       type: 0
       enumId: 7
+    - key: BGM_Game_Korea
+      value: {fileID: 8300000, guid: 0b47a3803b4664599a973c6262dc05d5, type: 3}
+      type: 0
+      enumId: -774725243
   - id: sfx
     items:
     - key: SFX_Assemble
@@ -81,18 +85,22 @@ MonoBehaviour:
       value: {fileID: 8300000, guid: b206561c9a15f4dbbaf02138b9848689, type: 3}
       type: 1
       enumId: 15
+    - key: SFX_Progress
+      value: {fileID: 8300000, guid: bc80596dc2ad44aee9d9e6dcefdb5884, type: 3}
+      type: 1
+      enumId: 2085621650
   - id: ui
     items:
     - key: UI_Click
-      value: {fileID: 8300000, guid: adcf3b2b5883d0e40a342c48e94f8b6b, type: 3}
+      value: {fileID: 8300000, guid: 039e3cc668def4ad180e7a26b3f40241, type: 3}
       type: 2
       enumId: 16
     - key: UI_Hover
-      value: {fileID: 8300000, guid: adcf3b2b5883d0e40a342c48e94f8b6b, type: 3}
+      value: {fileID: 8300000, guid: 1ee17ba2e5eff41168ac405fdcb3ba87, type: 3}
       type: 2
       enumId: 17
     - key: UI_Cancel
-      value: {fileID: 8300000, guid: adcf3b2b5883d0e40a342c48e94f8b6b, type: 3}
+      value: {fileID: 8300000, guid: 810bd54984bcb4e679127a715e373857, type: 3}
       type: 2
       enumId: 18
     - key: UI_Hover_Paper

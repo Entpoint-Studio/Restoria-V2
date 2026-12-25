@@ -239,7 +239,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  customGameplayBGM: 0
+  customGameplayBGM: -774725243
   preRestorationPagePrefab: {fileID: 8636906436748886089, guid: b6105dcc28542b840b3a68c312b8253d, type: 3}
   postRestorationPagePrefabs:
   - {fileID: 8866635996392126511, guid: 0fc9ecfcf818fb141b3d3638ad598af8, type: 3}
@@ -254,8 +254,8 @@ MonoBehaviour:
   artefactFragmentDatas:
   - prefab: {fileID: 5522459037804297485, guid: 68ceabcb0c17444678e17bac737563ca, type: 3}
     spawnTransform:
-      rotation: {x: 0, y: 0.8, z: 3}
-      position: {x: 0, y: -90, z: 90}
+      rotation: {x: 0, y: -90, z: 90}
+      position: {x: 0, y: 0.8, z: 3}
   finalRotation: {x: 160, y: 80, z: 90}
   finalScaleMultiplier: 0
   clueTreshold: 80

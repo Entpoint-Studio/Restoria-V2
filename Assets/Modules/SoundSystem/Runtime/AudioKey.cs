@@ -20,6 +20,8 @@ namespace Modules.SoundSystems
         BGM_Creditscene = 6,
         [InspectorName("bgm/BGM_Postrestorebook")]
         BGM_Postrestorebook = 7,
+        [InspectorName("bgm/BGM_Game_Korea")]
+        BGM_Game_Korea = -774725243,
         [InspectorName("sfx/SFX_Assemble")]
         SFX_Assemble = 8,
         [InspectorName("sfx/SFX_Camera")]
@@ -36,6 +38,8 @@ namespace Modules.SoundSystems
         SFX_Hint = 14,
         [InspectorName("sfx/SFX_Shining")]
         SFX_Shining = 15,
+        [InspectorName("sfx/SFX_Progress")]
+        SFX_Progress = 2085621650,
         [InspectorName("ui/UI_Click")]
         UI_Click = 16,
         [InspectorName("ui/UI_Hover")]

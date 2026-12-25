@@ -20,6 +20,7 @@ public class CleaningService : IInitializable, IDisposable
 
     public event Action<float> OnSurfaceCleaningUpdate;
     public event Action<float> OnHardCleaningUpdate;
+    public event Action OnHardCleaningTutorialFinished;
 
     [Inject]
     public void Construct(InputSystemService input, GameplayManager gameplayManager)
@@ -117,6 +118,10 @@ public class CleaningService : IInitializable, IDisposable
         if (!cleanChunks.Contains(chunk)) return;
         chunk?.Hit();
         OnHardCleaningUpdate?.Invoke(GetHardProgress());
+        if (gameplayManager.isTutorialAvailable && destroyedHardObjects >= 2)
+        {
+            OnHardCleaningTutorialFinished?.Invoke();
+        }
     }
 
     public void ForceCleanAll()
