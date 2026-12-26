@@ -61,7 +61,7 @@ public class TutorialDetachAnimator : TutorialAnimatorBase
         
         if (targetPiece != null && !isTaskCompleted)
         {
-            StartTutorialSequence(true); 
+            StartTutorialSequence(false); 
         }
     }
 

@@ -187,7 +187,7 @@ public class ArtefactManager : IInitializable, IDisposable
         if (partToDetach != null)
         {
             assemblyService.Detach(partToDetach);
-            if (tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 3)
+            if (tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == tutorialService.DetachModuleIndex)
             {
                 tutorialService.CompleteStage();
             }

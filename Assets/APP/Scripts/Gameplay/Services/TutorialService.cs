@@ -13,9 +13,11 @@ public class TutorialService
     private bool isProcessing = false;
 
     public bool IsProcessing => isProcessing;
+    public bool IsTutorialActive => isTutorialActive;
     public int CurrentStage => currentStage;
     public int CurrentModule => currentModule;
     public bool IsInputBlocked { get; private set; }
+    public int DetachModuleIndex => IsMobilePlatform() ? 1 : 3;
 
     public static Action<ToolType> OnTutorialHighlightOn;
     public static Action<ToolType> OnTutorialHighlightOff;
@@ -144,13 +146,28 @@ public class TutorialService
         TutorialManager.Instance.StageCompleted(actualStage, currentModule);
         currentStage++;
         currentModule = 0;
+        isTutorialActive = false;
+        isProcessing = false;
+        IsInputBlocked = false;
+        NotifyStateChange();
     }
 
     public void LockTutorialState()
     {
+        // Only fast-forward Stage 0/1 (post-clipboard / pre-hint). Never demote Stage 2+
+        // such as Stage 3 (Tutorial 4: Attach/Pan/ResetPan/Detach) back to Stage 2.
+        if (currentStage >= 2) return;
+
         currentStage = 2;
         isTutorialActive = false;
         isProcessing = false;
+        IsInputBlocked = false;
+        NotifyStateChange();
+    }
+
+    public bool CanCompleteStep(int stage, int module)
+    {
+        return currentStage == stage && currentModule == module && isTutorialActive && !isProcessing;
     }
 
     public void TriggerHighlight(bool isOn, ToolType toolType)
@@ -196,5 +213,5 @@ public class TutorialService
 
     public bool CanPanning() => IsAtLeast(3, 1);
     public bool CanResetPanning() => IsAtLeast(3, 2);
-    public bool CanDetach() => IsAtLeast(3, 3);
+    public bool CanDetach() => IsAtLeast(3, DetachModuleIndex);
 }
