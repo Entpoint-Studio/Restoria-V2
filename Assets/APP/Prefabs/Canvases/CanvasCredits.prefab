@@ -3005,7 +3005,6 @@ GameObject:
   - component: {fileID: 8849153838289020595}
   - component: {fileID: 5598969539096428313}
   - component: {fileID: 1785481429342721459}
-  - component: {fileID: 4336090902205884632}
   - component: {fileID: 1279632773312253628}
   m_Layer: 5
   m_Name: TextDescription
@@ -3061,7 +3060,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Kunjungi Media Sosial Kami!
+  m_text: Give Us Your Feedback
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
   m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
@@ -3149,7 +3148,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:cb92ced7c936e1d488319505859ec2f0
     m_TableEntryReference:
-      m_KeyId: 28608569686757376
+      m_KeyId: 83970757481598976
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3173,42 +3172,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
---- !u!114 &4336090902205884632
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2884747258204293572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69beb381e244f92449b8c4cf954630e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.PropertyVariants.GameObjectLocalizer
-  m_TrackedObjects:
-  - rid: 3086047896033820775
-  references:
-    version: 2
-    RefIds:
-    - rid: 3086047896033820775
-      type: {class: TrackedUGuiGraphic, ns: UnityEngine.Localization.PropertyVariants.TrackedObjects, asm: Unity.Localization}
-      data:
-        m_Target: {fileID: 5598969539096428313}
-        m_TrackedProperties:
-          items:
-          - rid: 3086047896033820777
-        m_UpdateType: 0
-    - rid: 3086047896033820777
-      type: {class: FloatTrackedProperty, ns: UnityEngine.Localization.PropertyVariants.TrackedProperties, asm: Unity.Localization}
-      data:
-        m_PropertyPath: m_fontSizeBase
-        m_VariantData:
-        - localeIdentifier:
-            m_Code: en-US
-          value: 36
-        - localeIdentifier:
-            m_Code: id-ID
-          value: 24
 --- !u!114 &1279632773312253628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5287,7 +5250,6 @@ GameObject:
   - component: {fileID: 5747197864590987138}
   - component: {fileID: 2661651752652456240}
   - component: {fileID: 2164433788913285388}
-  - component: {fileID: 2045330638133008157}
   - component: {fileID: 2158757932204988333}
   m_Layer: 5
   m_Name: TextDescription
@@ -5343,7 +5305,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Bergabung ke Komunitas Discord
+  m_text: Join the Discord Community
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
   m_sharedMaterial: {fileID: -8280454748715224624, guid: 1829725b9ea9c8944adc0a664a7da4a9, type: 2}
@@ -5370,7 +5332,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35.35
+  m_fontSize: 35.75
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5455,42 +5417,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
---- !u!114 &2045330638133008157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4360662737600582981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69beb381e244f92449b8c4cf954630e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.PropertyVariants.GameObjectLocalizer
-  m_TrackedObjects:
-  - rid: 3086047896033820775
-  references:
-    version: 2
-    RefIds:
-    - rid: 3086047896033820775
-      type: {class: TrackedUGuiGraphic, ns: UnityEngine.Localization.PropertyVariants.TrackedObjects, asm: Unity.Localization}
-      data:
-        m_Target: {fileID: 2661651752652456240}
-        m_TrackedProperties:
-          items:
-          - rid: 3086047896033820777
-        m_UpdateType: 0
-    - rid: 3086047896033820777
-      type: {class: FloatTrackedProperty, ns: UnityEngine.Localization.PropertyVariants.TrackedProperties, asm: Unity.Localization}
-      data:
-        m_PropertyPath: m_fontSizeBase
-        m_VariantData:
-        - localeIdentifier:
-            m_Code: en-US
-          value: 36
-        - localeIdentifier:
-            m_Code: id-ID
-          value: 24
 --- !u!114 &2158757932204988333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5918,7 +5844,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fe1232ce77509a24fa62a41a3d81828a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d57e135b8046f6d49a2736e2b5eef79a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6142,8 +6068,9 @@ GameObject:
   - component: {fileID: 2759219383259251156}
   - component: {fileID: 5396306603811507282}
   - component: {fileID: 1748970768289493400}
+  - component: {fileID: 7188363731275382983}
   m_Layer: 5
-  m_Name: ButtonInstagram
+  m_Name: ButtonFeedback
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6266,6 +6193,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   customKey: 0
   isConfirm: 1
+--- !u!114 &7188363731275382983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5043119932371254773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d225cb852f14b149a0a31a0a1dbb652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SocialLinkButton
+  gameConfig: {fileID: 11400000, guid: cfcd01143233941498f06c2399169286, type: 2}
+  linkType: 3
 --- !u!1 &5171876008498363115
 GameObject:
   m_ObjectHideFlags: 0
@@ -6700,8 +6641,6 @@ MonoBehaviour:
   endPositionY: 4441.5
   skipInstructionUI: {fileID: 1650946646571736597}
   buttonBackToMenu: {fileID: 4706174024801262067}
-  buttonDiscord: {fileID: 7463928649514339713}
-  buttonInstagram: {fileID: 5396306603811507282}
 --- !u!1 &5506893625449365476
 GameObject:
   m_ObjectHideFlags: 0
@@ -8661,6 +8600,7 @@ GameObject:
   - component: {fileID: 2585207584208316100}
   - component: {fileID: 7463928649514339713}
   - component: {fileID: 29965771018724538}
+  - component: {fileID: 4573906614047615402}
   m_Layer: 5
   m_Name: ButtonDiscord
   m_TagString: Untagged
@@ -8785,6 +8725,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   customKey: 0
   isConfirm: 1
+--- !u!114 &4573906614047615402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8460971786266398003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d225cb852f14b149a0a31a0a1dbb652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SocialLinkButton
+  gameConfig: {fileID: 11400000, guid: cfcd01143233941498f06c2399169286, type: 2}
+  linkType: 1
 --- !u!1 &8574657022776157495
 GameObject:
   m_ObjectHideFlags: 0
@@ -9113,7 +9067,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &9029618879669771404
 RectTransform:
   m_ObjectHideFlags: 0

@@ -26,21 +26,17 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
 
     [Header("UI Buttons")]
     [SerializeField] private Button buttonBackToMenu;
-    [SerializeField] private Button buttonDiscord;
-    [SerializeField] private Button buttonInstagram;
 
     private InputSystemService input;
-    private GameConfigData configData;
     private bool isPointerDown = false;
     private bool isSpaceHeldFromService = false;
     private bool isInputSubscribed = false;
     private bool isClosing = false;
 
     [Inject]
-    public void Construct(InputSystemService input, GameConfigData configData)
+    public void Construct(InputSystemService input)
     {
         this.input = input;
-        this.configData = configData;
 
         if (IsActive)
         {
@@ -53,8 +49,6 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
         base.Awake();
 
         if (buttonBackToMenu != null) buttonBackToMenu.onClick.AddListener(CloseCredits);
-        if (buttonDiscord != null) buttonDiscord.onClick.AddListener(OpenDiscord);
-        if (buttonInstagram != null) buttonInstagram.onClick.AddListener(OpenInstagram);
 
         if (skipInstructionUI != null)
         {
@@ -67,8 +61,6 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
         base.OnDestroy();
 
         if (buttonBackToMenu != null) buttonBackToMenu.onClick.RemoveListener(CloseCredits);
-        if (buttonDiscord != null) buttonDiscord.onClick.RemoveListener(OpenDiscord);
-        if (buttonInstagram != null) buttonInstagram.onClick.RemoveListener(OpenInstagram);
 
         if (skipInstructionUI != null)
         {
@@ -185,18 +177,6 @@ public class CreditsController : BaseMenuController, IPointerDownHandler, IPoint
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         isPointerDown = false;
-    }
-
-    private void OpenDiscord()
-    {
-        if (configData == null || string.IsNullOrEmpty(configData.discordURL)) return;
-        Application.OpenURL(configData.discordURL);
-    }
-
-    private void OpenInstagram()
-    {
-        if (configData == null || string.IsNullOrEmpty(configData.instagramURL)) return;
-        Application.OpenURL(configData.instagramURL);
     }
 
     private void CloseCredits()

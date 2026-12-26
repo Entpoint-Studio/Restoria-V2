@@ -363,6 +363,14 @@ MonoBehaviour:
     m_Key: UI_Skip_Button
     m_Metadata:
       m_Items: []
+  - m_Id: 83968679459819520
+    m_Key: UI_Feedback_Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83970757481598976
+    m_Key: UI_Credit_Button_Feedback
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

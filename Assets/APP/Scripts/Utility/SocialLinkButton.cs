@@ -9,7 +9,8 @@ public class SocialLinkButton : MonoBehaviour
     {
         Steam,
         Discord,
-        Instagram
+        Instagram,
+        Feedback
     }
 
     [SerializeField] private GameConfigData gameConfig;
@@ -72,6 +73,7 @@ public class SocialLinkButton : MonoBehaviour
             LinkType.Steam => gameConfig.steamURL,
             LinkType.Discord => gameConfig.discordURL,
             LinkType.Instagram => gameConfig.instagramURL,
+            LinkType.Feedback => gameConfig.feedbackURL,
             _ => string.Empty
         };
     }

@@ -104,7 +104,6 @@ public class GameplayManager : IInitializable, IDisposable
     {
         if (overallProgress >= clueTreshold)
         {
-            AnalyticsEvents.TriggerFunnelStep("tab_clue_used", playerProgressionData?.CurrentActiveArtefactId);
             foreach (var light in firstDirectionalLight)
             {
                 light.enabled = false;

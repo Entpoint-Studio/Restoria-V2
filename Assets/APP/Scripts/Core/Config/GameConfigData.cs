@@ -46,4 +46,5 @@ public class GameConfigData : ScriptableObject
     public string steamURL;
     public string discordURL = "https://discord.gg/YOUR_INVITE_CODE";
     public string instagramURL = "https://www.instagram.com/YOUR_ACCOUNT_NAME";
+    public string feedbackURL;
 }

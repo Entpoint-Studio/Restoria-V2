@@ -62,6 +62,7 @@ MonoBehaviour:
   steamURL: 
   discordURL: https://discord.gg/2yy7k77TTP
   instagramURL: https://www.instagram.com/restoria.game/
+  feedbackURL: https://forms.gle/ZtriAfTRQhG9GVxPA
   references:
     version: 2
     RefIds: []
