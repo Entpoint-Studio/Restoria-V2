@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -20,7 +21,8 @@ public class Inspection : MonoBehaviour
     public Transform assemblyRoot;
     private bool isContain = false;
     private bool isGameFinished = false;
-    private bool isAssembling = false;
+    private int _assemblingCount = 0;
+    private bool isAssembling => _assemblingCount > 0;
 
     private TutorialService tutorialService;
     private GameConfigData config;
@@ -42,9 +44,9 @@ public class Inspection : MonoBehaviour
     private readonly List<Renderer> _cachedRenderers = new();
 
     private bool _isWaitingPanTutorial;
-    private Tween _panTutorialTween;
+    private Coroutine _panTutorialCoroutine;
     private bool _isWaitingResetPanTutorial;
-    private Tween _resetPanTutorialTween;
+    private Coroutine _resetPanTutorialCoroutine;
 
     [Inject]
     public void Construct(TutorialService tutorialService, GameConfigData config, GameplayManager gameplayManager, PlaneReference plane, ObjectPanningService objectPanningService)
@@ -92,12 +94,24 @@ public class Inspection : MonoBehaviour
     void OnDestroy()
     {
         transform.DOKill();
-        _panTutorialTween?.Kill();
-        _resetPanTutorialTween?.Kill();
     }
 
     void OnDisable()
     {
+        if (_panTutorialCoroutine != null)
+        {
+            StopCoroutine(_panTutorialCoroutine);
+            _panTutorialCoroutine = null;
+        }
+        if (_resetPanTutorialCoroutine != null)
+        {
+            StopCoroutine(_resetPanTutorialCoroutine);
+            _resetPanTutorialCoroutine = null;
+        }
+        _isWaitingPanTutorial = false;
+        _isWaitingResetPanTutorial = false;
+        _assemblingCount = 0;
+
         InteractionEvents.OnRotatePerformed -= OnRotatePerformed;
         InteractionEvents.OnZoomPerformed -= OnZoomPerformed;
 
@@ -172,10 +186,11 @@ public class Inspection : MonoBehaviour
         if (gameplayManager.isTutorialAvailable && tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 1 && !_isWaitingPanTutorial)
         {
             _isWaitingPanTutorial = true;
-            _panTutorialTween = DOVirtual.DelayedCall(1.5f, () =>
+            _panTutorialCoroutine = StartCoroutine(AdvanceTutorialStepRoutine(3, 1, () =>
             {
-                tutorialService.CompleteAndAdvance(true);
-            });
+                _isWaitingPanTutorial = false;
+                _panTutorialCoroutine = null;
+            }));
         }
     }
 
@@ -198,10 +213,33 @@ public class Inspection : MonoBehaviour
         if (gameplayManager.isTutorialAvailable && tutorialService.CurrentStage == 3 && tutorialService.CurrentModule == 2 && !_isWaitingResetPanTutorial)
         {
             _isWaitingResetPanTutorial = true;
-            _resetPanTutorialTween = DOVirtual.DelayedCall(1.5f, () =>
+            _resetPanTutorialCoroutine = StartCoroutine(AdvanceTutorialStepRoutine(3, 2, () =>
             {
-                tutorialService.CompleteAndAdvance(true);
-            });
+                _isWaitingResetPanTutorial = false;
+                _resetPanTutorialCoroutine = null;
+            }));
+        }
+    }
+
+    private IEnumerator AdvanceTutorialStepRoutine(int expectedStage, int expectedModule, System.Action onFinished)
+    {
+        yield return new WaitForSeconds(1.5f);
+
+        while (tutorialService != null &&
+               tutorialService.CurrentStage == expectedStage &&
+               tutorialService.CurrentModule == expectedModule &&
+               (!tutorialService.IsTutorialActive || tutorialService.IsProcessing))
+        {
+            yield return null;
+        }
+
+        if (tutorialService != null && tutorialService.CanCompleteStep(expectedStage, expectedModule))
+        {
+            tutorialService.CompleteAndAdvance(true);
+        }
+        else
+        {
+            onFinished?.Invoke();
         }
     }
 
@@ -279,6 +317,7 @@ public class Inspection : MonoBehaviour
         _targetPosition = InitialInspectPosition;
         planeReference.SetReferencePosition(_targetPosition);
         _zoomVelocity = Vector3.zero;
+        _assemblingCount = 0;
     }
 
     public void RotateHorizontally(float deltaX)
@@ -312,8 +351,8 @@ public class Inspection : MonoBehaviour
     }
 
     public void SetInspectionUsage(bool status) => isContain = status;
-    private void HandleAssemblePerformed() => isAssembling = true;
-    private void HandleAssembleFinished() => isAssembling = false;
+    private void HandleAssemblePerformed() => _assemblingCount++;
+    private void HandleAssembleFinished() => _assemblingCount = Mathf.Max(0, _assemblingCount - 1);
 
     private Vector3 ClampPositionToCameraClearance(Vector3 candidatePosition, out bool wasClamped)
     {

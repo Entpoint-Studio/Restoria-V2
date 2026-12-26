@@ -284,7 +284,7 @@ public class GameplayUIManager : MonoBehaviour
             // }
             // else
             // {
-            if (tutorialService.CurrentStage != 2)
+            if (gameplayManager.CheckTutorialAvailability(1) && tutorialService.CurrentStage < 2)
             {
                 tutorialService.LockTutorialState();
             }
